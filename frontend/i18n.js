@@ -68,6 +68,13 @@ const STRINGS = {
     fineTune: "Fine-tune colours",
     fineTuneHelp: "For when a small part, such as thin text, got the wrong colour. May take a few seconds.",
     fineTuneUnchanged: "No difference for this image.",
+    motifMark: "Mark motif",
+    motifMarkStop: "Stop marking",
+    motifUndo: "Undo",
+    motifRedo: "Redo",
+    motifClear: "Clear motif",
+    motifMarkHelp:
+      "Click a part of the picture to add it to the motif, together with every touching stitch of the same colour. Right-click (on a touch screen: hold) to remove it. Ctrl+Z undoes, Ctrl+Y redoes. The rest of the chart is dimmed while you mark.",
     yarnFlagsTitle: "Choose which yarns to leave out",
     yarnFlagsHelp: "Untick a yarn this image may not need: its stitches get the closest yarn that is left.",
     flagEmpty: "has no stitches",
@@ -251,6 +258,13 @@ const STRINGS = {
     fineTune: "Finjustera färger",
     fineTuneHelp: "När en liten del, t.ex. tunn text, fick fel färg. Kan ta några sekunder.",
     fineTuneUnchanged: "Ingen skillnad för den här bilden.",
+    motifMark: "Markera motiv",
+    motifMarkStop: "Sluta markera",
+    motifUndo: "Ångra",
+    motifRedo: "Gör om",
+    motifClear: "Rensa motiv",
+    motifMarkHelp:
+      "Klicka på en del av bilden för att lägga till den i motivet, tillsammans med alla maskor i samma färg som rör vid den. Högerklicka (pekskärm: håll kvar) för att ta bort den. Ctrl+Z ångrar, Ctrl+Y gör om. Resten av diagrammet tonas ner medan du markerar.",
     yarnFlagsTitle: "Välj vilka garner som ska bort",
     yarnFlagsHelp:
       "Bocka ur ett garn som bilden kanske inte behöver: dess maskor får det närmaste garnet som är kvar.",

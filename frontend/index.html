@@ -273,6 +273,19 @@
               </div>
               <ul id="yarn-flags-list"></ul>
             </section>
+            <section id="motif-mark">
+              <div class="motif-mark-buttons">
+                <button type="button" id="motif-mark-toggle" aria-pressed="false">Mark motif</button>
+                <button type="button" id="motif-undo" data-i18n="motifUndo" disabled>Undo</button>
+                <button type="button" id="motif-redo" data-i18n="motifRedo" disabled>Redo</button>
+                <button type="button" id="motif-clear" data-i18n="motifClear" disabled>Clear motif</button>
+              </div>
+              <span class="hint" data-i18n="motifMarkHelp"
+                >Click a part of the picture to add it to the motif, together with every touching stitch of
+                the same colour. Right-click (on a touch screen: hold) to remove it. Ctrl+Z undoes, Ctrl+Y
+                redoes. The rest of the chart is dimmed while you mark.</span
+              >
+            </section>
           </fieldset>
 
           <p id="paint-hint" class="info no-print">

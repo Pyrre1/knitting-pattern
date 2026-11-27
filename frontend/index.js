@@ -24,6 +24,7 @@ import { initYarnButtons } from "./yarnButtons.js"
 import { initYarnFlags } from "./yarnFlags.js"
 import { initFineTune } from "./fineTune.js"
 import { initAdvanced } from "./advanced.js"
+import { initMotifMark } from "./motifMark.js"
 import {
   drawChart,
   drawCell,
@@ -84,6 +85,7 @@ byId("image").addEventListener("change", async (event) => {
   yarnButtons.clear()
   yarnFlags.reset()
   fineTune.reset()
+  motifMark.reset()
   // One source at a time: an image replaces typed text
   byId("text").value = ""
   byId("image-name").textContent = file.name
@@ -173,6 +175,11 @@ byId("grid").addEventListener("contextmenu", (event) => event.preventDefault())
 document.addEventListener("keydown", (event) => {
   if (!pattern || byId("result").hidden || byId("view-pattern").hidden || painting) return
   if (event.target.closest("input, select, textarea, dialog")) return
+  // Marking has its own undo and redo; brush keys wait until it stops
+  if (motifMark.isActive()) {
+    if (motifMark.handleKey(event)) event.preventDefault()
+    return
+  }
 
   const key = event.key.toLowerCase()
   if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && key === "z") {
@@ -226,7 +233,19 @@ const yarnButtons = initYarnButtons({
   saveColours,
   restoreColours,
 })
-const advanced = initAdvanced()
+const advanced = initAdvanced({
+  onToggle: (open) => {
+    if (!open) motifMark.stop()
+  },
+})
+const motifMark = initMotifMark({
+  cellAt,
+  getChart: () => ({ pixels, turn: byId("rotate").value, size: pattern.size, grid: pattern.grid }),
+  onStart: () => {
+    if (brush !== null) selectBrush(brush)
+  },
+  redraw: drawGrid,
+})
 const fineTune = initFineTune({
   onToggle: async (apply) => {
     if (!(await confirmChange(null))) return fineTune.render()
@@ -547,6 +566,7 @@ function generate() {
     yarnButtons.update(null)
     yarnFlags.apply(null, false)
     advanced.update(false)
+    motifMark.update(false)
     letterInfo = null
     renderLetterInfo()
     byId("result").hidden = true
@@ -568,6 +588,7 @@ function generate() {
           })
     fineTune.update(calculated)
     advanced.update(source === "image")
+    motifMark.update(source === "image")
     pattern = yarnFlags.apply(calculated, source === "image")
     generatedGrid = pattern.grid
     yarnButtons.update(pattern, source === "image" ? pixels : null)
@@ -680,6 +701,7 @@ function render() {
   yarnFlags.render()
   fineTune.render()
   advanced.render()
+  motifMark.render()
   byId("grid").classList.toggle("painting", brush !== null)
   drawGrid()
   renderInstructions()
@@ -705,7 +727,8 @@ function drawGrid() {
     stitchViewPaused = false
     notify("stitchViewTooLarge")
   }
-  layout = drawChart(byId("grid"), { ...chartSettings(), ...cells })
+  // Dimming is for marking on screen only, so it stays out of chartSettings (print)
+  layout = drawChart(byId("grid"), { ...chartSettings(), ...cells, dim: motifMark.dimmed() })
 }
 
 // Everything drawChart needs except cell size; print tiles reuse it
@@ -763,6 +786,8 @@ function resumeStitchView() {
 
 function selectBrush(index) {
   brush = brush === index ? null : index
+  // Picking a brush means painting, not marking
+  if (brush !== null) motifMark.stop()
   if (brush !== null ? pauseStitchView() : resumeStitchView()) drawGrid()
   byId("brushes")
     .querySelectorAll(".yarn-label")
@@ -775,6 +800,8 @@ function selectBrush(index) {
 // Left button paints with the brush, right button restores the generated stitch.
 // Touch: a tap paints; holding still on a stitch switches the stroke to restore.
 function startStroke(event) {
+  // Clicks mark the motif instead (motifMark.js)
+  if (motifMark.isActive()) return
   const restore = event.button === 2
   const touch = event.pointerType === "touch"
   if (event.button !== 0 && !restore) return

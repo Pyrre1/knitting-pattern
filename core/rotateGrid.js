@@ -18,6 +18,14 @@ export function rotateGrid(grid, turn) {
   )
 }
 
+const INVERSE_TURN = { none: "none", right: "left", left: "right", 180: "180" }
+
+// Back to how the grid was before rotateGrid(grid, turn), e.g. a mask edited on the turned image
+export function unrotateGrid(grid, turn) {
+  if (!(turn in INVERSE_TURN)) throw new Error("turn must be 'none', 'right', 'left' or '180'")
+  return rotateGrid(grid, INVERSE_TURN[turn])
+}
+
 // Gauge seen from a grid that is turned 90°: its rows run across the stitches
 export function rotateGauge({ stitchesPerCm, rowsPerCm, stitchesPerInch, rowsPerInch }) {
   return {

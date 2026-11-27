@@ -1,4 +1,4 @@
-import { rotateGrid, rotateGauge } from "../rotateGrid.js"
+import { rotateGrid, unrotateGrid, rotateGauge } from "../rotateGrid.js"
 
 // 2 rows × 3 stitches
 const grid = [
@@ -56,6 +56,16 @@ describe("Rotate Grid", () => {
 
     test("throws on an unknown turn", () => {
       expect(() => rotateGrid(grid, "up")).toThrow("turn must be 'none', 'right', 'left' or '180'")
+    })
+  })
+
+  describe("unrotateGrid", () => {
+    test.each(["none", "right", "left", "180"])("turns a grid rotated %s back", (turn) => {
+      expect(unrotateGrid(rotateGrid(grid, turn), turn)).toEqual(grid)
+    })
+
+    test("throws on an unknown turn", () => {
+      expect(() => unrotateGrid(grid, "up")).toThrow("turn must be 'none', 'right', 'left' or '180'")
     })
   })
 

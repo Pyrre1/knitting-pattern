@@ -530,9 +530,16 @@ hr.divider {
   font-size: 14px;
 }
 
-canvas.painting {
+canvas.painting,
+canvas.marking {
   cursor: crosshair;
   touch-action: none;
+}
+
+.motif-mark-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* Long press restores a stitch; no text selection or iOS callout */

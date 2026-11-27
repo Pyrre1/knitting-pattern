@@ -12,6 +12,8 @@ const GUIDES = [
   { step: 5, colour: "rgba(0, 0, 0, 0.25)", width: 1 },
   { step: 10, colour: "rgba(0, 0, 0, 0.38)", width: 1.5 },
 ]
+// Marking a motif: stitches outside it show through this much white
+const DIM_VEIL = "rgba(255, 255, 255, 0.7)"
 
 // Screen cell size: fits the chart in the page width.
 // Knitted stitches are wider than tall: cell height = width × stitch/row ratio
@@ -25,7 +27,7 @@ export function fitCellSize(stitches, gauge) {
 // backing canvas. Returns the layout used, in unscaled units, for drawCell.
 export function drawChart(
   canvas,
-  { grid, palette, options, cellWidth, cellHeight, rowHelp, stitchView, scale = 1, region },
+  { grid, palette, options, cellWidth, cellHeight, rowHelp, stitchView, scale = 1, region, dim },
 ) {
   const size = { stitches: grid[0].length, rows: grid.length }
   const area = region ?? { x: 0, y: 0, ...size }
@@ -83,6 +85,7 @@ export function drawChart(
     ctx.fillStyle = rowHelpShade(entry.yarn)
     ctx.fill(shades[i])
   })
+  if (dim) drawDim(ctx, { cellWidth, cellHeight }, dim, area)
   ctx.restore()
 
   const geometry = { cellWidth, cellHeight, gridWidth, gridHeight, size, area, options }
@@ -92,6 +95,19 @@ export function drawChart(
   drawLabels(ctx, geometry, instructions)
   ctx.restore()
   return layout
+}
+
+// Marking a motif: a white veil over stitches outside it (dim [row][stitch] true = motif),
+// so it works on any yarn colours
+function drawDim(ctx, { cellWidth, cellHeight }, dim, area) {
+  const veil = new Path2D()
+  for (let y = area.y; y < area.y + area.rows; y++) {
+    for (let x = area.x; x < area.x + area.stitches; x++) {
+      if (!dim[y][x]) veil.rect(x * cellWidth, y * cellHeight, cellWidth, cellHeight)
+    }
+  }
+  ctx.fillStyle = DIM_VEIL
+  ctx.fill(veil)
 }
 
 // One stitch, after painting; layout from the last drawChart on this canvas

@@ -4,13 +4,15 @@ const byId = (id) => document.getElementById(id)
 
 // "Advanced settings" button (in #yarn-buttons) that opens and hides the box with clean-up tools.
 // Image patterns only; hiding the box keeps its settings.
-export function initAdvanced() {
+// onToggle(open) runs after the button opens or hides the box.
+export function initAdvanced({ onToggle }) {
   let available = false
   let open = false
 
   byId("advanced-toggle").addEventListener("click", () => {
     open = !open
     render()
+    onToggle(open)
   })
 
   function update(isImage) {

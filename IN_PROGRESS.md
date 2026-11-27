@@ -29,8 +29,11 @@ Part 1 (tuning, fine-tune, vote, yarn advice redesign) done → DONE.md "Phase F
          Steps (one chat each, `/clear` between):
          1. ✔ (2026-11-27, `core/areaColours.js`) core: colours picked per area from a mask (pixels + mask + yarns per area → pattern) + tests;
             near-duplicate merge across areas (risk below).
-         2. core: quick select (8-connected flood fill on the grid) + mask ↔ stitch mapping + tests;
-            frontend: "Mark motif" mode, quick select, dimmed view.
+         2. ✔ (2026-11-27, `core/motifMask.js`, `frontend/motifMark.js`) core: quick select (8-connected flood
+            fill on the grid) + mask ↔ stitch mapping + tests; frontend: "Mark motif" mode, quick select, dimmed view.
+            Decided: click/tap adds, right-click/hold removes (no toggle: accidental taps must not delete);
+            mark Undo/Redo (buttons, Ctrl+Z, Ctrl+Y / Ctrl+Shift+Z), history capped at 20; Clear motif.
+            Marking does not change the pattern yet.
          3. brush sizes + eraser, motif ↔ background slider, recalculate per area; changes.js.
       a) automatic (later, backup): group colours (hue / area) and spread yarns across groups. Faster and
          asks nothing of the user, but riskier: may help some logos and spoil others. Offer it as a trial:
