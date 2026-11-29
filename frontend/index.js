@@ -234,6 +234,7 @@ const yarnButtons = initYarnButtons({
   changeCount: changeYarnCount,
   saveColours,
   restoreColours,
+  motifYarns: () => (motifMark.applied() ? (motifSplit.save()?.motif ?? null) : null),
 })
 const advanced = initAdvanced({
   onToggle: (open) => {
@@ -270,13 +271,24 @@ const yarnFlags = initYarnFlags({
   },
 })
 
-// Counts here were already confirmed (More… / Max), so only painted stitches are asked about
+// Counts here were already confirmed (More… / Max), so only painted stitches are asked about.
+// With a marked motif the buttons change the motif's yarns, not the background's.
 async function changeYarnCount(count, { fineTune: turnOn = false } = {}) {
-  return restoreColours({ count, leftOut: [], fineTune: turnOn ? { on: true } : fineTune.save() })
+  return restoreColours({
+    count,
+    leftOut: [],
+    fineTune: turnOn ? { on: true } : fineTune.save(),
+    split: motifMark.applied() ? motifSplit.afterButton(count) : motifSplit.save(),
+  })
 }
 
 function saveColours() {
-  return { count: yarnCount.read(), leftOut: yarnFlags.save(), fineTune: fineTune.save() }
+  return {
+    count: yarnCount.read(),
+    leftOut: yarnFlags.save(),
+    fineTune: fineTune.save(),
+    split: motifSplit.save(),
+  }
 }
 
 async function restoreColours(saved) {
@@ -284,6 +296,7 @@ async function restoreColours(saved) {
   yarnCount.set(saved.count)
   yarnFlags.load(saved.leftOut)
   fineTune.load(saved.fineTune)
+  motifSplit.load(saved.split)
   renderYarnPickers()
   generate()
   return true

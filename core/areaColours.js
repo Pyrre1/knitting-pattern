@@ -54,6 +54,13 @@ export function splitYarns(count, previous) {
   return { motif: count - background, background }
 }
 
+// Split after a yarn button (− / + / Auto improve) with a motif marked: only the motif's yarns change
+export function changeMotifYarns(split, count) {
+  const motif = count - split.background
+  if (motif < 1) throw new Error("the motif needs at least 1 yarn")
+  return { motif, background: split.background }
+}
+
 function pickPerArea(areas, counts) {
   // basicColours takes a grid; one row holding all pixels of the area works the same
   return {

@@ -39,10 +39,12 @@ Part 1 (tuning, fine-tune, vote, yarn advice redesign) done → DONE.md "Phase F
             recalculate when marking stops / slider released; count change: background gives first (min 1), motif gets extra.
             2026-11-28: stitches limited to their area's colours (`core/areaMapping.js`); modes Motif separate (default) /
             Motif focus / Max detail.
-         4. Yarn advice with a motif marked (decided 2026-11-29): (1) flags only motif yarns in `#yarn-flags`;
+         4. ✔ (2026-11-29, `motifAdvice`, `changeMotifYarns`) Yarn advice with a motif marked (decided 2026-11-29): (1) flags only motif yarns in `#yarn-flags`;
             (2) − / + yarn and Auto improve change the motif's yarns, not the background's (overrides the
             splitYarns rule "background gives first" for these buttons; the count selects keep it).
-            Ask at start: should a background with 2+ yarns also get flags? (could help, but one area is simpler)
+            Decided: background never flagged (one area is simpler); shared (`both`) yarns never flagged; − yarn
+            disabled at 1 motif yarn (tooltip: use the slider); Undo keeps the split. Advice still simulates
+            removal with nearest of the whole palette (not area rules): order only, detection only.
       a) automatic (later, backup): group colours (hue / area) and spread yarns across groups. Faster and
          asks nothing of the user, but riskier: may help some logos and spoil others. Offer it as a trial:
          "Try automatic grouping" → result shown → "Revert" restores the previous pattern kept in memory

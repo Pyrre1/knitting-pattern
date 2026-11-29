@@ -1,15 +1,17 @@
-import { yarnAdvice } from "../core/yarnAdvice.js"
+import { motifAdvice } from "../core/yarnAdvice.js"
 import { removeColours } from "../core/patternEdits.js"
 import { translate } from "./i18n.js"
 import { rgbToHex } from "./chart.js"
 
 const MIN_YARNS = 2
+const MIN_MOTIF_YARNS = 1
 
 const byId = (id) => document.getElementById(id)
 
 // Advanced, image patterns: the yarns yarnAdvice flags, each with a tick box; unticked = left out
 // (removeColours: its stitches go to the nearest yarn left). Left-out yarns are remembered by source
 // colour, so a change that keeps the colours (size, gauge) keeps them out; reset on a new colour set.
+// With a marked motif only motif yarns are flagged, and the motif keeps at least one.
 // onToggle(apply) asks about painted stitches, then calls apply() and recalculates.
 export function initYarnFlags({ onToggle }) {
   let base = null
@@ -19,7 +21,7 @@ export function initYarnFlags({ onToggle }) {
   // Pattern as calculated → pattern shown (flagged yarns left out)
   function apply(pattern, isImage) {
     base = isImage ? pattern : null
-    flags = base && base.palette.length > MIN_YARNS ? yarnAdvice(base).flags : []
+    flags = base && base.palette.length > MIN_YARNS ? motifAdvice(base).flags : []
     const flagged = new Set(flags.map((flag) => key(flag.index)))
     leftOut = new Set([...leftOut].filter((colour) => flagged.has(colour)))
     if (!base) return pattern
@@ -46,6 +48,8 @@ export function initYarnFlags({ onToggle }) {
     const counts = base.palette.map(() => 0)
     base.grid.flat().forEach((index) => counts[index]++)
     const kept = base.palette.length - leftOut.size
+    const motifKept = base.palette.filter((entry, i) => entry.area === "motif" && !leftOut.has(key(i))).length
+    const lastKept = base.areas ? motifKept <= MIN_MOTIF_YARNS : kept <= MIN_YARNS
 
     byId("yarn-flags-list").replaceChildren(
       ...flags.map((flag) => {
@@ -54,7 +58,7 @@ export function initYarnFlags({ onToggle }) {
         const box = document.createElement("input")
         box.type = "checkbox"
         box.checked = !out
-        box.disabled = !out && kept <= MIN_YARNS
+        box.disabled = !out && lastKept
         box.addEventListener("change", () =>
           onToggle(() => {
             if (out) leftOut.delete(colour)

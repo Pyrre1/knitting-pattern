@@ -1,4 +1,4 @@
-import { yarnAdvice } from "../yarnAdvice.js"
+import { motifAdvice, yarnAdvice } from "../yarnAdvice.js"
 
 const WHITE = [255, 255, 255]
 const BLACK = [0, 0, 0]
@@ -99,5 +99,61 @@ describe("Yarn advice", () => {
       { index: 3, reason: "near", with: [0] },
       { index: 5, reason: "empty", with: [] },
     ])
+  })
+})
+
+describe("Yarn advice for some yarns only", () => {
+  test("only flags the given yarns", () => {
+    // 2 and 3 are both empty; only 3 may be flagged
+    const palette = [WHITE, BLACK, RED, BLUE].map(entry)
+    const advice = yarnAdvice({ palette, grid: gridOf([60, 40, 0, 0]) }, { only: [1, 3] })
+    expect(advice).toMatchObject({ suggested: 3, extra: [3] })
+  })
+
+  test("a yarn outside `only` can still be the colour a flag points to", () => {
+    const palette = [WHITE, BLACK, [250, 250, 250]].map(entry)
+    const advice = yarnAdvice({ palette, grid: gridOf([60, 40, 10]) }, { only: [1, 2] })
+    expect(advice.flags).toEqual([{ index: 2, reason: "near", with: [0] }])
+  })
+
+  test("keeps at least one of the given yarns", () => {
+    const palette = [WHITE, BLACK, RED, BLUE].map(entry)
+    const advice = yarnAdvice({ palette, grid: gridOf([60, 40, 0, 0]) }, { only: [2, 3] })
+    expect(advice).toMatchObject({ suggested: 3, extra: [2] })
+  })
+})
+
+describe("Motif advice", () => {
+  const areaEntry = (colour, area) => ({ source: colour, yarn: colour, area })
+  const areas = { stitches: [[]], mapping: "separate" }
+
+  test("with a motif, flags motif yarns only", () => {
+    const palette = [
+      areaEntry(WHITE, "background"),
+      areaEntry(GREY, "background"),
+      areaEntry(BLACK, "motif"),
+      areaEntry(RED, "motif"),
+      areaEntry(BLUE, "motif"),
+    ]
+    // Empty yarns in both areas; only the motif's (4) is flagged
+    const advice = motifAdvice({ palette, grid: gridOf([50, 0, 30, 20, 0]), areas })
+    expect(advice).toMatchObject({ suggested: 4, extra: [4] })
+  })
+
+  test("never flags a shared yarn", () => {
+    const palette = [
+      areaEntry(WHITE, "background"),
+      areaEntry(BLACK, "both"),
+      areaEntry(RED, "motif"),
+      areaEntry(BLUE, "motif"),
+    ]
+    const advice = motifAdvice({ palette, grid: gridOf([50, 0, 30, 20]), areas })
+    expect(advice.extra).toEqual([])
+  })
+
+  test("without a motif, the same as yarnAdvice", () => {
+    const palette = [WHITE, BLACK, RED].map(entry)
+    const pattern = { palette, grid: gridOf([60, 40, 0]) }
+    expect(motifAdvice(pattern)).toEqual(yarnAdvice(pattern))
   })
 })

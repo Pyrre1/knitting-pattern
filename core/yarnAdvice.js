@@ -18,16 +18,25 @@ export const MIN_EDGE = 0.9
 // → { suggested, extra: [palette indexes], flags: [{ index, reason: 'empty'|'near'|'blend', with: [indexes] }] },
 // both by index; `with` = the similar colour (near) or the two colours around the edge (blend).
 // order = the same indexes as extra, in the order they were removed. suggested is never below 2.
+// only = the palette indexes that may be flagged (default all); the others stay and can still be the
+// bigger colour a flag points to. At least one of `only` is kept.
 export function yarnAdvice(
   { palette, grid },
-  { nearDistance = NEAR_DISTANCE, maxOffset = MAX_OFFSET, minTouch = MIN_TOUCH, minEdge = MIN_EDGE } = {},
+  {
+    nearDistance = NEAR_DISTANCE,
+    maxOffset = MAX_OFFSET,
+    minTouch = MIN_TOUCH,
+    minEdge = MIN_EDGE,
+    only = palette.map((_, i) => i),
+  } = {},
 ) {
   const sources = palette.map((entry) => entry.source)
   const kept = palette.map((_, i) => i)
+  const flaggable = new Set(only)
   const flags = []
   let cells = grid
 
-  while (kept.length > 2) {
+  while (kept.length > 2 && kept.filter((k) => flaggable.has(k)).length > 1) {
     const counts = countStitches(cells, palette.length)
     const { touches, edges } = countTouches(cells, palette.length)
 
@@ -41,7 +50,10 @@ export function yarnAdvice(
       const pair = blendPair(i, kept, sources, counts, touches, { maxOffset, minTouch })
       return pair && { index: i, reason: "blend", with: pair }
     }
-    const candidates = kept.map(flagFor).filter(Boolean)
+    const candidates = kept
+      .filter((k) => flaggable.has(k))
+      .map(flagFor)
+      .filter(Boolean)
     if (candidates.length === 0) break
 
     const flag = candidates.reduce((a, b) => (counts[b.index] < counts[a.index] ? b : a))
@@ -55,6 +67,14 @@ export function yarnAdvice(
   const order = flags.map((flag) => flag.index)
   flags.sort((a, b) => a.index - b.index)
   return { suggested: Math.max(2, kept.length), extra: flags.map((flag) => flag.index), order, flags }
+}
+
+// With a marked motif (pattern.areas) only motif yarns are flagged: the background and shared
+// (area 'both') yarns stay. Without one, the same as yarnAdvice.
+export function motifAdvice(pattern) {
+  if (!pattern.areas) return yarnAdvice(pattern)
+  const only = pattern.palette.flatMap((entry, i) => (entry.area === "motif" ? [i] : []))
+  return yarnAdvice(pattern, { only })
 }
 
 // Ties go to the lower index, so one of two equal colours is kept

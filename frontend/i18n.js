@@ -96,6 +96,8 @@ const STRINGS = {
     flagBlend: "is only a soft edge between",
     flagAnd: "and",
     yarnLess: "− yarn",
+    yarnLessMotif:
+      "The motif has only 1 yarn left. Move the slider in Advanced settings to take one from the background.",
     yarnMoreButton: "+ yarn",
     yarnUndo: "Undo yarn change",
     confirmTitle: "Recalculate the pattern?",
@@ -301,6 +303,8 @@ const STRINGS = {
     flagBlend: "är bara en mjuk kant mellan",
     flagAnd: "och",
     yarnLess: "− garn",
+    yarnLessMotif:
+      "Motivet har bara 1 garn kvar. Flytta reglaget i Avancerade inställningar för att ta ett från bakgrunden.",
     yarnMoreButton: "+ garn",
     yarnUndo: "Ångra garnändring",
     confirmTitle: "Räkna om mönstret?",

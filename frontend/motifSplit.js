@@ -1,4 +1,4 @@
-import { splitYarns } from "../core/areaColours.js"
+import { changeMotifYarns, splitYarns } from "../core/areaColours.js"
 
 const byId = (id) => document.getElementById(id)
 
@@ -6,7 +6,8 @@ const DEFAULT_MAPPING = "separate"
 
 // Advanced box, image patterns with a marked motif: slider that splits the yarns between motif and
 // background (createPattern `motif.yarns`), and which yarns each area may use (`motif.mapping`).
-// A yarn count change keeps the motif's yarns (splitYarns).
+// A yarn count change keeps the motif's yarns (splitYarns); the yarn buttons change only the motif's
+// (changeMotifYarns).
 // onChange(apply) asks about painted stitches, then calls apply() and recalculates.
 export function initMotifSplit({ onChange }) {
   // null = not split yet: the first split comes from the yarn count
@@ -38,6 +39,11 @@ export function initMotifSplit({ onChange }) {
     return split
   }
 
+  // Split after a yarn button changes the count to `count`; not kept until load()
+  function afterButton(count) {
+    return split && changeMotifYarns(split, count)
+  }
+
   function reset() {
     split = null
     mapping = DEFAULT_MAPPING
@@ -60,7 +66,17 @@ export function initMotifSplit({ onChange }) {
     byId("motif-yarns-background").textContent = String(total - motif)
   }
 
-  return { fit, mapping: () => mapping, reset, render }
+  return {
+    fit,
+    afterButton,
+    save: () => split,
+    load: (saved) => {
+      split = saved
+    },
+    mapping: () => mapping,
+    reset,
+    render,
+  }
 }
 
 function mappingRadios() {

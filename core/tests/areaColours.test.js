@@ -1,4 +1,4 @@
-import { areaColours, areaPalette, splitYarns } from "../areaColours.js"
+import { areaColours, areaPalette, changeMotifYarns, splitYarns } from "../areaColours.js"
 
 const RED = [220, 0, 0]
 const YELLOW = [255, 220, 0]
@@ -120,5 +120,19 @@ describe("areaPalette", () => {
       { colour: RED, area: "motif" },
       { colour: YELLOW, area: "motif" },
     ])
+  })
+})
+
+describe("changeMotifYarns", () => {
+  test("fewer yarns are taken from the motif", () => {
+    expect(changeMotifYarns({ motif: 3, background: 2 }, 4)).toEqual({ motif: 2, background: 2 })
+  })
+
+  test("more yarns go to the motif", () => {
+    expect(changeMotifYarns({ motif: 3, background: 2 }, 7)).toEqual({ motif: 5, background: 2 })
+  })
+
+  test("the motif keeps one yarn", () => {
+    expect(() => changeMotifYarns({ motif: 1, background: 2 }, 2)).toThrow("the motif needs at least 1 yarn")
   })
 })
