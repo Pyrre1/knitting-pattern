@@ -10,11 +10,17 @@ const CHANGES = [
   {
     date: "2026-11-27",
     en: {
+      add: [
+        'Advanced: "Mark motif". Mark the main part of the picture (quick select, brush or eraser) and it gets yarns of its own, so a small flower on grass keeps its colours. A slider splits the yarns between background and motif. Choose whether each part keeps its own yarns (so one background yarn gives a plain background), the motif may borrow background yarns, or every stitch may use any yarn.',
+      ],
       fix: [
         "Fine-tune colours: thin text no longer gets stray stitches in another colour, also after leaving out a yarn.",
       ],
     },
     sv: {
+      add: [
+        'Avancerat: "Markera motiv". Markera huvuddelen av bilden (snabbval, pensel eller suddgummi) så får den egna garner, och en liten blomma på gräs behåller sina färger. Ett reglage delar garnerna mellan bakgrund och motiv. Välj om varje del har egna garner (så att ett bakgrundsgarn ger en enfärgad bakgrund), om motivet får låna bakgrundens garner, eller om varje maska får använda vilket garn som helst.',
+      ],
       fix: [
         "Finjustera färger: tunn text får inte längre lösa maskor i en annan färg, inte heller när ett garn tas bort.",
       ],

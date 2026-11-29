@@ -223,3 +223,31 @@ describe("Pattern edits keep other pattern fields", () => {
     expect(edit().size).toEqual(size)
   })
 })
+
+describe("patterns with areas", () => {
+  const WHITE_ = [255, 255, 255]
+  const BLACK_ = [0, 0, 0]
+  const GREY_ = [200, 200, 200]
+  const areas = { stitches: [[true, false]], mapping: "separate" }
+  const palette = [
+    { source: WHITE_, yarn: WHITE_, area: "background" },
+    { source: BLACK_, yarn: BLACK_, area: "motif" },
+    { source: GREY_, yarn: GREY_, area: "motif" },
+  ]
+
+  test("buildPattern keeps each stitch to its area's colours", () => {
+    const pattern = buildPattern([[GREY_, GREY_]], palette, undefined, areas)
+
+    expect(pattern.grid).toEqual([[2, 0]])
+    expect(pattern.areas).toBe(areas)
+  })
+
+  test("a remap after leaving a colour out keeps the areas", () => {
+    const pattern = buildPattern([[GREY_, GREY_]], palette, undefined, areas)
+
+    const result = removeColours(pattern, [2])
+
+    expect(result.grid).toEqual([[1, 0]])
+    expect(result.areas).toBe(areas)
+  })
+})

@@ -176,4 +176,37 @@ describe("Create Pattern", () => {
       [1, 0],
     ])
   })
+
+  describe("motif mapping", () => {
+    const DARK = [40, 40, 40]
+    const RED = [220, 0, 0]
+    // Stitches: motif black, motif red, background white, background dark grey
+    const motifPixels = [
+      [BLACK, RED, WHITE, DARK],
+      [BLACK, RED, WHITE, DARK],
+    ]
+    const mask = motifPixels.map((row) => row.map((_, x) => x < 2))
+    const make = (mapping) =>
+      createPattern({
+        swatch: squareSwatch,
+        pixels: motifPixels,
+        yarnCount: 3,
+        desiredWidth: { unit: "stitches", value: 4 },
+        motif: { mask, yarns: 2, mapping },
+      })
+
+    test("separate (default): one background yarn knits the background in one colour", () => {
+      const pattern = make(undefined)
+
+      expect(pattern.palette.map((entry) => entry.area)).toEqual(["background", "motif", "motif"])
+      expect(pattern.grid[0]).toEqual([1, 2, 0, 0])
+    })
+
+    test("all: a background stitch may take a motif colour", () => {
+      const pattern = make("all")
+
+      expect(pattern.areas).toBeUndefined()
+      expect(pattern.grid[0]).toEqual([1, 2, 0, 1])
+    })
+  })
 })

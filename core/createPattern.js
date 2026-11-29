@@ -4,9 +4,15 @@ import { imageScaler } from "./imageScaler.js"
 import { basicColours, pickColours } from "./pickColours.js"
 import { pairYarns } from "./pairYarns.js"
 import { buildPattern } from "./patternEdits.js"
-import { areaColours } from "./areaColours.js"
+import { areaPalette } from "./areaColours.js"
+import { maskToStitches } from "./motifMask.js"
 
-// `motif: { mask, yarns }` picks colours per area (areaColours); the background gets the other yarns
+// Motif mapping that lets every stitch use every colour (no areas kept)
+const MAP_ALL = "all"
+
+// `motif: { mask, yarns, mapping }` picks colours per area (areaPalette); the background gets the other
+// yarns. `mapping` (default separate, see areaMapping) limits stitches to their area's colours;
+// "all" lets every stitch use every colour.
 export function createPattern({
   swatch,
   pixels,
@@ -27,16 +33,24 @@ export function createPattern({
   // Colours come from the full image: averaging into stitches blends thin lines away
   const scaled = imageScaler(pixels, size)
   const sources = pickSources(pixels, scaled, yarnCount, fineTune, motif)
-  const palette = pairYarns(sources, yarns)
+  const palette = pairYarns(
+    sources.map((entry) => entry.colour),
+    yarns,
+  ).map((entry, i) => (sources[i].area ? { ...entry, area: sources[i].area } : entry))
+  const mapping = motif?.mapping ?? "separate"
+  const areas =
+    motif && mapping !== MAP_ALL ? { stitches: maskToStitches(motif.mask, size), mapping } : undefined
 
   // Fine-tune also votes per stitch, so black text on white does not average into a grey stitch
   // that is nearest to another colour
-  return { ...buildPattern(scaled, palette, fineTune ? pixels : undefined), size }
+  return { ...buildPattern(scaled, palette, fineTune ? pixels : undefined, areas), size }
 }
 
+// → [{ colour, area? }]
 function pickSources(pixels, scaled, yarnCount, fineTune, motif) {
   if (motif) {
-    return areaColours(pixels, motif.mask, { motif: motif.yarns, background: yarnCount - motif.yarns })
+    return areaPalette(pixels, motif.mask, { motif: motif.yarns, background: yarnCount - motif.yarns })
   }
-  return fineTune ? pickColours(pixels, scaled, yarnCount) : basicColours(pixels, yarnCount)
+  const colours = fineTune ? pickColours(pixels, scaled, yarnCount) : basicColours(pixels, yarnCount)
+  return colours.map((colour) => ({ colour }))
 }

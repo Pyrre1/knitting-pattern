@@ -40,3 +40,16 @@ describe("voteGrid", () => {
     expect(voteGrid(image, { stitches: 2, rows: 1 }, colours, [[2, 2]])).toEqual([[0, 1]])
   })
 })
+
+describe("voteGrid with area candidates", () => {
+  test("each stitch votes only among the colours it may use", () => {
+    const BLACK = [0, 0, 0]
+    const WHITE = [255, 255, 255]
+    const image = [[BLACK, BLACK]]
+    const candidatesAt = (row, stitch) => (stitch === 0 ? [0] : [1])
+
+    expect(voteGrid(image, { stitches: 2, rows: 1 }, [BLACK, WHITE], [[0, 1]], candidatesAt)).toEqual([
+      [0, 1],
+    ])
+  })
+})

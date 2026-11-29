@@ -8,7 +8,13 @@ import { NEAR_DISTANCE } from "./yarnAdvice.js"
 // A colour in both areas (green grass, green leaves) would give two near-identical yarns: the one
 // covering fewer pixels is dropped and its area picks one more colour, until nothing merges.
 // → source colours, background first, then motif.
-export function areaColours(pixels, mask, { motif, background }) {
+export function areaColours(pixels, mask, yarns) {
+  return areaPalette(pixels, mask, yarns).map((entry) => entry.colour)
+}
+
+// Same colours as areaColours, each with the area it serves: `background`, `motif`, or `both`
+// (a merged near-duplicate stands in for a colour of each area).
+export function areaPalette(pixels, mask, { motif, background }) {
   assertMask(pixels, mask)
   assertYarns(motif, "motif")
   assertYarns(background, "background")
@@ -31,6 +37,21 @@ export function areaColours(pixels, mask, { motif, background }) {
   }
 
   return best
+}
+
+// Yarns per area for `count` yarns. First split: the motif gets the odd one. A later count change
+// takes from the background first (keeping 1) and gives to the motif, so the motif keeps its colours.
+export function splitYarns(count, previous) {
+  if (!Number.isInteger(count) || count < 2) throw new Error("need at least 2 yarns to split")
+  if (!previous) {
+    const motif = Math.ceil(count / 2)
+    return { motif, background: count - motif }
+  }
+
+  const change = count - (previous.motif + previous.background)
+  if (change >= 0) return { motif: previous.motif + change, background: previous.background }
+  const background = Math.max(1, previous.background + change)
+  return { motif: count - background, background }
 }
 
 function pickPerArea(areas, counts) {
@@ -65,6 +86,7 @@ function mergeNear(picked, areas) {
       motif.push(colour)
       return
     }
+    match.shared = true
     if (motifCoverage[i] > match.pixels) {
       match.colour = colour
       match.pixels = motifCoverage[i]
@@ -74,7 +96,11 @@ function mergeNear(picked, areas) {
     }
   })
 
-  return { colours: [...background.map((entry) => entry.colour), ...motif], lost }
+  const colours = [
+    ...background.map((entry) => ({ colour: entry.colour, area: entry.shared ? "both" : "background" })),
+    ...motif.map((colour) => ({ colour, area: "motif" })),
+  ]
+  return { colours, lost }
 }
 
 function coverage(pixels, colours) {

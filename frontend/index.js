@@ -25,6 +25,7 @@ import { initYarnFlags } from "./yarnFlags.js"
 import { initFineTune } from "./fineTune.js"
 import { initAdvanced } from "./advanced.js"
 import { initMotifMark } from "./motifMark.js"
+import { initMotifSplit } from "./motifSplit.js"
 import {
   drawChart,
   drawCell,
@@ -86,6 +87,7 @@ byId("image").addEventListener("change", async (event) => {
   yarnFlags.reset()
   fineTune.reset()
   motifMark.reset()
+  motifSplit.reset()
   // One source at a time: an image replaces typed text
   byId("text").value = ""
   byId("image-name").textContent = file.name
@@ -245,6 +247,12 @@ const motifMark = initMotifMark({
     if (brush !== null) selectBrush(brush)
   },
   redraw: drawGrid,
+  onApply: recalculate,
+})
+const motifSplit = initMotifSplit({
+  onChange: async (apply) => {
+    if (!(await recalculate(apply))) motifSplit.render(motifMark.applied() !== null)
+  },
 })
 const fineTune = initFineTune({
   onToggle: async (apply) => {
@@ -585,6 +593,7 @@ function generate() {
             yarns: readYarns(),
             desiredWidth: { unit: byId("width-unit").value, value: Number(byId("width-value").value) },
             fineTune: fineTune.isOn(),
+            motif: readMotif(),
           })
     fineTune.update(calculated)
     advanced.update(source === "image")
@@ -599,6 +608,27 @@ function generate() {
     render()
   } catch (error) {
     showError(error.message)
+  }
+}
+
+// Advanced-box change (motif marks, yarn split, mapping): asks about painted stitches, then apply() and recalculate.
+// Left-out yarns are dropped, as the colours change. → false when cancelled
+async function recalculate(apply = () => {}) {
+  if (!(await confirmChange(null))) return false
+  apply()
+  yarnFlags.reset()
+  generate()
+  return true
+}
+
+// Marked motif turned like the pixels, with its share of the yarns; undefined = colours from the whole image
+function readMotif() {
+  const mask = motifMark.applied()
+  if (!mask) return undefined
+  return {
+    mask: rotateGrid(mask, byId("rotate").value),
+    yarns: motifSplit.fit(yarnCount.read()).motif,
+    mapping: motifSplit.mapping(),
   }
 }
 
@@ -702,6 +732,7 @@ function render() {
   fineTune.render()
   advanced.render()
   motifMark.render()
+  motifSplit.render(source === "image" && motifMark.applied() !== null)
   byId("grid").classList.toggle("painting", brush !== null)
   drawGrid()
   renderInstructions()

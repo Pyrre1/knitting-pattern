@@ -73,8 +73,22 @@ const STRINGS = {
     motifUndo: "Undo",
     motifRedo: "Redo",
     motifClear: "Clear motif",
+    motifToolQuick: "Quick select",
+    motifToolBrush: "Brush",
+    motifToolEraser: "Eraser",
+    motifBrushSize: "Size",
     motifMarkHelp:
-      "Click a part of the picture to add it to the motif, together with every touching stitch of the same colour. Right-click (on a touch screen: hold) to remove it. Ctrl+Z undoes, Ctrl+Y redoes. The rest of the chart is dimmed while you mark.",
+      "Mark the main part of the picture, e.g. a flower on grass, so it gets yarns of its own. Quick select: click a part to add it, together with every touching stitch of the same colour; right-click (on a touch screen: hold) removes it. Brush and Eraser: drag over stitches to add or remove them. Ctrl+Z undoes, Ctrl+Y redoes. The rest of the chart is dimmed while you mark. The colours are picked again when you stop marking; this may take a few seconds.",
+    motifSplitTitle: "Yarns for the background and the motif",
+    motifMapSeparate: "Motif separate",
+    motifMapSeparateHelp:
+      "the motif and the background each keep their own yarns, so you can change the background yarns without changing the motif.",
+    motifMapFocus: "Motif focus",
+    motifMapFocusHelp: "the motif may also use the background yarns, for more detail in the motif.",
+    motifMapAll: "Max detail",
+    motifMapAllHelp: "every stitch may use any yarn, so the background gets texture.",
+    motifSplitMotif: "Motif",
+    motifSplitBackground: "Background",
     yarnFlagsTitle: "Choose which yarns to leave out",
     yarnFlagsHelp: "Untick a yarn this image may not need: its stitches get the closest yarn that is left.",
     flagEmpty: "has no stitches",
@@ -263,8 +277,22 @@ const STRINGS = {
     motifUndo: "Ångra",
     motifRedo: "Gör om",
     motifClear: "Rensa motiv",
+    motifToolQuick: "Snabbval",
+    motifToolBrush: "Pensel",
+    motifToolEraser: "Suddgummi",
+    motifBrushSize: "Storlek",
     motifMarkHelp:
-      "Klicka på en del av bilden för att lägga till den i motivet, tillsammans med alla maskor i samma färg som rör vid den. Högerklicka (pekskärm: håll kvar) för att ta bort den. Ctrl+Z ångrar, Ctrl+Y gör om. Resten av diagrammet tonas ner medan du markerar.",
+      "Markera huvuddelen av bilden, t.ex. en blomma på gräs, så att den får egna garner. Snabbval: klicka på en del för att lägga till den, tillsammans med alla maskor i samma färg som rör vid den; högerklicka (pekskärm: håll kvar) för att ta bort den. Pensel och suddgummi: dra över maskor för att lägga till eller ta bort dem. Ctrl+Z ångrar, Ctrl+Y gör om. Resten av diagrammet tonas ner medan du markerar. Färgerna väljs om när du slutar markera; det kan ta några sekunder.",
+    motifSplitTitle: "Garner till bakgrunden och motivet",
+    motifMapSeparate: "Separat motiv",
+    motifMapSeparateHelp:
+      "motivet och bakgrunden har var sina garner, så du kan byta bakgrundens garner utan att motivet ändras.",
+    motifMapFocus: "Fokus på motivet",
+    motifMapFocusHelp: "motivet får också använda bakgrundens garner, för fler detaljer i motivet.",
+    motifMapAll: "Max detaljer",
+    motifMapAllHelp: "varje maska får använda vilket garn som helst, så bakgrunden får struktur.",
+    motifSplitMotif: "Motiv",
+    motifSplitBackground: "Bakgrund",
     yarnFlagsTitle: "Välj vilka garner som ska bort",
     yarnFlagsHelp:
       "Bocka ur ett garn som bilden kanske inte behöver: dess maskor får det närmaste garnet som är kvar.",
@@ -403,7 +431,11 @@ const INSTRUCTION_TERMS = {
 
 // Known core errors; anything else is shown as thrown
 const ERRORS = {
+  en: [
+    [/^background area is empty$/, "the whole picture is marked as motif: leave some background unmarked"],
+  ],
   sv: [
+    [/^background area is empty$/, "hela bilden är markerad som motiv: lämna en del av bakgrunden omarkerad"],
     [/^text has no visible letters$/, "texten har inga synliga bokstäver"],
     [/^text is (\d+) stitches wide, more than (\d+)$/, "texten är $1 maskor bred, mer än $2"],
     [/^text does not fit (\d+) stitches$/, "texten får inte plats på $1 maskor"],

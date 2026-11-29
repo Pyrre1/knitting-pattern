@@ -280,10 +280,72 @@
                 <button type="button" id="motif-redo" data-i18n="motifRedo" disabled>Redo</button>
                 <button type="button" id="motif-clear" data-i18n="motifClear" disabled>Clear motif</button>
               </div>
+              <div id="motif-tools" class="motif-mark-buttons" hidden>
+                <button type="button" id="motif-tool-quick" aria-pressed="true" data-i18n="motifToolQuick">
+                  Quick select
+                </button>
+                <button type="button" id="motif-tool-brush" aria-pressed="false" data-i18n="motifToolBrush">
+                  Brush
+                </button>
+                <button type="button" id="motif-tool-eraser" aria-pressed="false" data-i18n="motifToolEraser">
+                  Eraser
+                </button>
+                <label id="motif-brush-size-label" class="inline" hidden
+                  ><span data-i18n="motifBrushSize">Size</span>
+                  <select id="motif-brush-size" autocomplete="off">
+                    <option value="1">1</option>
+                    <option value="3">3</option>
+                    <option value="5">5</option>
+                  </select></label
+                >
+              </div>
               <span class="hint" data-i18n="motifMarkHelp"
-                >Click a part of the picture to add it to the motif, together with every touching stitch of
-                the same colour. Right-click (on a touch screen: hold) to remove it. Ctrl+Z undoes, Ctrl+Y
-                redoes. The rest of the chart is dimmed while you mark.</span
+                >Mark the main part of the picture, e.g. a flower on grass, so it gets yarns of its own. Quick
+                select: click a part to add it, together with every touching stitch of the same colour;
+                right-click (on a touch screen: hold) removes it. Brush and Eraser: drag over stitches to add
+                or remove them. Ctrl+Z undoes, Ctrl+Y redoes. The rest of the chart is dimmed while you mark.
+                The colours are picked again when you stop marking; this may take a few seconds.</span
+              >
+            </section>
+            <section id="motif-split" hidden>
+              <strong data-i18n="motifSplitTitle">Yarns for the background and the motif</strong>
+              <div class="motif-split-slider">
+                <label for="motif-yarns"
+                  ><span data-i18n="motifSplitBackground">Background</span>:
+                  <strong id="motif-yarns-background"></strong
+                ></label>
+                <input type="range" id="motif-yarns" min="1" max="1" step="1" autocomplete="off" />
+                <span
+                  ><span data-i18n="motifSplitMotif">Motif</span>: <strong id="motif-yarns-motif"></strong
+                ></span>
+              </div>
+              <label class="inline"
+                ><input type="radio" name="motif-mapping" value="separate" autocomplete="off" checked />
+                <span
+                  ><strong data-i18n="motifMapSeparate">Motif separate</strong>:
+                  <span data-i18n="motifMapSeparateHelp"
+                    >the motif and the background each keep their own yarns, so you can change the background
+                    yarns without changing the motif.</span
+                  ></span
+                ></label
+              >
+              <label class="inline"
+                ><input type="radio" name="motif-mapping" value="motifFocus" autocomplete="off" />
+                <span
+                  ><strong data-i18n="motifMapFocus">Motif focus</strong>:
+                  <span data-i18n="motifMapFocusHelp"
+                    >the motif may also use the background yarns, for more detail in the motif.</span
+                  ></span
+                ></label
+              >
+              <label class="inline"
+                ><input type="radio" name="motif-mapping" value="all" autocomplete="off" />
+                <span
+                  ><strong data-i18n="motifMapAll">Max detail</strong>:
+                  <span data-i18n="motifMapAllHelp"
+                    >every stitch may use any yarn, so the background gets texture.</span
+                  ></span
+                ></label
               >
             </section>
           </fieldset>

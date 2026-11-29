@@ -1,21 +1,26 @@
 import { mapToPalette } from "./mapToPalette.js"
 import { voteGrid } from "./voteGrid.js"
+import { areaCandidates, mapWithin } from "./areaMapping.js"
 
 // Stitches always map by source colour; yarn is only what gets knitted/displayed.
 // With `image` (the full-size pixels, kept by reference) each stitch is a majority vote of its
 // image pixels (voteGrid), also on every later remap; without it, the nearest colour to `pixels`.
-export function buildPattern(pixels, palette, image) {
+// With `areas` ({ stitches: [row][stitch] true = motif, mapping }) each stitch only uses the colours
+// of its area (areaMapping), also on every later remap.
+export function buildPattern(pixels, palette, image, areas) {
   const sources = palette.map((entry) => entry.source)
-  const averaged = mapToPalette(pixels, sources)
-  if (!image) return { pixels, palette, grid: averaged }
+  const candidatesAt = areas ? areaCandidates(palette, areas) : undefined
+  const averaged = candidatesAt ? mapWithin(pixels, sources, candidatesAt) : mapToPalette(pixels, sources)
+  const pattern = { pixels, palette, ...(image && { image }), ...(areas && { areas }) }
+  if (!image) return { ...pattern, grid: averaged }
 
   const size = { stitches: pixels[0].length, rows: pixels.length }
-  return { pixels, palette, image, grid: voteGrid(image, size, sources, averaged) }
+  return { ...pattern, grid: voteGrid(image, size, sources, averaged, candidatesAt) }
 }
 
 // Remaps the stitches, keeps other fields (e.g. size)
 function withPalette(pattern, palette) {
-  return { ...pattern, ...buildPattern(pattern.pixels, palette, pattern.image) }
+  return { ...pattern, ...buildPattern(pattern.pixels, palette, pattern.image, pattern.areas) }
 }
 
 export function setYarn(pattern, index, yarn) {

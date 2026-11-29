@@ -542,6 +542,28 @@ canvas.marking {
   gap: 8px;
 }
 
+.motif-mark-buttons + .motif-mark-buttons {
+  margin-top: 8px;
+}
+
+.motif-mark-buttons [aria-pressed="true"] {
+  font-weight: bold;
+  outline: 2px solid currentColor;
+}
+
+#motif-split {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.motif-split-slider {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 /* Long press restores a stitch; no text selection or iOS callout */
 canvas {
   -webkit-touch-callout: none;

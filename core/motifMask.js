@@ -45,6 +45,21 @@ export function quickSelect(grid, x, y) {
   return selected
 }
 
+// Square of `brushSize` × `brushSize` stitches centred on (x, y), cut off at the chart edge
+export function brushStitches({ stitches, rows }, x, y, brushSize) {
+  if (!Number.isInteger(brushSize) || brushSize < 1 || brushSize % 2 === 0) {
+    throw new Error("brush size must be a positive odd integer")
+  }
+  const reach = (brushSize - 1) / 2
+
+  return Array.from({ length: rows }, (_, row) =>
+    Array.from(
+      { length: stitches },
+      (_, stitch) => Math.abs(stitch - x) <= reach && Math.abs(row - y) <= reach,
+    ),
+  )
+}
+
 // Pixels of the stitches marked in `stitchMask` set to `value`; the rest kept
 export function markStitches(mask, size, stitchMask, value) {
   assertStitchMask(stitchMask, size)

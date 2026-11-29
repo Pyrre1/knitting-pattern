@@ -1,4 +1,4 @@
-import { areaColours } from "../areaColours.js"
+import { areaColours, areaPalette, splitYarns } from "../areaColours.js"
 
 const RED = [220, 0, 0]
 const YELLOW = [255, 220, 0]
@@ -84,5 +84,41 @@ describe("areaColours", () => {
 
     expect(() => areaColours(pixels, motifMask, { motif: 0, background: 2 })).toThrow("motif yarns")
     expect(() => areaColours(pixels, motifMask, { motif: 1, background: 1.5 })).toThrow("background yarns")
+  })
+})
+
+describe("splitYarns", () => {
+  test("first split gives the motif the odd yarn", () => {
+    expect(splitYarns(5)).toEqual({ motif: 3, background: 2 })
+    expect(splitYarns(4)).toEqual({ motif: 2, background: 2 })
+  })
+
+  test("fewer yarns are taken from the background first", () => {
+    expect(splitYarns(4, { motif: 3, background: 2 })).toEqual({ motif: 3, background: 1 })
+  })
+
+  test("the background keeps one yarn; then the motif gives", () => {
+    expect(splitYarns(2, { motif: 3, background: 2 })).toEqual({ motif: 1, background: 1 })
+  })
+
+  test("more yarns go to the motif", () => {
+    expect(splitYarns(6, { motif: 3, background: 2 })).toEqual({ motif: 4, background: 2 })
+  })
+
+  test("needs at least 2 yarns", () => {
+    expect(() => splitYarns(1)).toThrow("need at least 2 yarns to split")
+  })
+})
+
+describe("areaPalette", () => {
+  test("labels each colour with its area; a merged near-duplicate serves both", () => {
+    const motifColour = (x, y) => (x < MOTIF_FROM + 2 ? GREEN : redYellowMotif(y))
+    const pixels = image((x, y) => (x >= MOTIF_FROM ? motifColour(x, y) : GREEN))
+
+    expect(areaPalette(pixels, motifMask, { motif: 2, background: 1 })).toEqual([
+      { colour: GREEN, area: "both" },
+      { colour: RED, area: "motif" },
+      { colour: YELLOW, area: "motif" },
+    ])
   })
 })

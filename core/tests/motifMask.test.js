@@ -1,4 +1,4 @@
-import { quickSelect, markStitches, maskToStitches, emptyMask } from "../motifMask.js"
+import { quickSelect, markStitches, maskToStitches, emptyMask, brushStitches } from "../motifMask.js"
 
 describe("quickSelect", () => {
   test("selects the clicked stitch and every touching stitch of the same colour, corners included", () => {
@@ -108,5 +108,30 @@ describe("maskToStitches", () => {
     const mask = Array.from({ length: 7 }, () => Array(8).fill(false))
 
     expect(maskToStitches(markStitches(mask, size, stitchMask, true), size)).toEqual(stitchMask)
+  })
+})
+
+describe("brushStitches", () => {
+  const size = { stitches: 4, rows: 3 }
+
+  test("size 1 is the stitch itself", () => {
+    expect(brushStitches(size, 2, 1, 1)).toEqual([
+      [false, false, false, false],
+      [false, false, true, false],
+      [false, false, false, false],
+    ])
+  })
+
+  test("size 3 is a square around the stitch, cut off at the edge", () => {
+    expect(brushStitches(size, 0, 0, 3)).toEqual([
+      [true, true, false, false],
+      [true, true, false, false],
+      [false, false, false, false],
+    ])
+  })
+
+  test("rejects an even or missing size", () => {
+    expect(() => brushStitches(size, 0, 0, 2)).toThrow("brush size must be a positive odd integer")
+    expect(() => brushStitches(size, 0, 0, 0)).toThrow("brush size must be a positive odd integer")
   })
 })

@@ -23,3 +23,19 @@ export function nearestIndex(px, palette) {
 
   return best
 }
+
+// Nearest of the palette entries at `indexes` → palette index
+export function nearestOf(px, palette, indexes) {
+  let best = indexes[0]
+  let bestDistance = colourDistance(px, palette[best])
+
+  for (const index of indexes) {
+    const distance = colourDistance(px, palette[index])
+    if (distance < bestDistance) {
+      best = index
+      bestDistance = distance
+    }
+  }
+
+  return best
+}
