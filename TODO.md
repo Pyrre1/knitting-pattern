@@ -76,6 +76,20 @@ Deferred until after the local visual MVP.
 - [ ] Small fix (reported 2026-11-27): default "Start from" should be top down, not bottom up (`#knit-start` in
       `frontend/index.html`: first option is `bottom`; "Knit" stays back and forth). Check that a restored form
       still keeps the user's choice. Changes entry (en + sv).
+- [ ] Small fix (reported 2026-12-01): one "Number of yarns" dropdown instead of two. Now `#yarn-count`
+      (2–4 / More…) opens a second select `#yarn-count-more` (5–8 / Max → 9–20); the extra select is
+      distracting. Keep the warnings (`yarnCount.js` `confirm` / `allow`, once per visit) and `read` / `set` /
+      `sync` / `max`. Changes entry (en + sv).
+- [ ] "Calculating…" indicator (idea 2026-12-01): show it while the pattern recalculates (fine-tune, motif
+      marking, slider / mapping, yarn count), instead of "may take a few seconds" texts. Recalculation runs on
+      the main thread, so the indicator must paint before the work starts (e.g. wait one frame). Changes entry.
+- [ ] Automatic colour grouping (moved from Phase F2 a), 2026-12-01; backup for manual motif marking):
+      group colours (hue / area) and spread yarns across groups. Faster and asks nothing of the user, but
+      riskier: may help some logos and spoil others. Offer it as a trial: "Try automatic grouping" → result
+      shown → "Revert" restores the previous pattern kept in memory (no recalculation; one pattern object is
+      cheap). Risk: a colour in both groups (green grass and green leaves) gives two near-identical yarns.
+      Fix: merge near-duplicates (as `core/areaColours.js` does) and give the freed yarn back to the group
+      that needs it. Do only if users find marking too heavy.
 - [ ] Bug (reported 2026-11-22): stitch view made the page very slow on a phone (Galaxy S23 Ultra), barely
       scrollable; simple logo, 60 cm wide. Not reproduced yet. Suspects: canvas too large for the phone
       (cell size × stitches), stitch drawing cost per redraw, a redraw loop, or touch/scroll on the canvas

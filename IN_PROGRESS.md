@@ -4,15 +4,15 @@ Empty = no phase active: pick one from TODO.md. -->
 
 ### Phase F2 — yarn advice tuning + clean-up tools (discuss first)
 Part 1 (tuning, fine-tune, vote, yarn advice redesign) done → DONE.md "Phase F2 — part 1".
-- [ ] Advanced toolbox (redesigned 2026-11-24: "Advanced settings" button opens a framed box; tip box replaced
-      by Auto improve + Undo; toolbox built, more tools to add): one Advanced box holding all clean-up tools:
-      fine-tune colours (built), flagged yarns list (built, both in `#advanced`),
-      motif/background focus (colour budget below). Each tool says it may take time.
+- [x] ✔ (2026-12-01) Advanced toolbox ("Advanced settings" button opens a framed box `#advanced`; tip box
+      replaced by Auto improve + Undo): fine-tune colours, flagged yarns list, Mark motif, motif ↔ background
+      slider + mapping choices. "May take a few seconds" only on fine-tune and Mark motif; decided 2026-12-01:
+      no note on slider / mapping (no clutter; result shows on release). More tools may be added later.
 - [ ] Plain, pedagogical help text for each tool: many users are not technical and only want to knit,
       embroider or crochet. Show only when it applies; no jargon. Decided 2026-11-27: an (i) beside each tool
       opens a short text on click/tap (native `<details>`, no JS; hover alone fails on phones). Write last,
       once all tools exist.
-- [ ] Colour budget by importance, under an "Advanced settings" box. Removing yarns from a flower on grass
+- [x] ✔ (2026-12-01, b) done, a) to backlog) Colour budget by importance, under an "Advanced settings" box. Removing yarns from a flower on grass
       flattens the flower almost at once (flower ≈ 10 % of the image, grass and leaves hold most hues),
       so e.g. 8 greens + 1 flower colour instead of 3 + 3. Decided: build b) first, a) later as a lazy backup.
       b) manual (first), decided 2026-11-27: mark the motif on the chart; colours are picked per area.
@@ -45,10 +45,5 @@ Part 1 (tuning, fine-tune, vote, yarn advice redesign) done → DONE.md "Phase F
             Decided: background never flagged (one area is simpler); shared (`both`) yarns never flagged; − yarn
             disabled at 1 motif yarn (tooltip: use the slider); Undo keeps the split. Advice still simulates
             removal with nearest of the whole palette (not area rules): order only, detection only.
-      a) automatic (later, backup): group colours (hue / area) and spread yarns across groups. Faster and
-         asks nothing of the user, but riskier: may help some logos and spoil others. Offer it as a trial:
-         "Try automatic grouping" → result shown → "Revert" restores the previous pattern kept in memory
-         (no recalculation; one pattern object is cheap).
-      Risk (both): a colour in both areas (green grass and green leaves in the motif) gives two near-identical
-      yarns. Fix: merge near-duplicates afterwards (`yarnAdvice` near check) and give the freed yarn back
-      to the area that needs it.
+      a) automatic → moved to TODO.md Backlog (2026-12-01).
+      Risk (both) handled for b) by the near-duplicate merge in `core/areaColours.js`.
