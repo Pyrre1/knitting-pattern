@@ -237,6 +237,7 @@ const yarnButtons = initYarnButtons({
   saveColours,
   restoreColours,
   motifYarns: () => (motifMark.applied() ? (motifSplit.save()?.motif ?? null) : null),
+  rotation: () => byId("rotate").value,
 })
 const advanced = initAdvanced({
   onToggle: (open) => {

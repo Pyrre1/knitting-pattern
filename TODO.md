@@ -8,8 +8,10 @@ Similar past work: see the index at the top of DONE.md; grep -n "### Phase X" DO
 One phase per chat. Start a chat with "Do Phase X"; decisions in each phase are settled.
 
 **Next (found 2026-12-03, before F3):**
-- [ ] Bug: Auto improve flips back and forth: Sample1 2 → 5 → 3 → 5 → 3 …, Sample2 2 → 4 → 3 → 4 …
-      (fewer by `yarnAdvice` vs more by `bestYarnCount`; fine-tune was meant to stop this, see `yarnButtons.js`).
+- [x] Bug: Auto improve flips back and forth (fixed 2026-12-04: `bestYarnCount` votes per stitch; guard in
+      `yarnButtons.js`: no Auto up to a count Auto just stepped down from). Samples 1 and 2 now 2 → 3.
+- [ ] Small logos (logo-with-text ≤ 20 cm): Auto goes 2 → 4 → 3. Fine-tuned 4 yarns merge black text into
+      red and leave one yarn empty, though trial colours find black, red, green, white. Look at `pickColours`.
 - [ ] Low priority: Change colours still drop at some sizes after the near match in `keepYarns` (tested
       2026-12-04). Find how far the sources move between sizes (log `colourDistance`), then decide.
 - [ ] Check: left-out yarns (`yarnFlags.js`) are kept by exact source colour; at another size the colours can

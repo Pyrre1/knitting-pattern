@@ -8,6 +8,19 @@ const PUBLISHED = ["2026-11-25", "2026-11-22", "2026-11-12", "2026-11-09"]
 // Hand-written changelog, newest first. Each entry needs en and sv; kinds: add, fix, remove.
 const CHANGES = [
   {
+    date: "2026-12-04",
+    en: {
+      fix: [
+        "Auto improve no longer switches back and forth between two yarn counts, and it no longer suggests yarns that no stitch would use.",
+      ],
+    },
+    sv: {
+      fix: [
+        "Förbättra automatiskt växlar inte längre fram och tillbaka mellan två antal garner, och föreslår inte längre garner som ingen maska skulle använda.",
+      ],
+    },
+  },
+  {
     date: "2026-12-03",
     en: {
       add: [

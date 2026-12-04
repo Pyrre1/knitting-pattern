@@ -1,5 +1,6 @@
 import { motifAdvice } from "../core/yarnAdvice.js"
 import { bestYarnCount, trialColours, TRIAL_COLOURS } from "../core/bestYarnCount.js"
+import { rotateGrid } from "../core/rotateGrid.js"
 import { translate } from "./i18n.js"
 
 // Advice only from this many yarns: 2 yarns cannot go lower
@@ -14,18 +15,33 @@ const byId = (id) => document.getElementById(id)
 // changeCount(count, { fineTune }) recalculates with that count; false when the user cancelled.
 // saveColours() → colour choices to go back to, restoreColours(saved) → goes back (false = cancelled).
 // motifYarns() → the marked motif's yarns, or null without a motif: then the buttons change only those.
-export function initYarnButtons({ yarnCount, changeCount, saveColours, restoreColours, motifYarns }) {
+// rotation() → the turn the pattern was calculated with (rotateGrid), to match the image to its stitches.
+export function initYarnButtons({
+  yarnCount,
+  changeCount,
+  saveColours,
+  restoreColours,
+  motifYarns,
+  rotation,
+}) {
   // Colour choices before each button change, newest last; a manual count change clears it
   let history = []
   // { best } yarn count for Auto improve (null = none found), or null when not an image pattern
   let state = null
+  // { from, to } of the last Auto improve step down: going back up from `to` would flip between
+  // the two counts, when the up count (trial colours) and the down count (yarnAdvice) disagree
+  let autoDown = null
 
-  // Per image: trial colours are slow to find
+  // Per image: trial colours are slow to find, and turning the image is not free either
   const trials = new WeakMap()
+  const turned = new WeakMap()
 
+  // → false when the user cancelled
   async function step(count, options) {
     history.push(saveColours())
-    if (!(await changeCount(count, options))) history.pop()
+    const changed = await changeCount(count, options)
+    if (!changed) history.pop()
+    return changed
   }
 
   byId("yarn-less").addEventListener("click", () => step(yarnCount.read() - 1))
@@ -35,7 +51,14 @@ export function initYarnButtons({ yarnCount, changeCount, saveColours, restoreCo
   })
   byId("yarn-auto").addEventListener("click", async () => {
     const { best } = state
-    if (best < yarnCount.read()) return step(best)
+    const count = yarnCount.read()
+    if (best < count) {
+      // Set before the step: the recalculation updates the suggestion
+      const before = autoDown
+      autoDown = { from: count, to: best }
+      if (!(await step(best))) autoDown = before
+      return
+    }
     // Without fine-tuning a soft edge can take the added yarn, and the next click would remove it again
     if (await yarnCount.allow(best)) await step(best, { fineTune: true })
   })
@@ -68,12 +91,20 @@ export function initYarnButtons({ yarnCount, changeCount, saveColours, restoreCo
     const count = yarnCount.read()
     if (count >= TRIAL_COLOURS) return null
     if (!trials.has(image)) trials.set(image, trialColours(image))
-    const best = bestYarnCount(trials.get(image), pattern.pixels)
+    const best = bestYarnCount(trials.get(image), turnedImage(image), pattern.pixels)
+    if (autoDown?.to === count && best >= autoDown.from) return null
     return best !== null && best > count ? best : null
+  }
+
+  function turnedImage(image) {
+    const turn = rotation()
+    if (turned.get(image)?.turn !== turn) turned.set(image, { turn, pixels: rotateGrid(image, turn) })
+    return turned.get(image).pixels
   }
 
   function clear() {
     history = []
+    autoDown = null
   }
 
   function render() {
