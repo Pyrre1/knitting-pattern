@@ -15,6 +15,7 @@ const CHANGES = [
         "Print leaves out the instructions unless you tick “Include instructions in print”.",
         "Painting: brush size 1, 3 or 5 stitches, Fill for a whole patch of one colour, and ↺ to put back the calculated stitches.",
         "New defaults: 4 yarns and knitting top down.",
+        "Saved PNG and PDF files are named after the image or text, with date and time, so they no longer replace each other.",
       ],
       fix: [
         "The estimated size is shown in inches when you work in inches.",
@@ -32,6 +33,7 @@ const CHANGES = [
         "Utskriften tar inte med instruktionerna om du inte kryssar i ”Ta med instruktioner i utskrift”.",
         "Målning: penselstorlek 1, 3 eller 5 maskor, Fyll för en hel yta av en färg, och ↺ för att sätta tillbaka de beräknade maskorna.",
         "Nya standardval: 4 garner och stickning uppifrån och ned.",
+        "Sparade PNG- och PDF-filer får namn efter bilden eller texten, med datum och tid, så de inte längre ersätter varandra.",
       ],
       fix: [
         "Den beräknade storleken visas i tum när du arbetar i tum.",

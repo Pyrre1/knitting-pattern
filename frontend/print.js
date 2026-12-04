@@ -40,7 +40,7 @@ const byId = (id) => document.getElementById(id)
 // Returns updatePaper(), to call when a pattern is rendered (the swatch unit picks the paper).
 // Normal print leaves paper and orientation to the print dialog; print in scale sets them,
 // since tiles are planned before the dialog opens and it does not report changes back.
-export function initPrint({ getInfo, chart, ask }) {
+export function initPrint({ getInfo, chart, ask, fileName }) {
   const pageRule = createPageRule()
   const updatePaper = () => {
     document.querySelectorAll(".scale-option").forEach((element) => {
@@ -52,6 +52,8 @@ export function initPrint({ getInfo, chart, ask }) {
   for (const id of ["paper", "paper-size", "print-in-scale"]) byId(id).addEventListener("change", updatePaper)
   // Moved into the side column on page 1 while printing, then put back
   let moved = []
+  // The browser names the PDF after the page title; null = not changed
+  let savedTitle = null
 
   byId("print").addEventListener("click", async () => {
     const pages = estimatePages(chart())
@@ -65,12 +67,14 @@ export function initPrint({ getInfo, chart, ask }) {
   // Off by default (the chart is what most print); also covers a value the browser restored
   syncInstructions()
   byId("save-png").addEventListener("click", () =>
-    savePng(byId("png-info").checked ? infoLines(getInfo()) : null),
+    savePng(byId("png-info").checked ? infoLines(getInfo()) : null, fileName()),
   )
 
   // Ctrl+P also lands here, not only the button
   window.addEventListener("beforeprint", () => {
     if (byId("result").hidden) return
+    savedTitle = document.title
+    document.title = fileName()
     updatePaper()
     renderInfoBlock(infoLines(getInfo()))
     if (inScale()) {
@@ -80,6 +84,10 @@ export function initPrint({ getInfo, chart, ask }) {
     }
   })
   window.addEventListener("afterprint", () => {
+    if (savedTitle !== null) {
+      document.title = savedTitle
+      savedTitle = null
+    }
     if (byId("result").hidden) return
     moved.forEach(({ node, parent, next }) => parent.insertBefore(node, next))
     moved = []
@@ -367,13 +375,13 @@ function drawPrintChart(settings, info) {
 }
 
 // Chart as shown; with lines, an info strip is added under it
-function savePng(lines) {
+function savePng(lines, name) {
   const chart = byId("grid")
   const canvas = lines ? withInfoStrip(chart, lines) : chart
   canvas.toBlob((blob) => {
     const link = document.createElement("a")
     link.href = URL.createObjectURL(blob)
-    link.download = "knitting-pattern.png"
+    link.download = `${name}.png`
     link.click()
     // Revoking straight away can cancel the download in some browsers
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)

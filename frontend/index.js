@@ -5,6 +5,7 @@ import { setYarn, paintCell, dropEmptyColour, dropIndex, hasStitches } from "../
 import { rowInstructions, formatInstruction } from "../core/rowInstructions.js"
 import { toGlyph, composeText, fitRows, textPattern } from "../core/textGrid.js"
 import { rotateGrid, rotateGauge } from "../core/rotateGrid.js"
+import { patternFileName } from "../core/fileName.js"
 import {
   translate,
   translatePage,
@@ -54,6 +55,8 @@ let pixels = null
 let pattern = null
 // 'image' or 'text'; text mode always uses 2 yarns and restores the image count after
 let source = "image"
+// Uploaded file name, for saved file names
+let imageName = ""
 let imageYarnCount = null
 const glyphCache = new Map()
 // Painting: selected palette index or 'swap' (2 yarns), grids before each stroke, cell size of the last draw
@@ -94,6 +97,7 @@ byId("image").addEventListener("change", async (event) => {
   // One source at a time: an image replaces typed text
   byId("text").value = ""
   byId("image-name").textContent = file.name
+  imageName = file.name
   source = "image"
   pixels = await loadPixels(file)
   generate()
@@ -228,7 +232,7 @@ initAbout()
 initBanner()
 initMenu()
 initChanges()
-const updatePaper = initPrint({ getInfo: printInfo, chart: chartSettings, ask })
+const updatePaper = initPrint({ getInfo: printInfo, chart: chartSettings, ask, fileName })
 
 const yarnButtons = initYarnButtons({
   yarnCount,
@@ -836,6 +840,13 @@ function isQuarterTurn(turn) {
 }
 
 // Settings for the print info block and PNG strip
+// Name for saved PNG / PDF; built at save time so the time stamp is current
+function fileName() {
+  return source === "text"
+    ? patternFileName({ text: byId("text").value, date: new Date() })
+    : patternFileName({ imageName, date: new Date() })
+}
+
 function printInfo() {
   const rotate = byId("rotate").value
   return {
