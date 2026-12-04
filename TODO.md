@@ -12,9 +12,9 @@ One phase per chat. Start a chat with "Do Phase X"; decisions in each phase are 
       `yarnButtons.js`: no Auto up to a count Auto just stepped down from). Samples 1 and 2 now 2 → 3.
 - [ ] Small logos (logo-with-text ≤ 20 cm): Auto goes 2 → 4 → 3. Fine-tuned 4 yarns merge black text into
       red and leave one yarn empty, though trial colours find black, red, green, white. Look at `pickColours`.
-- [ ] Bug (found 2026-12-04): Auto improve is disabled when the yarn count is already "best", even if one
-      yarn is a blend. Auto also turns on fine-tune, which may remove the blend. Idea: on a new image, until
-      Auto has run once, allow Auto (turn on fine-tune, then recount). Look at `yarnButtons.js` `render`.
+- [x] Bug (found 2026-12-04): Auto improve disabled at the "best" count even with a blend yarn (fixed
+      2026-12-04: Auto turns on fine-tune when the count is right; one click now runs all steps until nothing
+      is left, max 4, one Undo; "No difference" fine-tune note removed: it was wrong when a yarn went empty).
 - [ ] Low priority: Change colours still drop at some sizes after the near match in `keepYarns` (tested
       2026-12-04). Find how far the sources move between sizes (log `colourDistance`), then decide.
 - [ ] Check: left-out yarns (`yarnFlags.js`) are kept by exact source colour; at another size the colours can
@@ -68,6 +68,11 @@ or default top down (Backlog, first item).
 ## Backlog
 
 Deferred until after the local visual MVP.
+
+**Cosmetics:**
+- [ ] Painting row (found 2026-12-04): with many yarns (up to 20) Fill and Undo wrap to the next line. Keep
+      "Brush size" and its 1 / 3 / 5 together on one line (no wrap inside that group); see `paintTools.js`
+      and `style.css`.
 
 - [ ] Feature (asked 2026-12-04, low priority: workaround is + yarn): "Add empty yarn" in the painting row, to
       paint with a new yarn without recalculating (no remap, grid unchanged; core `addColour` remaps, so a
