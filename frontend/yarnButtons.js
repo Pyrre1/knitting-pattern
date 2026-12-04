@@ -79,6 +79,9 @@ export function initYarnButtons({
     const count = yarnCount.read()
     // Right count, but without fine-tuning one yarn can be a blend of two others (e.g. along edges)
     if (best === null) return changeCount(count, { fineTune: true })
+    // A blend yarn often means a soft edge took the yarn of a real colour (e.g. black text): fine-tune
+    // first at the same count. Stepping down would drop the blend but not bring the colour back.
+    if (best < count && !fineTuneOn()) return changeCount(count, { fineTune: true })
     if (best < count) {
       const before = autoDown
       autoDown = { from: count, to: best }

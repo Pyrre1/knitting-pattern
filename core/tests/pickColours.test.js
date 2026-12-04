@@ -40,6 +40,15 @@ describe("Pick colours", () => {
     for (const colour of [WHITE, BLACK, RED, GREEN]) expect(hasColour(colours, colour)).toBe(true)
   })
 
+  test("a small distinct colour keeps its yarn at a small size", () => {
+    // Averaged stitches spread over the soft-edge trial colours, so too few were flagged
+    const pixels = softLogo()
+    const scaled = imageScaler(pixels, { stitches: 20, rows: 20 })
+
+    const colours = pickColours(pixels, scaled, 4)
+    for (const colour of [WHITE, BLACK, RED, GREEN]) expect(hasColour(colours, colour)).toBe(true)
+  })
+
   test("falls back to the basic colours when too few are flagged", () => {
     // Wide areas of every shade: no thin edges to drop
     const shades = [0, 36, 72, 108, 144, 180, 216, 252]

@@ -10,8 +10,10 @@ One phase per chat. Start a chat with "Do Phase X"; decisions in each phase are 
 **Next (found 2026-12-03, before F3):**
 - [x] Bug: Auto improve flips back and forth (fixed 2026-12-04: `bestYarnCount` votes per stitch; guard in
       `yarnButtons.js`: no Auto up to a count Auto just stepped down from). Samples 1 and 2 now 2 → 3.
-- [ ] Small logos (logo-with-text ≤ 20 cm): Auto goes 2 → 4 → 3. Fine-tuned 4 yarns merge black text into
-      red and leave one yarn empty, though trial colours find black, red, green, white. Look at `pickColours`.
+- [x] Small logos (logo-with-text ≤ 20 cm): Auto goes 2 → 4 → 3. Fine-tuned 4 yarns merge black text into
+      red and leave one yarn empty, though trial colours find black, red, green, white. (fixed 2026-12-04:
+      `pickColours` votes per stitch; Auto fine-tunes at the same count before stepping down, else starting
+      at 4 dropped the blend, never got black, and the `autoDown` guard blocked 3 → 4.)
 - [x] Bug (found 2026-12-04): Auto improve disabled at the "best" count even with a blend yarn (fixed
       2026-12-04: Auto turns on fine-tune when the count is right; one click now runs all steps until nothing
       is left, max 4, one Undo; "No difference" fine-tune note removed: it was wrong when a yarn went empty).
