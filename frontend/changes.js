@@ -15,6 +15,7 @@ const CHANGES = [
         "Print leaves out the instructions unless you tick “Include instructions in print”.",
       ],
       fix: [
+        "The estimated size is shown in inches when you work in inches.",
         "Auto improve no longer switches back and forth between two yarn counts, and it no longer suggests yarns that no stitch would use.",
       ],
     },
@@ -24,6 +25,7 @@ const CHANGES = [
         "Utskriften tar inte med instruktionerna om du inte kryssar i ”Ta med instruktioner i utskrift”.",
       ],
       fix: [
+        "Den beräknade storleken visas i tum när du arbetar i tum.",
         "Förbättra automatiskt växlar inte längre fram och tillbaka mellan två antal garner, och föreslår inte längre garner som ingen maska skulle använda.",
       ],
     },

@@ -145,7 +145,8 @@ const STRINGS = {
     changeAdd: "Added",
     changeFix: "Fixed",
     changeRemove: "Removed",
-    sizeInfo: "Estimated size of finished fabric: {stitches} stitches × {rows} rows · {width} × {height} cm",
+    sizeInfo:
+      "Estimated size of finished fabric: {stitches} stitches × {rows} rows · {width} × {height} {unit}",
     paletteHint:
       "These are the colours that best match your design. Click Change to pick another yarn colour, or click the colour next to it to restore the matched colour.",
     paintHint:
@@ -385,7 +386,8 @@ const STRINGS = {
     changeAdd: "Nytt",
     changeFix: "Rättat",
     changeRemove: "Borttaget",
-    sizeInfo: "Beräknad storlek på färdigt projekt: {stitches} maskor × {rows} varv · {width} × {height} cm",
+    sizeInfo:
+      "Beräknad storlek på färdigt projekt: {stitches} maskor × {rows} varv · {width} × {height} {unit}",
     paletteHint:
       "Det här är färgerna som bäst matchar din design. Klicka på Byt för att välja en annan garnfärg, eller på färgen bredvid för att återställa den matchade färgen.",
     paintHint:

@@ -18,7 +18,7 @@ import { initAbout } from "./about.js"
 import { initBanner } from "./banner.js"
 import { initMenu } from "./menu.js"
 import { initChanges } from "./changes.js"
-import { initPrint } from "./print.js"
+import { finishedSize, initPrint } from "./print.js"
 import { initYarnCount } from "./yarnCount.js"
 import { initYarnButtons } from "./yarnButtons.js"
 import { initYarnFlags } from "./yarnFlags.js"
@@ -680,8 +680,7 @@ function render() {
   const sizeText = translate("sizeInfo", {
     stitches: size.stitches,
     rows: size.rows,
-    width: formatNumber(size.widthCm, 1),
-    height: formatNumber(size.heightCm, 1),
+    ...finishedSize(size, byId("width-unit").value, swatchUnit()),
   })
   byId("size-info").textContent = sizeText
   byId("size-info-bottom").textContent = sizeText

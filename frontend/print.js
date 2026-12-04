@@ -250,9 +250,8 @@ function tileOverview({ across, tiles }) {
 // [label, value] pairs, the same for print and PNG; the last pair is the footer (no label)
 export function infoLines({ swatch, size, widthUnit, letter, rotate, options }) {
   const swatchUnit = unitName(swatch.unit)
-  // Final size follows the width unit; a width in stitches falls back to the swatch unit
-  const lengthUnit = widthUnit === "stitches" ? swatch.unit : widthUnit
-  const length = (cm) => formatNumber(lengthUnit === "inch" ? cm / CM_PER_INCH : cm, 1)
+  const finalSize = finishedSize(size, widthUnit, swatch.unit)
+  const lengthUnit = finalUnit(widthUnit, swatch.unit)
 
   const lines = [
     [
@@ -270,9 +269,7 @@ export function infoLines({ swatch, size, widthUnit, letter, rotate, options }) 
       translate("infoSizeValue", {
         stitches: size.stitches,
         rows: size.rows,
-        width: length(size.widthCm),
-        height: length(size.heightCm),
-        unit: unitName(lengthUnit),
+        ...finalSize,
       }),
     ],
   ]
@@ -281,7 +278,7 @@ export function infoLines({ swatch, size, widthUnit, letter, rotate, options }) 
       translate("infoLetter"),
       translate(letter.inStitches ? "infoLetterStitches" : "infoLetterRows", {
         n: letter.count,
-        length: length(letter.cm),
+        length: lengthIn(lengthUnit, letter.cm),
         unit: unitName(lengthUnit),
       }),
     ])
@@ -305,6 +302,20 @@ function footer() {
   const site = APP_NAME ? `${APP_NAME} - ${url}` : url
   const date = new Date().toLocaleDateString(getLanguage())
   return `${translate("createdAt", { site })} · ${date} · ${translate("prototype")}`
+}
+
+// Finished width × height in the width unit; a width in stitches falls back to the swatch unit
+export function finishedSize(size, widthUnit, swatchUnit) {
+  const unit = finalUnit(widthUnit, swatchUnit)
+  return { width: lengthIn(unit, size.widthCm), height: lengthIn(unit, size.heightCm), unit: unitName(unit) }
+}
+
+function finalUnit(widthUnit, swatchUnit) {
+  return widthUnit === "stitches" ? swatchUnit : widthUnit
+}
+
+function lengthIn(unit, cm) {
+  return formatNumber(unit === "inch" ? cm / CM_PER_INCH : cm, 1)
 }
 
 function unitName(unit) {
