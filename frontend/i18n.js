@@ -66,7 +66,7 @@ const STRINGS = {
     advancedTitle: "Advanced settings",
     advancedHide: "Hide advanced settings",
     fineTune: "Fine-tune colours",
-    fineTuneHelp: "For when a small part, such as thin text, got the wrong colour. May take a few seconds.",
+    fineTuneHelp: "Use it when a small part, such as thin text or an outline, got the wrong colour.",
     fineTuneUnchanged: "No difference for this image.",
     motifMark: "Mark motif",
     motifMarkStop: "Stop marking",
@@ -78,19 +78,21 @@ const STRINGS = {
     motifToolEraser: "Eraser",
     motifBrushSize: "Size",
     motifMarkHelp:
-      "Mark the main part of the picture, e.g. a flower on grass, so it gets yarns of its own. Quick select: click a part to add it, together with every touching stitch of the same colour; right-click (on a touch screen: hold) removes it. Brush and Eraser: drag over stitches to add or remove them. Ctrl+Z undoes, Ctrl+Y redoes. The rest of the chart is dimmed while you mark. The colours are picked again when you stop marking; this may take a few seconds.",
+      "Quick select: click a part to add it, together with every touching stitch of the same colour; right-click (on a touch screen: hold) removes it. Brush and Eraser: drag over stitches to add or remove them. Ctrl+Z undoes, Ctrl+Y redoes. The rest of the chart is dimmed while you mark. The colours are picked again when you stop marking.",
     motifSplitTitle: "Yarns for the background and the motif",
     motifMapSeparate: "Motif separate",
     motifMapSeparateHelp:
-      "the motif and the background each keep their own yarns, so you can change the background yarns without changing the motif.",
+      "Motif separate: the motif and the background each keep their own yarns, so you can change the background yarns without changing the motif.",
     motifMapFocus: "Motif focus",
-    motifMapFocusHelp: "the motif may also use the background yarns, for more detail in the motif.",
+    motifMapFocusHelp:
+      "Motif focus: the motif may also use the background yarns, for more detail in the motif.",
     motifMapAll: "Max detail",
-    motifMapAllHelp: "every stitch may use any yarn, so the background gets texture.",
+    motifMapAllHelp: "Max detail: every stitch may use any yarn, so the background gets texture.",
     motifSplitMotif: "Motif",
     motifSplitBackground: "Background",
     yarnFlagsTitle: "Choose which yarns to leave out",
-    yarnFlagsHelp: "Untick a yarn this image may not need: its stitches get the closest yarn that is left.",
+    yarnFlagsHelp:
+      "This picture may not need these yarns: they are almost the same as another yarn, or show up only where two colours meet. Untick one to leave it out; its stitches get the closest yarn that is left.",
     flagEmpty: "has no stitches",
     flagNear: "looks almost the same as",
     flagBlend: "is only a soft edge between",
@@ -146,7 +148,7 @@ const STRINGS = {
     paletteHint:
       "These are the colours that best match your design. Click Change to pick another yarn colour, or click the colour next to it to restore the matched colour.",
     paintHint:
-      "To paint in missed stitches, pick a letter in the “Select to paint” section below (or press 1–9 or A–T, Esc to stop) and paint in the chart. Right-click (on touch: press and hold) restores the original stitch. Ctrl+Z undoes.",
+      "To paint in missed stitches, pick a letter under “Select to paint” below and paint in the chart.",
     swapHint: "⇄ (or S) flips stitches to the other yarn.",
     changeColour: "Change",
     paintWith: "Paint with this yarn",
@@ -165,7 +167,6 @@ const STRINGS = {
     rowHelpTitle: "Shade wrong-side rows",
     stitchView: "Stitch view (preview)",
     stitchViewTitle: "Draws each stitch as a V. Paused while you paint or change a colour.",
-    stitchViewInfo: "With stitches shown, print preview and changes take longer.",
     stitchViewTooLarge:
       "This chart is too wide to show stitches clearly, so stitch view is turned off. It works on charts up to about 140 stitches wide.",
     print: "Print / Save PDF",
@@ -205,6 +206,36 @@ const STRINGS = {
       "Tip: without two-sided printing, print the odd pages, turn the stack over and print the even pages. In the print dialog, keep scale at 100 % (Default) so stitches print at the right size.",
     undo: "Undo",
     instructions: "Instructions",
+    helpMore: "More info",
+    swatchHelp:
+      "Knit a test square (swatch) with your yarn and needles, then count its stitches and rows. Knitted stitches are usually wider than they are tall, so this keeps the picture from getting stretched.",
+    swatchHelpSize:
+      "Do not make the square too small: the bigger it is, the more accurate. Most common is to count the stitches and rows inside 10 × 10 cm (4 × 4 inch). You can also enter any size, e.g. measure how many cm 30 stitches make, which is even more accurate.",
+    yarnsHelp:
+      "How many colours you knit with. Fewer is easier to knit; more keeps more detail. You can change it later under the chart.",
+    yarnsHelpOwn:
+      "Tick “I know my yarn colours” to match the colours with yarns you already have or plan to buy.",
+    textHelp:
+      "Only fonts that most computers and phones already have are listed. No fonts are downloaded, to keep the app light. Want another font? Write the text in that font in another program, take a screenshot and upload it as an image.",
+    imageHelp:
+      "Logos and drawings with a few clear colours work best. Photos work too, but need more yarns and lose detail.",
+    textSizeHelp:
+      "Letter height: how many rows tall each letter is. Spacing: empty stitches between letters. Fill: the letters are spread over the whole width.",
+    finalSizeHelp:
+      "How wide the finished piece should be. The height follows from the picture. Rotate: for knitting sideways, e.g. text along a scarf, or upside down for a folded brim or cuff.",
+    fineTuneShort: "May take a few seconds.",
+    motifMarkShort:
+      "Give the main part of the picture its own yarns, e.g. a pet or a flower when the background has a lot going on. May take a few seconds.",
+    motifSplitHelp: "The slider moves yarns between the background and the motif.",
+    paintHelp:
+      "Keys 1–9 or A–T pick a yarn, Esc stops painting. Right-click (on touch: press and hold) restores the original stitch. Ctrl+Z undoes.",
+    knitHelp:
+      "Knit back and forth: you turn the work after each row. In the round: you knit in a circle without turning.",
+    startFromHelp: "Start from: the direction you knit, from where you cast on to where you finish.",
+    rowHelpHelp:
+      "Row help: shades the rows you knit from the back (wrong side), so you can see where to read the chart the other way.",
+    stitchViewHelp:
+      "Stitch view: draws each stitch as a V, like real knitting. With it on, print preview and changes take longer.",
   },
   sv: {
     title: "Stickmönster",
@@ -272,7 +303,7 @@ const STRINGS = {
     advancedTitle: "Avancerade inställningar",
     advancedHide: "Dölj avancerade inställningar",
     fineTune: "Finjustera färger",
-    fineTuneHelp: "När en liten del, t.ex. tunn text, fick fel färg. Kan ta några sekunder.",
+    fineTuneHelp: "Använd det när en liten del, t.ex. tunn text eller en kontur, fick fel färg.",
     fineTuneUnchanged: "Ingen skillnad för den här bilden.",
     motifMark: "Markera motiv",
     motifMarkStop: "Sluta markera",
@@ -284,20 +315,22 @@ const STRINGS = {
     motifToolEraser: "Suddgummi",
     motifBrushSize: "Storlek",
     motifMarkHelp:
-      "Markera huvuddelen av bilden, t.ex. en blomma på gräs, så att den får egna garner. Snabbval: klicka på en del för att lägga till den, tillsammans med alla maskor i samma färg som rör vid den; högerklicka (pekskärm: håll kvar) för att ta bort den. Pensel och suddgummi: dra över maskor för att lägga till eller ta bort dem. Ctrl+Z ångrar, Ctrl+Y gör om. Resten av diagrammet tonas ner medan du markerar. Färgerna väljs om när du slutar markera; det kan ta några sekunder.",
+      "Snabbval: klicka på en del för att lägga till den, tillsammans med alla maskor i samma färg som rör vid den; högerklicka (pekskärm: håll kvar) för att ta bort den. Pensel och suddgummi: dra över maskor för att lägga till eller ta bort dem. Ctrl+Z ångrar, Ctrl+Y gör om. Resten av diagrammet tonas ner medan du markerar. Färgerna väljs om när du slutar markera.",
     motifSplitTitle: "Garner till bakgrunden och motivet",
     motifMapSeparate: "Separat motiv",
     motifMapSeparateHelp:
-      "motivet och bakgrunden har var sina garner, så du kan byta bakgrundens garner utan att motivet ändras.",
+      "Separat motiv: motivet och bakgrunden har var sina garner, så du kan byta bakgrundens garner utan att motivet ändras.",
     motifMapFocus: "Fokus på motivet",
-    motifMapFocusHelp: "motivet får också använda bakgrundens garner, för fler detaljer i motivet.",
+    motifMapFocusHelp:
+      "Fokus på motivet: motivet får också använda bakgrundens garner, för fler detaljer i motivet.",
     motifMapAll: "Max detaljer",
-    motifMapAllHelp: "varje maska får använda vilket garn som helst, så bakgrunden får struktur.",
+    motifMapAllHelp:
+      "Max detaljer: varje maska får använda vilket garn som helst, så bakgrunden får struktur.",
     motifSplitMotif: "Motiv",
     motifSplitBackground: "Bakgrund",
     yarnFlagsTitle: "Välj vilka garner som ska bort",
     yarnFlagsHelp:
-      "Bocka ur ett garn som bilden kanske inte behöver: dess maskor får det närmaste garnet som är kvar.",
+      "Bilden behöver kanske inte de här garnerna: de är nästan likadana som ett annat garn, eller syns bara där två färger möts. Bocka ur ett för att ta bort det; dess maskor får det närmaste garnet som är kvar.",
     flagEmpty: "har inga maskor",
     flagNear: "ser nästan likadant ut som",
     flagBlend: "är bara en mjuk kant mellan",
@@ -353,7 +386,7 @@ const STRINGS = {
     paletteHint:
       "Det här är färgerna som bäst matchar din design. Klicka på Byt för att välja en annan garnfärg, eller på färgen bredvid för att återställa den matchade färgen.",
     paintHint:
-      "Välj en bokstav i ”Välj färg att måla med”-sektionen nedan (eller tryck 1–9 eller A–T, Esc för att sluta) och måla i diagrammet för att fylla i missade maskor. Högerklicka (pekskärm: håll kvar) för att återställa ursprunglig maska. Ctrl+Z ångrar.",
+      "Fyll i missade maskor: välj en bokstav under ”Välj färg att måla med” nedan och måla i diagrammet.",
     swapHint: "⇄ (eller S) byter maskor till det andra garnet.",
     changeColour: "Byt",
     paintWith: "Måla med det här garnet",
@@ -372,7 +405,6 @@ const STRINGS = {
     rowHelpTitle: "Skugga avigvarven",
     stitchView: "Maskvy (förhandsvisning)",
     stitchViewTitle: "Ritar varje maska som ett V. Pausas medan du målar eller byter färg.",
-    stitchViewInfo: "När maskorna visas tar förhandsvisning för utskrift och ändringar längre tid.",
     stitchViewTooLarge:
       "Diagrammet är för brett för att visa maskor tydligt, så maskvyn är avstängd. Den fungerar på diagram upp till cirka 140 maskor breda.",
     print: "Skriv ut / Spara PDF",
@@ -412,6 +444,36 @@ const STRINGS = {
       "Tips: utan dubbelsidig utskrift, skriv ut udda sidor, vänd bunten och skriv ut jämna sidor. Behåll skala 100 % (Standard) i utskriftsdialogen så att maskorna blir rätt storlek.",
     undo: "Ångra",
     instructions: "Instruktioner",
+    helpMore: "Mer info",
+    swatchHelp:
+      "Sticka en provlapp med ditt garn och dina stickor och räkna dess maskor och varv. Stickade maskor är oftast bredare än de är höga, så det här gör att bilden inte blir utdragen.",
+    swatchHelpSize:
+      "Gör inte provlappen för liten: ju större den är, desto noggrannare. Vanligast är att räkna maskor och varv inom 10 × 10 cm (4 × 4 tum). Du kan också ange vilken storlek som helst, t.ex. mäta hur många cm 30 maskor blir, vilket är ännu noggrannare.",
+    yarnsHelp:
+      "Hur många färger du stickar med. Färre är lättare att sticka; fler behåller mer detaljer. Du kan ändra det senare under diagrammet.",
+    yarnsHelpOwn:
+      "Kryssa i ”Jag vet mina garnfärger” för att matcha färgerna med garner du redan har eller tänker köpa.",
+    textHelp:
+      "Bara typsnitt som de flesta datorer och telefoner redan har finns i listan. Inga typsnitt laddas ner, så att appen är lätt. Vill du ha ett annat typsnitt? Skriv texten i det typsnittet i ett annat program, ta en skärmbild och ladda upp den som bild.",
+    imageHelp:
+      "Logotyper och teckningar med några få tydliga färger fungerar bäst. Foton fungerar också, men behöver fler garner och tappar detaljer.",
+    textSizeHelp:
+      "Bokstavshöjd: hur många varv hög varje bokstav är. Mellanrum: tomma maskor mellan bokstäverna. Fyll ut: bokstäverna sprids ut över hela bredden.",
+    finalSizeHelp:
+      "Hur bred den färdiga delen ska vara. Höjden följer av bilden. Rotera: för att sticka på tvären, t.ex. text längs en halsduk, eller upp och ner för en uppvikt mudd eller krage.",
+    fineTuneShort: "Kan ta några sekunder.",
+    motifMarkShort:
+      "Ge huvuddelen av bilden egna garner, t.ex. ett husdjur eller en blomma när bakgrunden har mycket som händer. Kan ta några sekunder.",
+    motifSplitHelp: "Reglaget flyttar garner mellan bakgrunden och motivet.",
+    paintHelp:
+      "Tangenterna 1–9 eller A–T väljer garn, Esc slutar måla. Högerklicka (pekskärm: håll kvar) för att återställa ursprunglig maska. Ctrl+Z ångrar.",
+    knitHelp:
+      "Sticka fram och tillbaka: du vänder arbetet efter varje varv. Runt: du stickar i en cirkel utan att vända.",
+    startFromHelp: "Börja: åt vilket håll du stickar, från där du lägger upp till där du avslutar.",
+    rowHelpHelp:
+      "Varvhjälp: skuggar varven du stickar från baksidan (avigsidan), så du ser var diagrammet ska läsas åt andra hållet.",
+    stitchViewHelp:
+      "Maskvy: ritar varje maska som ett V, som riktig stickning. När den är på tar förhandsvisning för utskrift och ändringar längre tid.",
   },
 }
 

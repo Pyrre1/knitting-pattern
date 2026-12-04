@@ -7,16 +7,25 @@ Similar past work: see the index at the top of DONE.md; grep -n "### Phase X" DO
 ## Roadmap (test deploy)
 One phase per chat. Start a chat with "Do Phase X"; decisions in each phase are settled.
 
+**Next (found 2026-12-03, before F3):**
+- [ ] Bug: Auto improve flips back and forth: Sample1 2 → 5 → 3 → 5 → 3 …, Sample2 2 → 4 → 3 → 4 …
+      (fewer by `yarnAdvice` vs more by `bestYarnCount`; fine-tune was meant to stop this, see `yarnButtons.js`).
+- [ ] Low priority: Change colours still drop at some sizes after the near match in `keepYarns` (tested
+      2026-12-04). Find how far the sources move between sizes (log `colourDistance`), then decide.
+- [ ] Check: left-out yarns (`yarnFlags.js`) are kept by exact source colour; at another size the colours can
+      shift a little (fine-tune), as Change colours did (fixed with near match in `keepYarns`). Same fix?
+
 **Ask when F2 is done, before starting G:** which small fix first? Suggestion: PNG/PDF file names (Phase I)
 or default top down (Backlog, first item).
 
 ### Phase F3 — result layout: tools next to the chart (discuss first)
 Problem (2026-11-29): tools that change the chart sit far from it; changing a colour, the result is out of view,
 especially on phones. Decided order of `#result`, top to bottom:
-- [ ] 1. Palette hint ("These are the colours …"), palette (Change), − / + yarn, Auto improve, Undo yarn change,
-      Advanced settings toggle (box can be hidden, so it stays here).
+- [ ] 1. Palette hint ("These are the colours …"), − / + yarn, Auto improve, Undo yarn change, Advanced settings
+      toggle, then the palette (Change). Changed 2026-12-03: buttons BEFORE the yarn cards, so repeated
+      − / + clicks do not make the buttons jump as the cards change (box can be hidden, so it stays here).
 - [ ] 2. The chart.
-- [ ] 3. Painting only: "Select to paint" A, B … + Undo. Idea: brush sizes 1 / 3 / 5 and an eraser as buttons
+- [ ] 3. Painting only: "Select to paint" A, B … + Undo. Idea: brush sizes 1 / 3 / 5 (maybe 7, asked 2026-12-03) and an eraser as buttons
       (as in Mark motif; core `brushStitches` exists).
 - [ ] 4. Paint hint ("To paint in missed stitches …").
 - [ ] 5. Knitting options under the hint: Knit (back and forth / round), Start from (top down …), Row help,
@@ -83,6 +92,10 @@ Deferred until after the local visual MVP.
 - [ ] "Calculating…" indicator (idea 2026-12-01): show it while the pattern recalculates (fine-tune, motif
       marking, slider / mapping, yarn count), instead of "may take a few seconds" texts. Recalculation runs on
       the main thread, so the indicator must paint before the work starts (e.g. wait one frame). Changes entry.
+- [ ] Own font (2026-12-03): font select gets "Other font…" + a text box for the name of a font installed on
+      the computer (canvas draws any installed font by name; no download, no permission). Risk: a misspelled
+      name silently falls back to the default font; check with `document.fonts.check` and say so.
+      Update the Text (i) help text (`textHelp`) then.
 - [ ] Automatic colour grouping (moved from Phase F2 a), 2026-12-01; backup for manual motif marking):
       group colours (hue / area) and spread yarns across groups. Faster and asks nothing of the user, but
       riskier: may help some logos and spoil others. Offer it as a trial: "Try automatic grouping" → result

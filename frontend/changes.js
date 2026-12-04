@@ -8,6 +8,27 @@ const PUBLISHED = ["2026-11-25", "2026-11-22", "2026-11-12", "2026-11-09"]
 // Hand-written changelog, newest first. Each entry needs en and sv; kinds: add, fix, remove.
 const CHANGES = [
   {
+    date: "2026-12-03",
+    en: {
+      add: [
+        "Help text: tap the small ⓘ next to a setting or tool for a plain explanation. Long tips are now hidden behind it, so the page is calmer.",
+      ],
+      fix: [
+        "The list of yarns to leave out now shows the yarn colour you chose and the stitches you painted. Leaving out a yarn with no stitches keeps your painted stitches.",
+        "Yarn colours picked with Change are kept when the pattern is recalculated, e.g. after changing the size.",
+      ],
+    },
+    sv: {
+      add: [
+        "Hjälptext: tryck på det lilla ⓘ vid en inställning eller ett verktyg för en enkel förklaring. Långa tips ligger nu bakom den, så sidan blir lugnare.",
+      ],
+      fix: [
+        "Listan över garner att ta bort visar nu garnfärgen du valt och maskorna du målat. Tar du bort ett garn utan maskor behålls dina målade maskor.",
+        "Garnfärger du valt med Byt behålls när mönstret räknas om, t.ex. när du ändrar storleken.",
+      ],
+    },
+  },
+  {
     date: "2026-11-29",
     en: {
       add: [

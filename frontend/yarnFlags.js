@@ -12,7 +12,9 @@ const byId = (id) => document.getElementById(id)
 // (removeColours: its stitches go to the nearest yarn left). Left-out yarns are remembered by source
 // colour, so a change that keeps the colours (size, gauge) keeps them out; reset on a new colour set.
 // With a marked motif only motif yarns are flagged, and the motif keeps at least one.
-// onToggle(apply) asks about painted stitches, then calls apply() and recalculates.
+// The list shows the pattern on screen (shown): stitch counts after painting, yarns after Change.
+// onToggle(apply, { source, leaving }) decides how the change is made (recalculate, or drop an
+// empty yarn as it is), then calls apply().
 export function initYarnFlags({ onToggle }) {
   let base = null
   let flags = []
@@ -41,12 +43,19 @@ export function initYarnFlags({ onToggle }) {
     leftOut = new Set(saved)
   }
 
-  function render() {
+  function render(shown) {
     byId("yarn-flags").hidden = flags.length === 0
     if (flags.length === 0) return
 
-    const counts = base.palette.map(() => 0)
-    base.grid.flat().forEach((index) => counts[index]++)
+    // Base index → index on screen (left-out yarns are missing there), matched by source colour
+    const shownIndex = base.palette.map((entry) =>
+      shown.palette.findIndex((shownEntry) => rgbToHex(shownEntry.source) === rgbToHex(entry.source)),
+    )
+    const counts = shown.palette.map(() => 0)
+    shown.grid.flat().forEach((index) => counts[index]++)
+    const countOf = (index) => (shownIndex[index] === -1 ? 0 : counts[shownIndex[index]])
+    const yarnOf = (index) =>
+      shownIndex[index] === -1 ? base.palette[index].yarn : shown.palette[shownIndex[index]].yarn
     const kept = base.palette.length - leftOut.size
     const motifKept = base.palette.filter((entry, i) => entry.area === "motif" && !leftOut.has(key(i))).length
     const lastKept = base.areas ? motifKept <= MIN_MOTIF_YARNS : kept <= MIN_YARNS
@@ -60,18 +69,22 @@ export function initYarnFlags({ onToggle }) {
         box.checked = !out
         box.disabled = !out && lastKept
         box.addEventListener("change", () =>
-          onToggle(() => {
-            if (out) leftOut.delete(colour)
-            else leftOut.add(colour)
-          }),
+          onToggle(
+            () => {
+              if (out) leftOut.delete(colour)
+              else leftOut.add(colour)
+            },
+            { source: base.palette[flag.index].source, leaving: !out },
+          ),
         )
 
         const label = document.createElement("label")
         label.append(
           box,
-          swatch(flag.index),
-          ...reason(flag),
-          ` ${translate("stitchCount", { n: counts[flag.index] })}`,
+          swatch(yarnOf(flag.index)),
+          // An empty yarn painted with since is no longer "without stitches"
+          ...(flag.reason === "empty" && countOf(flag.index) > 0 ? [] : reason(flag, yarnOf)),
+          ` ${translate("stitchCount", { n: countOf(flag.index) })}`,
         )
         const li = document.createElement("li")
         li.append(label)
@@ -80,21 +93,21 @@ export function initYarnFlags({ onToggle }) {
     )
   }
 
-  function reason(flag) {
+  function reason(flag, yarnOf) {
     if (flag.reason === "empty") return [` ${translate("flagEmpty")}`]
-    if (flag.reason === "near") return [` ${translate("flagNear")} `, swatch(flag.with[0])]
+    if (flag.reason === "near") return [` ${translate("flagNear")} `, swatch(yarnOf(flag.with[0]))]
     return [
       ` ${translate("flagBlend")} `,
-      swatch(flag.with[0]),
+      swatch(yarnOf(flag.with[0])),
       ` ${translate("flagAnd")} `,
-      swatch(flag.with[1]),
+      swatch(yarnOf(flag.with[1])),
     ]
   }
 
-  function swatch(index) {
+  function swatch(yarn) {
     const span = document.createElement("span")
     span.className = "swatch"
-    span.style.background = rgbToHex(base.palette[index].yarn)
+    span.style.background = rgbToHex(yarn)
     return span
   }
 

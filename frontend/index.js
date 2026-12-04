@@ -1,7 +1,7 @@
 import { createPattern } from "../core/createPattern.js"
 import { fromImageData } from "../core/fromImageData.js"
 import { gaugeInterpreter } from "../core/gaugeInterpreter.js"
-import { setYarn, paintCell } from "../core/patternEdits.js"
+import { setYarn, paintCell, dropEmptyColour, dropIndex, hasStitches } from "../core/patternEdits.js"
 import { rowInstructions, formatInstruction } from "../core/rowInstructions.js"
 import { toGlyph, composeText, fitRows, textPattern } from "../core/textGrid.js"
 import { rotateGrid, rotateGauge } from "../core/rotateGrid.js"
@@ -22,6 +22,7 @@ import { initPrint } from "./print.js"
 import { initYarnCount } from "./yarnCount.js"
 import { initYarnButtons } from "./yarnButtons.js"
 import { initYarnFlags } from "./yarnFlags.js"
+import { initYarnChanges } from "./yarnChanges.js"
 import { initFineTune } from "./fineTune.js"
 import { initAdvanced } from "./advanced.js"
 import { initMotifMark } from "./motifMark.js"
@@ -85,6 +86,7 @@ byId("image").addEventListener("change", async (event) => {
 
   yarnButtons.clear()
   yarnFlags.reset()
+  yarnChanges.reset()
   fineTune.reset()
   motifMark.reset()
   motifSplit.reset()
@@ -143,6 +145,7 @@ byId("inputs").addEventListener("change", async (event) => {
 
   if (id === "swatch-inch") convertSwatchUnit()
   if (id === "use-yarns") byId("yarn-pickers").hidden = !byId("use-yarns").checked
+  if (id === "use-yarns" || byId("yarn-pickers").contains(event.target)) yarnChanges.reset()
   if (id === "use-yarns" || id === "yarn-count" || id === "yarn-count-more") renderYarnPickers()
   generate()
 })
@@ -159,7 +162,6 @@ byId("knit-start").addEventListener("change", () => {
   renderInstructions()
 })
 byId("row-help").addEventListener("change", () => drawGrid())
-byId("stitch-view-info").addEventListener("click", () => notify("stitchViewInfo"))
 byId("stitch-view").addEventListener("change", () => {
   stitchViewPaused = false
   drawGrid()
@@ -263,13 +265,36 @@ const fineTune = initFineTune({
     generate()
   },
 })
+const yarnChanges = initYarnChanges()
 const yarnFlags = initYarnFlags({
-  onToggle: async (apply) => {
-    if (!(await confirmChange(null))) return yarnFlags.render()
+  onToggle: async (apply, { source, leaving }) => {
+    const index = pattern.palette.findIndex((entry) => rgbToHex(entry.source) === rgbToHex(source))
+    if (leaving && index !== -1 && isUnused(index)) {
+      apply()
+      dropUnusedColour(index)
+      return
+    }
+    if (!(await confirmChange(null))) return yarnFlags.render(pattern)
     apply()
     generate()
   },
 })
+
+// No stitch uses the colour: not on screen, not in the calculated chart (right-click restore), not in Undo
+function isUnused(index) {
+  return [pattern.grid, generatedGrid, ...undoStack].every((grid) => !hasStitches(grid, index))
+}
+
+// Leaves out an unused colour without recalculating, so painted stitches and Undo are kept
+function dropUnusedColour(index) {
+  pattern = dropEmptyColour(pattern, index)
+  generatedGrid = dropIndex(generatedGrid, index)
+  undoStack = undoStack.map((grid) => dropIndex(grid, index))
+  if (brush === index) brush = null
+  else if (typeof brush === "number" && brush > index) brush--
+  yarnButtons.update(pattern, pixels)
+  render()
+}
 
 // Counts here were already confirmed (More… / Max), so only painted stitches are asked about.
 // With a marked motif the buttons change the motif's yarns, not the background's.
@@ -611,7 +636,7 @@ function generate() {
     fineTune.update(calculated)
     advanced.update(source === "image")
     motifMark.update(source === "image")
-    pattern = yarnFlags.apply(calculated, source === "image")
+    pattern = yarnChanges.apply(yarnFlags.apply(calculated, source === "image"))
     generatedGrid = pattern.grid
     yarnButtons.update(pattern, source === "image" ? pixels : null)
     // Fewer yarns than before can leave the brush pointing at a missing colour
@@ -708,9 +733,11 @@ function render() {
       paintBrush(pickerButton, entry.yarn)
       yarnPicker.addEventListener("input", () => {
         pattern = setYarn(pattern, i, hexToRgb(yarnPicker.value))
+        yarnChanges.set(entry.source, pattern.palette[i].yarn)
         yarnSwatch.style.background = yarnPicker.value
         paintBrush(brushes[i], pattern.palette[i].yarn)
         paintBrush(pickerButton, pattern.palette[i].yarn)
+        yarnFlags.render(pattern)
         pauseStitchView()
         drawGrid()
       })
@@ -726,6 +753,7 @@ function render() {
       imageSwatch.title = translate("imageColour")
       imageSwatch.addEventListener("click", () => {
         pattern = setYarn(pattern, i, entry.source)
+        yarnChanges.forget(entry.source)
         render()
       })
 
@@ -741,7 +769,7 @@ function render() {
   )
 
   yarnButtons.render()
-  yarnFlags.render()
+  yarnFlags.render(pattern)
   fineTune.render()
   advanced.render()
   motifMark.render()

@@ -51,6 +51,11 @@
           <form id="inputs">
             <fieldset id="swatch">
               <legend data-i18n="swatch">Swatch (gauge)</legend>
+              <details class="help">
+                <summary data-i18n-aria-label="helpMore" aria-label="More info">i</summary>
+                <p data-i18n="swatchHelp"></p>
+                <p data-i18n="swatchHelpSize"></p>
+              </details>
               <div class="row">
                 <span data-i18n="unit">Unit</span>
                 <label class="switch"
@@ -103,6 +108,11 @@
 
             <fieldset id="yarns">
               <legend data-i18n="yarns">Yarns</legend>
+              <details class="help">
+                <summary data-i18n-aria-label="helpMore" aria-label="More info">i</summary>
+                <p data-i18n="yarnsHelp"></p>
+                <p data-i18n="yarnsHelpOwn"></p>
+              </details>
               <label
                 ><span data-i18n="yarnCount">Number of yarns</span>
                 <select id="yarn-count">
@@ -128,6 +138,10 @@
 
             <fieldset id="image-source">
               <legend data-i18n="image">Image</legend>
+              <details class="help">
+                <summary data-i18n-aria-label="helpMore" aria-label="More info">i</summary>
+                <p data-i18n="imageHelp"></p>
+              </details>
               <div class="file-row">
                 <label class="file-button">
                   <input type="file" id="image" accept="image/*" />
@@ -142,6 +156,10 @@
 
             <fieldset id="text-source">
               <legend data-i18n="text">Text</legend>
+              <details class="help">
+                <summary data-i18n-aria-label="helpMore" aria-label="More info">i</summary>
+                <p data-i18n="textHelp"></p>
+              </details>
               <textarea
                 id="text"
                 rows="2"
@@ -169,6 +187,10 @@
 
             <fieldset id="text-size" hidden>
               <legend data-i18n="textSize">Text size</legend>
+              <details class="help">
+                <summary data-i18n-aria-label="helpMore" aria-label="More info">i</summary>
+                <p data-i18n="textSizeHelp"></p>
+              </details>
               <label
                 ><span data-i18n="textLayout">Letters</span>
                 <select id="text-layout">
@@ -197,6 +219,10 @@
 
             <fieldset id="final-size">
               <legend data-i18n="finalSize">Goal size</legend>
+              <details class="help">
+                <summary data-i18n-aria-label="helpMore" aria-label="More info">i</summary>
+                <p data-i18n="finalSizeHelp"></p>
+              </details>
               <label
                 ><span data-i18n="width">Width</span>
                 <input type="number" id="width-value" value="40" min="1" step="any"
@@ -254,26 +280,29 @@
           </div>
           <fieldset id="advanced" class="no-print" hidden>
             <legend data-i18n="advancedTitle">Advanced settings</legend>
-            <section>
+            <section class="has-help">
               <label class="inline"
                 ><input type="checkbox" id="fine-tune" autocomplete="off" />
                 <span data-i18n="fineTune">Fine-tune colours</span></label
               >
-              <span class="hint" data-i18n="fineTuneHelp"
-                >For when a small part, such as thin text, got the wrong colour. May take a few seconds.</span
-              >
+              <details class="help">
+                <summary data-i18n-aria-label="helpMore" aria-label="More info">i</summary>
+                <p data-i18n="fineTuneHelp"></p>
+              </details>
+              <span class="hint" data-i18n="fineTuneShort">May take a few seconds.</span>
               <strong id="fine-tune-unchanged" class="hint" role="status" data-i18n="fineTuneUnchanged" hidden
                 >No difference for this image.</strong
               >
             </section>
-            <section id="yarn-flags" hidden>
+            <section id="yarn-flags" class="has-help" hidden>
               <strong data-i18n="yarnFlagsTitle">Choose which yarns to leave out</strong>
-              <div class="hint" data-i18n="yarnFlagsHelp">
-                Untick a yarn this image may not need: its stitches get the closest yarn that is left.
-              </div>
+              <details class="help">
+                <summary data-i18n-aria-label="helpMore" aria-label="More info">i</summary>
+                <p data-i18n="yarnFlagsHelp"></p>
+              </details>
               <ul id="yarn-flags-list"></ul>
             </section>
-            <section id="motif-mark">
+            <section id="motif-mark" class="has-help">
               <div class="motif-mark-buttons">
                 <button type="button" id="motif-mark-toggle" aria-pressed="false">Mark motif</button>
                 <button type="button" id="motif-undo" data-i18n="motifUndo" disabled>Undo</button>
@@ -299,16 +328,21 @@
                   </select></label
                 >
               </div>
-              <span class="hint" data-i18n="motifMarkHelp"
-                >Mark the main part of the picture, e.g. a flower on grass, so it gets yarns of its own. Quick
-                select: click a part to add it, together with every touching stitch of the same colour;
-                right-click (on a touch screen: hold) removes it. Brush and Eraser: drag over stitches to add
-                or remove them. Ctrl+Z undoes, Ctrl+Y redoes. The rest of the chart is dimmed while you mark.
-                The colours are picked again when you stop marking; this may take a few seconds.</span
-              >
+              <span class="hint" data-i18n="motifMarkShort"></span>
+              <details class="help">
+                <summary data-i18n-aria-label="helpMore" aria-label="More info">i</summary>
+                <p data-i18n="motifMarkHelp"></p>
+              </details>
             </section>
-            <section id="motif-split" hidden>
+            <section id="motif-split" class="has-help" hidden>
               <strong data-i18n="motifSplitTitle">Yarns for the background and the motif</strong>
+              <details class="help">
+                <summary data-i18n-aria-label="helpMore" aria-label="More info">i</summary>
+                <p data-i18n="motifSplitHelp"></p>
+                <p data-i18n="motifMapSeparateHelp"></p>
+                <p data-i18n="motifMapFocusHelp"></p>
+                <p data-i18n="motifMapAllHelp"></p>
+              </details>
               <div class="motif-split-slider">
                 <label for="motif-yarns"
                   ><span data-i18n="motifSplitBackground">Background</span>:
@@ -321,46 +355,30 @@
               </div>
               <label class="inline"
                 ><input type="radio" name="motif-mapping" value="separate" autocomplete="off" checked />
-                <span
-                  ><strong data-i18n="motifMapSeparate">Motif separate</strong>:
-                  <span data-i18n="motifMapSeparateHelp"
-                    >the motif and the background each keep their own yarns, so you can change the background
-                    yarns without changing the motif.</span
-                  ></span
-                ></label
+                <strong data-i18n="motifMapSeparate">Motif separate</strong></label
               >
               <label class="inline"
                 ><input type="radio" name="motif-mapping" value="motifFocus" autocomplete="off" />
-                <span
-                  ><strong data-i18n="motifMapFocus">Motif focus</strong>:
-                  <span data-i18n="motifMapFocusHelp"
-                    >the motif may also use the background yarns, for more detail in the motif.</span
-                  ></span
-                ></label
+                <strong data-i18n="motifMapFocus">Motif focus</strong></label
               >
               <label class="inline"
                 ><input type="radio" name="motif-mapping" value="all" autocomplete="off" />
-                <span
-                  ><strong data-i18n="motifMapAll">Max detail</strong>:
-                  <span data-i18n="motifMapAllHelp"
-                    >every stitch may use any yarn, so the background gets texture.</span
-                  ></span
-                ></label
+                <strong data-i18n="motifMapAll">Max detail</strong></label
               >
             </section>
           </fieldset>
 
-          <p id="paint-hint" class="info no-print">
-            <span data-i18n="paintHint"
-              >To paint in missed stitches, pick a letter in the “Select to paint” section below (or press 1–9
-              or A–T, Esc to stop) and paint in the chart. Right-click (on touch: press and hold) restores the
-              original stitch. Ctrl+Z undoes.</span
-            >
+          <div id="paint-hint" class="info has-help no-print">
+            <span data-i18n="paintHint"></span>
             <span id="swap-hint" data-i18n="swapHint">⇄ (S) flips stitches to the other yarn.</span>
-          </p>
+            <details class="help">
+              <summary data-i18n-aria-label="helpMore" aria-label="More info">i</summary>
+              <p data-i18n="paintHelp"></p>
+            </details>
+          </div>
 
           <div id="toolbar" class="no-print">
-            <div class="tool-group">
+            <div class="tool-group has-help">
               <label
                 ><span data-i18n="knit">Knit</span>
                 <select id="knit-method">
@@ -383,25 +401,21 @@
               >
                 <input type="checkbox" id="row-help" /> <span data-i18n="rowHelp">Row help</span>
               </label>
-              <span class="with-info">
-                <label
-                  class="inline"
-                  data-i18n-title="stitchViewTitle"
-                  title="Draws each stitch as a V. Paused while you paint or change a colour."
-                >
-                  <input type="checkbox" id="stitch-view" />
-                  <span data-i18n="stitchView">Stitch view (preview)</span>
-                </label>
-                <button
-                  type="button"
-                  id="stitch-view-info"
-                  class="info-button"
-                  data-i18n-title="stitchViewInfo"
-                  title="With stitches shown, print preview and changes take longer."
-                >
-                  i
-                </button>
-              </span>
+              <label
+                class="inline"
+                data-i18n-title="stitchViewTitle"
+                title="Draws each stitch as a V. Paused while you paint or change a colour."
+              >
+                <input type="checkbox" id="stitch-view" />
+                <span data-i18n="stitchView">Stitch view (preview)</span>
+              </label>
+              <details class="help">
+                <summary data-i18n-aria-label="helpMore" aria-label="More info">i</summary>
+                <p data-i18n="knitHelp"></p>
+                <p data-i18n="startFromHelp"></p>
+                <p data-i18n="rowHelpHelp"></p>
+                <p data-i18n="stitchViewHelp"></p>
+              </details>
             </div>
             <div class="tool-group">
               <span data-i18n="selectToPaint">Select to paint:</span>

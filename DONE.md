@@ -9,6 +9,7 @@ D    deploy hygiene: robots, noindex, favicon, 404, Caddy
 E    menu (menu.js), About, Changes page (changes.js)
 F    up to 20 yarns (yarnCount.js), Hungarian pairYarns, yarnAdvice, timings
 F2   part 1: blend advice, yarn flags list, fine-tune (pickColours), majority vote (voteGrid.js), yarn buttons
+F2   part 2: advanced box, motif marking (areaColours, motifMask, areaMapping), help (i) texts, keepYarns
 Backlog (done): yarn limit, layout polish, print size for long charts
 For a new phase built like an old one: copy that phase's step structure (core + test → module → i18n en/sv → changes.js). -->
 
@@ -190,3 +191,52 @@ Replaces backlog item "Print size for long, narrow charts".
       - on Print, if estimated pages > 4: confirm "Needs about X pages"; tip: without
         duplex, print odd pages, flip the stack, print even pages
 - [x] Kanban split into TODO.md / IN_PROGRESS.md / DONE.md with index headers.
+
+### Phase F2 — part 2: clean-up tools, motif marking, help texts (done 2026-12-04) ✔
+Part 1 (tuning, fine-tune, vote, yarn advice redesign) done → DONE.md "Phase F2 — part 1".
+- [x] ✔ (2026-12-01) Advanced toolbox ("Advanced settings" button opens a framed box `#advanced`; tip box
+      replaced by Auto improve + Undo): fine-tune colours, flagged yarns list, Mark motif, motif ↔ background
+      slider + mapping choices. "May take a few seconds" only on fine-tune and Mark motif; decided 2026-12-01:
+      no note on slider / mapping (no clutter; result shows on release). More tools may be added later.
+- [x] ✔ (2026-12-03, `<details class="help">` per tool) Plain, pedagogical help text for each tool: many users are not technical and only want to knit,
+      embroider or crochet. Show only when it applies; no jargon. Decided 2026-11-27: an (i) beside each tool
+      opens a short text on click/tap (native `<details>`, no JS; hover alone fails on phones). Write last,
+      once all tools exist.
+- [x] ✔ (2026-12-01, b) done, a) to backlog) Colour budget by importance, under an "Advanced settings" box. Removing yarns from a flower on grass
+      flattens the flower almost at once (flower ≈ 10 % of the image, grass and leaves hold most hues),
+      so e.g. 8 greens + 1 flower colour instead of 3 + 3. Decided: build b) first, a) later as a lazy backup.
+      b) manual (first), decided 2026-11-27: mark the motif on the chart; colours are picked per area.
+         Tools (in Advanced, "Mark motif" mode):
+         - Quick select (like Photoshop): click a stitch → it and every touching stitch of the same colour
+           (8-connected: side or corner) join the motif. Click the background → it is skipped.
+         - Brush (1 / 3 / 5 stitches) adds cells; eraser returns cells to background. Both fix what quick
+           select gets wrong, e.g. the same green touching in grass and leaves.
+         - View: stitches outside the motif dimmed (works on any image; no overlay colour to choose).
+         - Mask kept on the image pixels (not stitches), so size, gauge and rotation changes keep it.
+         - Motif ↔ background slider splits the yarns (e.g. 5 = 2 + 3).
+         Precise and a bit heavy beats light and unadjustable. Minimal fallback if too heavy: "select a yarn"
+         (all its stitches) + eraser.
+         Steps (one chat each, `/clear` between):
+         1. ✔ (2026-11-27, `core/areaColours.js`) core: colours picked per area from a mask (pixels + mask + yarns per area → pattern) + tests;
+            near-duplicate merge across areas (risk below).
+         2. ✔ (2026-11-27, `core/motifMask.js`, `frontend/motifMark.js`) core: quick select (8-connected flood
+            fill on the grid) + mask ↔ stitch mapping + tests; frontend: "Mark motif" mode, quick select, dimmed view.
+            Decided: click/tap adds, right-click/hold removes (no toggle: accidental taps must not delete);
+            mark Undo/Redo (buttons, Ctrl+Z, Ctrl+Y / Ctrl+Shift+Z), history capped at 20; Clear motif.
+            Marking does not change the pattern yet.
+         3. ✔ (2026-11-27, `frontend/motifSplit.js`, `brushStitches`, `splitYarns`) brush sizes + eraser, motif ↔ background slider, recalculate per area; changes.js.
+            Decided: dedicated Eraser (phones), no tick box (marked motif = per-area colours, Clear = back to whole image),
+            recalculate when marking stops / slider released; count change: background gives first (min 1), motif gets extra.
+            2026-11-28: stitches limited to their area's colours (`core/areaMapping.js`); modes Motif separate (default) /
+            Motif focus / Max detail.
+         4. ✔ (2026-11-29, `motifAdvice`, `changeMotifYarns`) Yarn advice with a motif marked (decided 2026-11-29): (1) flags only motif yarns in `#yarn-flags`;
+            (2) − / + yarn and Auto improve change the motif's yarns, not the background's (overrides the
+            splitYarns rule "background gives first" for these buttons; the count selects keep it).
+            Decided: background never flagged (one area is simpler); shared (`both`) yarns never flagged; − yarn
+            disabled at 1 motif yarn (tooltip: use the slider); Undo keeps the split. Advice still simulates
+            removal with nearest of the whole palette (not area rules): order only, detection only.
+      a) automatic → moved to TODO.md Backlog (2026-12-01).
+      Risk (both) handled for b) by the near-duplicate merge in `core/areaColours.js`.
+- [x] ✔ (2026-12-03) Fixes found while testing: yarn flags list shows the pattern on screen (painted counts,
+      Change colours); leaving out an empty yarn drops it without recalculating (`dropEmptyColour`), so
+      paint and Undo stay; Change colours kept over recalculation by source colour (`keepYarns`, `yarnChanges.js`).

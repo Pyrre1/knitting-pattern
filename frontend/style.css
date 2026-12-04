@@ -312,24 +312,64 @@ label.inline {
   }
 }
 
-/* Small round "i" next to an option; opens a notice */
-.with-info {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+/* Help: a small round "i" at the top right of a tool; opens grey text inline (native <details>, no JS) */
+fieldset:has(> .help),
+.has-help {
+  position: relative;
 }
-.info-button {
-  width: 1.4em;
-  height: 1.4em;
-  padding: 0;
+/* Listed with element/ID so it wins over the later .info / .tool-group padding */
+fieldset:has(> .help),
+section.has-help,
+.tool-group.has-help,
+#paint-hint {
+  padding-right: 32px;
+}
+/* A <div>, so it lost the <p> margins it had */
+#paint-hint {
+  margin: 1em 0;
+}
+.help > summary {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: var(--header);
+  background: var(--bg);
+  color: var(--muted);
   font-size: 12px;
   font-style: italic;
   font-weight: bold;
-  line-height: 1;
+  list-style: none;
   cursor: pointer;
+}
+.help > summary::-webkit-details-marker {
+  display: none;
+}
+.help[open] > summary {
+  background: var(--header);
+  color: var(--fg);
+}
+/* Fieldsets: the "i" sits just inside the frame, below the legend line */
+fieldset > .help > summary {
+  top: 2px;
+}
+/* Closed help takes no room, also not the fieldset gap */
+fieldset > .help:not([open]) {
+  margin-bottom: -6px;
+}
+/* In a row of tools, the open text gets a line of its own */
+.tool-group > .help[open] {
+  flex-basis: 100%;
+}
+.help > p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 #confirm,

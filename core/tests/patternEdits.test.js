@@ -1,4 +1,15 @@
-import { buildPattern, setYarn, removeColour, removeColours, addColour, paintCell } from "../patternEdits.js"
+import {
+  buildPattern,
+  setYarn,
+  removeColour,
+  removeColours,
+  addColour,
+  paintCell,
+  dropEmptyColour,
+  dropIndex,
+  hasStitches,
+  keepYarns,
+} from "../patternEdits.js"
 
 const BLACK = [0, 0, 0]
 const WHITE = [255, 255, 255]
@@ -249,5 +260,85 @@ describe("patterns with areas", () => {
 
     expect(result.grid).toEqual([[1, 0]])
     expect(result.areas).toBe(areas)
+  })
+})
+
+describe("dropEmptyColour", () => {
+  // Grey painted over: the grid keeps every other stitch as it is, indexes above shift down
+  const paintedOverGrey = () => paintCell(threeColours(), 0, 1, 2)
+
+  test("removes a colour without stitches and only renumbers the grid", () => {
+    const pattern = paintedOverGrey()
+    const dropped = dropEmptyColour(pattern, 1)
+    expect(dropped.palette.map((entry) => entry.source)).toEqual([BLACK, WHITE])
+    expect(dropped.grid).toEqual([
+      [0, 0],
+      [1, 1],
+    ])
+  })
+
+  test("keeps painted stitches that a remap would change", () => {
+    const painted = paintCell(paintedOverGrey(), 1, 1, 0)
+    expect(dropEmptyColour(painted, 1).grid[1][1]).toBe(0)
+  })
+
+  test("keeps other fields", () => {
+    const pattern = { ...paintedOverGrey(), size: { stitches: 2 } }
+    expect(dropEmptyColour(pattern, 1).size).toEqual({ stitches: 2 })
+  })
+
+  test("refuses a colour that has stitches", () => {
+    expect(() => dropEmptyColour(threeColours(), 1)).toThrow("has stitches")
+  })
+
+  test("refuses a missing index and the last colour", () => {
+    expect(() => dropEmptyColour(threeColours(), 3)).toThrow("no palette entry")
+    const one = { palette: [{ source: BLACK, yarn: BLACK }], grid: [[]] }
+    expect(() => dropEmptyColour(one, 0)).toThrow("last colour")
+  })
+})
+
+describe("dropIndex", () => {
+  test("shifts indexes above the dropped one down", () => {
+    expect(dropIndex([[0, 2, 3]], 1)).toEqual([[0, 1, 2]])
+  })
+
+  test("refuses a grid that still uses the index", () => {
+    expect(() => dropIndex([[0, 1]], 1)).toThrow("has stitches")
+  })
+})
+
+describe("hasStitches", () => {
+  test("tells whether any stitch uses the index", () => {
+    expect(hasStitches([[0], [2]], 2)).toBe(true)
+    expect(hasStitches([[0], [2]], 1)).toBe(false)
+  })
+})
+
+describe("keepYarns", () => {
+  test("sets the chosen yarn on entries with the same source colour", () => {
+    const kept = keepYarns(threeColours(), [{ source: GREY, yarn: BLUE }])
+    expect(kept.palette.map((entry) => entry.yarn)).toEqual([BLACK, BLUE, WHITE])
+  })
+
+  test("matches a slightly different source colour (recalculated at another size)", () => {
+    const kept = keepYarns(threeColours(), [{ source: [132, 126, 130], yarn: BLUE }])
+    expect(kept.palette.map((entry) => entry.yarn)).toEqual([BLACK, BLUE, WHITE])
+  })
+
+  test("each entry takes at most one choice, the nearest", () => {
+    const chosen = [
+      { source: [134, 134, 134], yarn: GREEN },
+      { source: GREY, yarn: BLUE },
+    ]
+    const kept = keepYarns(threeColours(), chosen)
+    expect(kept.palette.map((entry) => entry.yarn)).toEqual([BLACK, BLUE, WHITE])
+  })
+
+  test("ignores source colours the palette does not have, keeps the grid", () => {
+    const pattern = threeColours()
+    const kept = keepYarns(pattern, [{ source: GREEN, yarn: BLUE }])
+    expect(kept.palette).toEqual(pattern.palette)
+    expect(kept.grid).toBe(pattern.grid)
   })
 })

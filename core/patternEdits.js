@@ -1,3 +1,5 @@
+import { colourDistance } from "./colourDistance.js"
+import { NEAR_DISTANCE } from "./yarnAdvice.js"
 import { mapToPalette } from "./mapToPalette.js"
 import { voteGrid } from "./voteGrid.js"
 import { areaCandidates, mapWithin } from "./areaMapping.js"
@@ -31,6 +33,34 @@ export function setYarn(pattern, index, yarn) {
   return { ...pattern, palette }
 }
 
+// Yarns chosen earlier ([{ source, yarn }]) put back on the entries with (almost) the same source
+// colour, e.g. after a recalculation: at another size the colours can shift a little. Nearest pairs
+// first, each entry and choice used once; the grid is unchanged.
+export function keepYarns(pattern, chosen) {
+  const pairs = chosen
+    .flatMap((choice) =>
+      pattern.palette.map((entry, index) => ({
+        choice,
+        index,
+        distance: colourDistance(choice.source, entry.source),
+      })),
+    )
+    .filter((pair) => pair.distance < NEAR_DISTANCE)
+    .sort((a, b) => a.distance - b.distance)
+
+  const yarns = new Map()
+  const usedChoices = new Set()
+  pairs.forEach(({ choice, index }) => {
+    if (yarns.has(index) || usedChoices.has(choice)) return
+    yarns.set(index, choice.yarn)
+    usedChoices.add(choice)
+  })
+  const palette = pattern.palette.map((entry, index) =>
+    yarns.has(index) ? { ...entry, yarn: yarns.get(index) } : entry,
+  )
+  return { ...pattern, palette }
+}
+
 export function removeColour(pattern, index) {
   assertIndex(pattern, index)
   if (pattern.palette.length === 1) {
@@ -53,6 +83,24 @@ export function removeColours(pattern, indexes) {
 
 export function addColour(pattern, source, yarn = source) {
   return withPalette(pattern, [...pattern.palette, { source, yarn }])
+}
+
+// Takes out a colour no stitch uses; unlike removeColour nothing is remapped, so painted stitches stay
+export function dropEmptyColour(pattern, index) {
+  assertIndex(pattern, index)
+  if (pattern.palette.length === 1) throw new Error("cannot remove the last colour")
+  const palette = pattern.palette.filter((_, i) => i !== index)
+  return { ...pattern, palette, grid: dropIndex(pattern.grid, index) }
+}
+
+// Grid renumbered for a palette without `index`; the grid must not use it
+export function dropIndex(grid, index) {
+  if (hasStitches(grid, index)) throw new Error(`colour ${index} has stitches`)
+  return grid.map((row) => row.map((cell) => (cell > index ? cell - 1 : cell)))
+}
+
+export function hasStitches(grid, index) {
+  return grid.some((row) => row.includes(index))
 }
 
 // Manual override of one stitch; copies only the changed row
