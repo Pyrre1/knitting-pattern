@@ -69,6 +69,9 @@ or default top down (Backlog, first item).
 
 Deferred until after the local visual MVP.
 
+- [ ] Feature (asked 2026-12-04, low priority: workaround is + yarn): "Add empty yarn" in the painting row, to
+      paint with a new yarn without recalculating (no remap, grid unchanged; core `addColour` remaps, so a
+      no-remap variant is needed). Kept apart from + yarn, which recalculates for a clearer image.
 - [ ] Small fix (reported 2026-11-27): default "Start from" should be top down, not bottom up (`#knit-start` in
       `frontend/index.html`: first option is `bottom`; "Knit" stays back and forth). Check that a restored form
       still keeps the user's choice. Changes entry (en + sv).
