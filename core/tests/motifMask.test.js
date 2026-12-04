@@ -37,6 +37,20 @@ describe("quickSelect", () => {
     expect(quickSelect(grid, 0, 2).flat().filter(Boolean)).toHaveLength(7)
   })
 
+  test("with diagonal: false, stops at a stitch joined only at a corner (paint fill)", () => {
+    const grid = [
+      [1, 0, 0, 0],
+      [1, 1, 0, 1],
+      [0, 0, 1, 1],
+    ]
+
+    expect(quickSelect(grid, 0, 0, { diagonal: false })).toEqual([
+      [true, false, false, false],
+      [true, true, false, false],
+      [false, false, false, false],
+    ])
+  })
+
   test("throws for a stitch outside the grid", () => {
     expect(() => quickSelect([[0, 1]], 2, 0)).toThrow("stitch is outside the chart")
     expect(() => quickSelect([[0, 1]], 0, -1)).toThrow("stitch is outside the chart")

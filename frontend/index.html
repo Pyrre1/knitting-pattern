@@ -391,6 +391,24 @@
             <div class="tool-group">
               <span data-i18n="selectToPaint">Select to paint:</span>
               <span id="brushes"></span>
+              <label class="inline"
+                ><span data-i18n="paintSize">Brush size</span>
+                <select id="paint-size" autocomplete="off">
+                  <option value="1">1</option>
+                  <option value="3">3</option>
+                  <option value="5">5</option>
+                </select></label
+              >
+              <button
+                type="button"
+                id="paint-fill"
+                aria-pressed="false"
+                data-i18n="paintFill"
+                data-i18n-title="paintFillTitle"
+                title="Fills the touching stitches of the same colour"
+              >
+                Fill
+              </button>
               <button type="button" id="undo" disabled data-i18n="undo">Undo</button>
             </div>
           </div>

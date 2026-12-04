@@ -25,6 +25,7 @@ import { initYarnFlags } from "./yarnFlags.js"
 import { initYarnChanges } from "./yarnChanges.js"
 import { initFineTune } from "./fineTune.js"
 import { initAdvanced } from "./advanced.js"
+import { initPaintTools } from "./paintTools.js"
 import { initMotifMark } from "./motifMark.js"
 import { initMotifSplit } from "./motifSplit.js"
 import {
@@ -239,6 +240,7 @@ const yarnButtons = initYarnButtons({
   motifYarns: () => (motifMark.applied() ? (motifSplit.save()?.motif ?? null) : null),
   rotation: () => byId("rotate").value,
 })
+const paintTools = initPaintTools()
 const advanced = initAdvanced({
   onToggle: (open) => {
     if (!open) motifMark.stop()
@@ -641,7 +643,11 @@ function generate() {
     generatedGrid = pattern.grid
     yarnButtons.update(pattern, source === "image" ? pixels : null)
     // Fewer yarns than before can leave the brush pointing at a missing colour
-    if (brush === "swap" ? pattern.palette.length !== 2 : brush !== null && brush >= pattern.palette.length)
+    if (
+      brush === "swap"
+        ? pattern.palette.length !== 2
+        : typeof brush === "number" && brush >= pattern.palette.length
+    )
       brush = null
     showError(null)
     render()
@@ -711,7 +717,15 @@ function render() {
     button.addEventListener("click", () => selectBrush("swap"))
     swap.push(button)
   }
-  byId("brushes").replaceChildren(...brushes, ...swap)
+  // Restore (eraser): puts back the calculated stitch, like right-click
+  const restore = document.createElement("button")
+  restore.type = "button"
+  restore.className = brush === "restore" ? "yarn-label selected" : "yarn-label"
+  restore.dataset.brush = "restore"
+  restore.textContent = translate("restoreBrush")
+  restore.title = translate("restoreBrushTitle")
+  restore.addEventListener("click", () => selectBrush("restore"))
+  byId("brushes").replaceChildren(...brushes, ...swap, restore)
   byId("swap-hint").hidden = swap.length === 0
 
   byId("palette").replaceChildren(
@@ -897,7 +911,7 @@ function startStroke(event) {
       cell,
       timer: setTimeout(() => {
         stroke = "restore"
-        paintCellAt(cell)
+        paintShapeAt(cell)
       }, HOLD_MS),
     }
   }
@@ -908,7 +922,8 @@ function moveStroke(event) {
   // Moving to another stitch before the hold time makes it a paint stroke
   const cell = cellAt(event)
   if (hold && (cell?.x !== hold.cell?.x || cell?.y !== hold.cell?.y)) cancelHold()
-  paintAt(event)
+  // A fill happens once, where the stroke starts
+  if (!paintTools.isFill()) paintAt(event)
 }
 
 function cancelHold() {
@@ -946,13 +961,19 @@ function cellAt(event) {
 
 function paintAt(event) {
   const cell = cellAt(event)
-  if (cell) paintCellAt(cell)
+  if (cell) paintShapeAt(cell)
+}
+
+// Paint or restore the brush square or fill patch at a stitch
+function paintShapeAt({ x, y }) {
+  if (stroke === "paint" && brush === "swap" && swapTarget === null) swapTarget = 1 - pattern.grid[y][x]
+  paintTools.cellsAt(pattern.grid, { x, y }).forEach(paintCellAt)
 }
 
 // Paint or restore one stitch; only that cell is redrawn until the stroke ends
 function paintCellAt({ x, y }) {
-  if (stroke === "paint" && brush === "swap" && swapTarget === null) swapTarget = 1 - pattern.grid[y][x]
-  const index = stroke === "restore" ? generatedGrid[y][x] : brush === "swap" ? swapTarget : brush
+  const restoring = stroke === "restore" || brush === "restore"
+  const index = restoring ? generatedGrid[y][x] : brush === "swap" ? swapTarget : brush
   if (index === null) return
 
   const next = paintCell(pattern, x, y, index)

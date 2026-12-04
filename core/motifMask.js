@@ -14,13 +14,16 @@ const NEIGHBOURS = [
   [0, 1],
   [1, 1],
 ]
+// 4 neighbours: a paint fill must not leak through a corner into the next shape
+const SIDE_NEIGHBOURS = NEIGHBOURS.filter(([dx, dy]) => dx === 0 || dy === 0)
 
 export function emptyMask(pixels) {
   return pixels.map((row) => row.map(() => false))
 }
 
-// Clicked stitch and every stitch of the same colour touching it (flood fill)
-export function quickSelect(grid, x, y) {
+// Clicked stitch and every stitch of the same colour touching it (flood fill);
+// `diagonal: false` follows only sides, not corners
+export function quickSelect(grid, x, y, { diagonal = true } = {}) {
   if (y < 0 || y >= grid.length || x < 0 || x >= grid[y].length) {
     throw new Error("stitch is outside the chart")
   }
@@ -30,10 +33,11 @@ export function quickSelect(grid, x, y) {
   selected[y][x] = true
   // Explicit stack, not recursion: a big patch would overflow the call stack
   const stack = [[x, y]]
+  const neighbours = diagonal ? NEIGHBOURS : SIDE_NEIGHBOURS
 
   while (stack.length > 0) {
     const [cx, cy] = stack.pop()
-    for (const [dx, dy] of NEIGHBOURS) {
+    for (const [dx, dy] of neighbours) {
       const nx = cx + dx
       const ny = cy + dy
       if (selected[ny]?.[nx] !== false || grid[ny][nx] !== colour) continue

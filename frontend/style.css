@@ -586,7 +586,8 @@ canvas.marking {
   margin-top: 8px;
 }
 
-.motif-mark-buttons [aria-pressed="true"] {
+.motif-mark-buttons [aria-pressed="true"],
+#paint-fill[aria-pressed="true"] {
   font-weight: bold;
   outline: 2px solid currentColor;
 }

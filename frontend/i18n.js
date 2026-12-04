@@ -155,6 +155,11 @@ const STRINGS = {
     changeColour: "Change",
     paintWith: "Paint with this yarn",
     swapBrush: "Flip stitches to the other yarn (S)",
+    restoreBrush: "↺ Restore",
+    restoreBrushTitle: "Puts back the calculated stitch (eraser)",
+    paintSize: "Brush size",
+    paintFill: "Fill",
+    paintFillTitle: "Fills the touching stitches of the same colour",
     yarnColour: "Yarn colour",
     imageColour: "Matched colour. Click to restore it",
     selectToPaint: "Select to paint:",
@@ -230,7 +235,7 @@ const STRINGS = {
       "Give the main part of the picture its own yarns, e.g. a pet or a flower when the background has a lot going on. May take a few seconds.",
     motifSplitHelp: "The slider moves yarns between the background and the motif.",
     paintHelp:
-      "Keys 1–9 or A–T pick a yarn, Esc stops painting. Right-click (on touch: press and hold) restores the original stitch. Ctrl+Z undoes.",
+      "Keys 1–9 or A–T pick a yarn, Esc stops painting. Brush size paints a square of 1, 3 or 5 stitches. Fill paints all stitches of the same colour that touch at the sides (not only at a corner). ↺ Restore, or right-click (on touch: press and hold), puts back the calculated stitches. Ctrl+Z undoes.",
     knitHelp:
       "Knit back and forth: you turn the work after each row. In the round: you knit in a circle without turning.",
     startFromHelp: "Start from: the direction you knit, from where you cast on to where you finish.",
@@ -396,6 +401,11 @@ const STRINGS = {
     changeColour: "Byt",
     paintWith: "Måla med det här garnet",
     swapBrush: "Byt maskor till det andra garnet (S)",
+    restoreBrush: "↺ Återställ",
+    restoreBrushTitle: "Sätter tillbaka den beräknade maskan (suddgummi)",
+    paintSize: "Penselstorlek",
+    paintFill: "Fyll",
+    paintFillTitle: "Fyller maskorna av samma färg som ligger intill",
     yarnColour: "Garnfärg",
     imageColour: "Matchad färg. Klicka för att återställa den",
     selectToPaint: "Välj färg att måla med:",
@@ -471,7 +481,7 @@ const STRINGS = {
       "Ge huvuddelen av bilden egna garner, t.ex. ett husdjur eller en blomma när bakgrunden har mycket som händer. Kan ta några sekunder.",
     motifSplitHelp: "Reglaget flyttar garner mellan bakgrunden och motivet.",
     paintHelp:
-      "Tangenterna 1–9 eller A–T väljer garn, Esc slutar måla. Högerklicka (pekskärm: håll kvar) för att återställa ursprunglig maska. Ctrl+Z ångrar.",
+      "Tangenterna 1–9 eller A–T väljer garn, Esc slutar måla. Penselstorlek målar en kvadrat på 1, 3 eller 5 maskor. Fyll målar alla maskor av samma färg som ligger kant i kant (inte bara hörn mot hörn). ↺ Återställ, eller högerklick (pekskärm: håll kvar), sätter tillbaka de beräknade maskorna. Ctrl+Z ångrar.",
     knitHelp:
       "Sticka fram och tillbaka: du vänder arbetet efter varje varv. Runt: du stickar i en cirkel utan att vända.",
     startFromHelp: "Börja: åt vilket håll du stickar, från där du lägger upp till där du avslutar.",

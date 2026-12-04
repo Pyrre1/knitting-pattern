@@ -13,6 +13,7 @@ const CHANGES = [
       add: [
         "New order in the result: yarn buttons first, then the yarn colours, then the chart, with painting right under it. Knitting options and printing come after. The size is also shown under the chart.",
         "Print leaves out the instructions unless you tick “Include instructions in print”.",
+        "Painting: brush size 1, 3 or 5 stitches, Fill for a whole patch of one colour, and ↺ Restore to put back the calculated stitches.",
       ],
       fix: [
         "The estimated size is shown in inches when you work in inches.",
@@ -23,6 +24,7 @@ const CHANGES = [
       add: [
         "Ny ordning i resultatet: garnknapparna först, sedan garnfärgerna, sedan diagrammet med målning direkt under. Stickalternativ och utskrift kommer efter. Storleken visas också under diagrammet.",
         "Utskriften tar inte med instruktionerna om du inte kryssar i ”Ta med instruktioner i utskrift”.",
+        "Målning: penselstorlek 1, 3 eller 5 maskor, Fyll för en hel yta av en färg, och ↺ Återställ för att sätta tillbaka de beräknade maskorna.",
       ],
       fix: [
         "Den beräknade storleken visas i tum när du arbetar i tum.",
