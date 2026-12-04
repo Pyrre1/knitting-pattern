@@ -18,7 +18,9 @@ const CHANGES = [
       fix: [
         "The estimated size is shown in inches when you work in inches.",
         "Auto improve no longer switches back and forth between two yarn counts, and it no longer suggests yarns that no stitch would use.",
+        "Auto improve now does everything in one click: it turns on fine-tuning when one yarn is only a blend of two others, and changes the number of yarns. One Undo goes back.",
       ],
+      remove: ["The note “No difference for this image” under fine-tuning: it could be wrong and did not add value anyway."],
     },
     sv: {
       add: [
@@ -29,7 +31,9 @@ const CHANGES = [
       fix: [
         "Den beräknade storleken visas i tum när du arbetar i tum.",
         "Förbättra automatiskt växlar inte längre fram och tillbaka mellan två antal garner, och föreslår inte längre garner som ingen maska skulle använda.",
+        "Förbättra automatiskt gör allt med ett klick: den slår på finjustering när ett garn bara är en blandning av två andra, och ändrar antalet garner. Ett Ångra går tillbaka.",
       ],
+      remove: ["Texten ”Ingen skillnad för den här bilden” under finjustering: den kunde vara fel och gav inget extra värde."],
     },
   },
   {

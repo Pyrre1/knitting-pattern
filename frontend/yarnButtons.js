@@ -7,6 +7,8 @@ import { translate } from "./i18n.js"
 const ADVICE_FROM = 3
 const MIN_YARNS = 2
 const MIN_MOTIF_YARNS = 1
+// Safety stop for one Auto click; fine-tune, then down, then up is the longest expected run
+const MAX_AUTO_STEPS = 4
 
 const byId = (id) => document.getElementById(id)
 
@@ -16,6 +18,7 @@ const byId = (id) => document.getElementById(id)
 // saveColours() → colour choices to go back to, restoreColours(saved) → goes back (false = cancelled).
 // motifYarns() → the marked motif's yarns, or null without a motif: then the buttons change only those.
 // rotation() → the turn the pattern was calculated with (rotateGrid), to match the image to its stitches.
+// fineTuneOn() → whether fine-tuning is on: at the best count, Auto can still turn it on.
 export function initYarnButtons({
   yarnCount,
   changeCount,
@@ -23,6 +26,7 @@ export function initYarnButtons({
   restoreColours,
   motifYarns,
   rotation,
+  fineTuneOn,
 }) {
   // Colour choices before each button change, newest last; a manual count change clears it
   let history = []
@@ -49,19 +53,44 @@ export function initYarnButtons({
     const count = yarnCount.read() + 1
     if (await yarnCount.allow(count)) await step(count)
   })
+  // One click runs every step (fine-tune, fewer, more) until nothing is left to improve, so a first-time
+  // user needs no second click; one Undo goes back to before the click
   byId("yarn-auto").addEventListener("click", async () => {
+    history.push(saveColours())
+    let changed = false
+    for (let i = 0; i < MAX_AUTO_STEPS && canImprove(); i++) {
+      if (!(await autoStep())) break
+      changed = true
+    }
+    if (!changed) history.pop()
+  })
+  byId("yarn-undo").addEventListener("click", async () => {
+    const saved = history.pop()
+    if (!(await restoreColours(saved))) history.push(saved)
+  })
+
+  function canImprove() {
+    return state !== null && !(state.best === null && fineTuneOn())
+  }
+
+  // → false when the user cancelled. The recalculation updates `state` for the next step.
+  async function autoStep() {
     const { best } = state
     const count = yarnCount.read()
+    // Right count, but without fine-tuning one yarn can be a blend of two others (e.g. along edges)
+    if (best === null) return changeCount(count, { fineTune: true })
     if (best < count) {
-      // Set before the step: the recalculation updates the suggestion
       const before = autoDown
       autoDown = { from: count, to: best }
-      if (!(await step(best))) autoDown = before
-      return
+      const changed = await changeCount(best)
+      if (!changed) autoDown = before
+      return changed
     }
-    // Without fine-tuning a soft edge can take the added yarn, and the next click would remove it again
-    if (await yarnCount.allow(best)) await step(best, { fineTune: true })
-  })
+    // Without fine-tuning a soft edge can take the added yarn, and the next step would remove it again
+    if (!(await yarnCount.allow(best))) return false
+    return changeCount(best, { fineTune: true })
+  }
+
   byId("yarn-undo").addEventListener("click", async () => {
     const saved = history.pop()
     if (!(await restoreColours(saved))) history.push(saved)
@@ -121,11 +150,15 @@ export function initYarnButtons({
     byId("yarn-undo").hidden = history.length === 0
 
     const auto = byId("yarn-auto")
-    auto.disabled = state.best === null
-    auto.title =
-      state.best === null
-        ? translate("yarnAutoNone")
-        : translate(state.best < count ? "yarnAutoFewer" : "yarnAutoMore", { best: state.best })
+    auto.disabled = state.best === null && fineTuneOn()
+    auto.title = autoTitle(count)
+  }
+
+  function autoTitle(count) {
+    if (state.best !== null) {
+      return translate(state.best < count ? "yarnAutoFewer" : "yarnAutoMore", { best: state.best })
+    }
+    return fineTuneOn() ? translate("yarnAutoNone") : translate("yarnAutoFineTune")
   }
 
   return { update, clear, render }

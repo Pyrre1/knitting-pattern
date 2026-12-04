@@ -140,8 +140,6 @@ byId("inputs").addEventListener("change", async (event) => {
   if (isCount) {
     yarnButtons.clear()
     yarnFlags.reset()
-    // Fine-tuning stays on
-    fineTune.load(fineTune.save())
   }
 
   if (id === "swatch-inch") convertSwatchUnit()
@@ -239,6 +237,7 @@ const yarnButtons = initYarnButtons({
   restoreColours,
   motifYarns: () => (motifMark.applied() ? (motifSplit.save()?.motif ?? null) : null),
   rotation: () => byId("rotate").value,
+  fineTuneOn: () => fineTune.isOn(),
 })
 const paintTools = initPaintTools()
 const advanced = initAdvanced({
@@ -636,7 +635,6 @@ function generate() {
             fineTune: fineTune.isOn(),
             motif: readMotif(),
           })
-    fineTune.update(calculated)
     advanced.update(source === "image")
     motifMark.update(source === "image")
     pattern = yarnChanges.apply(yarnFlags.apply(calculated, source === "image"))
