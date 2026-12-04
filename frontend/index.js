@@ -676,12 +676,15 @@ function render() {
 
   byId("result").hidden = false
   updatePaper()
-  byId("size-info").textContent = translate("sizeInfo", {
+  // Shown above the palette and again under the chart, where it is easier to see
+  const sizeText = translate("sizeInfo", {
     stitches: size.stitches,
     rows: size.rows,
     width: formatNumber(size.widthCm, 1),
     height: formatNumber(size.heightCm, 1),
   })
+  byId("size-info").textContent = sizeText
+  byId("size-info-bottom").textContent = sizeText
 
   const counts = palette.map(() => 0)
   pattern.grid.flat().forEach((index) => counts[index]++)

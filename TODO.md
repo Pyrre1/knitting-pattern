@@ -1,7 +1,7 @@
 # TODO
 <!-- Index. Kanban: TODO.md (planned) → IN_PROGRESS.md (active phase) → DONE.md (finished, history).
 Start a phase: move its section here → IN_PROGRESS.md. Finish: move it to DONE.md, mark ✔.
-Phases: F3 result layout · G live view · H languages da/nb · I paper saver + file names
+Phases: G live view · H languages da/nb · I paper saver + file names
 Similar past work: see the index at the top of DONE.md; grep -n "### Phase X" DONE.md, read only that section. -->
 
 ## Roadmap (test deploy)
@@ -19,24 +19,6 @@ One phase per chat. Start a chat with "Do Phase X"; decisions in each phase are 
 
 **Ask when F2 is done, before starting G:** which small fix first? Suggestion: PNG/PDF file names (Phase I)
 or default top down (Backlog, first item).
-
-### Phase F3 — result layout: tools next to the chart (discuss first)
-Problem (2026-11-29): tools that change the chart sit far from it; changing a colour, the result is out of view,
-especially on phones. Decided order of `#result`, top to bottom:
-- [ ] 1. Palette hint ("These are the colours …"), − / + yarn, Auto improve, Undo yarn change, Advanced settings
-      toggle, then the palette (Change). Changed 2026-12-03: buttons BEFORE the yarn cards, so repeated
-      − / + clicks do not make the buttons jump as the cards change (box can be hidden, so it stays here).
-- [ ] 2. The chart.
-- [ ] 3. Painting only: "Select to paint" A, B … + Undo. Idea: brush sizes 1 / 3 / 5 (maybe 7, asked 2026-12-03) and an eraser as buttons
-      (as in Mark motif; core `brushStitches` exists).
-- [ ] 4. Paint hint ("To paint in missed stitches …").
-- [ ] 5. Knitting options under the hint: Knit (back and forth / round), Start from (top down …), Row help,
-      Stitch view (moved from the settings form).
-- [ ] 6. A divider, then Print / Save PDF and PNG.
-- [ ] Print: "Include instructions" off by default (check: today it is on). Add an option to print only the
-      instructions, without the chart, or instead a (i) hint (hover + click/tap) saying the print dialog can
-      print only pages 3–5. Decide which at start.
-Rejected: "one menu at a time" tick box and step-by-step "Show next" flow; reordering is simpler and faster.
 
 ### Phase G — live view
 - [ ] Entry points: (a) "Live view" button in the Output box (beside Print / Save PDF) for the

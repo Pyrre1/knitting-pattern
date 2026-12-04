@@ -102,6 +102,7 @@ const STRINGS = {
       "The motif has only 1 yarn left. Move the slider in Advanced settings to take one from the background.",
     yarnMoreButton: "+ yarn",
     yarnUndo: "Undo yarn change",
+    yarnButtonsHint: "Add or remove yarns with − / +, or try Auto improve and go on from there.",
     confirmTitle: "Recalculate the pattern?",
     removeImage: "The image will be removed.",
     removeText: "The text will be removed.",
@@ -148,7 +149,7 @@ const STRINGS = {
     paletteHint:
       "These are the colours that best match your design. Click Change to pick another yarn colour, or click the colour next to it to restore the matched colour.",
     paintHint:
-      "To paint in missed stitches, pick a letter under “Select to paint” below and paint in the chart.",
+      "To paint in missed stitches, pick a letter under “Select to paint” above and paint in the chart.",
     swapHint: "⇄ (or S) flips stitches to the other yarn.",
     changeColour: "Change",
     paintWith: "Paint with this yarn",
@@ -340,6 +341,8 @@ const STRINGS = {
       "Motivet har bara 1 garn kvar. Flytta reglaget i Avancerade inställningar för att ta ett från bakgrunden.",
     yarnMoreButton: "+ garn",
     yarnUndo: "Ångra garnändring",
+    yarnButtonsHint:
+      "Lägg till eller ta bort garner med − / +, eller prova Förbättra automatiskt och gå vidare därifrån.",
     confirmTitle: "Räkna om mönstret?",
     removeImage: "Bilden tas bort.",
     removeText: "Texten tas bort.",
@@ -386,7 +389,7 @@ const STRINGS = {
     paletteHint:
       "Det här är färgerna som bäst matchar din design. Klicka på Byt för att välja en annan garnfärg, eller på färgen bredvid för att återställa den matchade färgen.",
     paintHint:
-      "Fyll i missade maskor: välj en bokstav under ”Välj färg att måla med” nedan och måla i diagrammet.",
+      "Fyll i missade maskor: välj en bokstav under ”Välj färg att måla med” ovan och måla i diagrammet.",
     swapHint: "⇄ (eller S) byter maskor till det andra garnet.",
     changeColour: "Byt",
     paintWith: "Måla med det här garnet",

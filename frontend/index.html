@@ -259,7 +259,7 @@
         <p id="error" role="alert" hidden></p>
 
         <section id="result" hidden>
-          <p id="size-info" class="no-print"></p>
+          <p id="size-info" class="size-info no-print"></p>
           <div id="print-info" class="print-only">
             <dl id="print-info-list"></dl>
           </div>
@@ -268,16 +268,28 @@
             These are the colours that best match your design. Click Change to pick another yarn colour, or
             click the colour next to it to restore the matched colour.
           </p>
-          <ul id="palette"></ul>
           <div id="yarn-buttons" class="no-print" hidden>
-            <button type="button" id="yarn-less" data-i18n="yarnLess">− yarn</button>
-            <button type="button" id="yarn-more" data-i18n="yarnMoreButton">+ yarn</button>
-            <button type="button" id="yarn-auto" data-i18n="yarnAuto">Auto improve</button>
-            <button type="button" id="yarn-undo" hidden data-i18n="yarnUndo">Undo yarn change</button>
-            <button type="button" id="advanced-toggle" aria-expanded="false" aria-controls="advanced">
-              Advanced settings
-            </button>
+            <p class="info" data-i18n="yarnButtonsHint">
+              Add or remove yarns with − / +, or try Auto improve and go on from there.
+            </p>
+            <div class="yarn-button-row">
+              <button type="button" id="yarn-less" data-i18n="yarnLess">− yarn</button>
+              <button type="button" id="yarn-more" data-i18n="yarnMoreButton">+ yarn</button>
+              <button type="button" id="yarn-auto" data-i18n="yarnAuto">Auto improve</button>
+              <button type="button" id="yarn-undo" hidden data-i18n="yarnUndo">Undo yarn change</button>
+            </div>
           </div>
+          <ul id="palette"></ul>
+          <button
+            type="button"
+            id="advanced-toggle"
+            class="no-print"
+            aria-expanded="false"
+            aria-controls="advanced"
+            hidden
+          >
+            Advanced settings
+          </button>
           <fieldset id="advanced" class="no-print" hidden>
             <legend data-i18n="advancedTitle">Advanced settings</legend>
             <section class="has-help">
@@ -368,6 +380,21 @@
             </section>
           </fieldset>
 
+          <div class="canvas-wrap">
+            <canvas id="grid" class="no-print"></canvas>
+            <canvas id="print-chart" class="print-only"></canvas>
+          </div>
+          <div id="print-tiles" class="print-only"></div>
+          <p id="size-info-bottom" class="size-info no-print"></p>
+
+          <div id="toolbar" class="no-print">
+            <div class="tool-group">
+              <span data-i18n="selectToPaint">Select to paint:</span>
+              <span id="brushes"></span>
+              <button type="button" id="undo" disabled data-i18n="undo">Undo</button>
+            </div>
+          </div>
+
           <div id="paint-hint" class="info has-help no-print">
             <span data-i18n="paintHint"></span>
             <span id="swap-hint" data-i18n="swapHint">⇄ (S) flips stitches to the other yarn.</span>
@@ -377,7 +404,7 @@
             </details>
           </div>
 
-          <div id="toolbar" class="no-print">
+          <div id="knit-options" class="no-print">
             <div class="tool-group has-help">
               <label
                 ><span data-i18n="knit">Knit</span>
@@ -417,18 +444,9 @@
                 <p data-i18n="stitchViewHelp"></p>
               </details>
             </div>
-            <div class="tool-group">
-              <span data-i18n="selectToPaint">Select to paint:</span>
-              <span id="brushes"></span>
-              <button type="button" id="undo" disabled data-i18n="undo">Undo</button>
-            </div>
           </div>
 
-          <div class="canvas-wrap">
-            <canvas id="grid" class="no-print"></canvas>
-            <canvas id="print-chart" class="print-only"></canvas>
-          </div>
-          <div id="print-tiles" class="print-only"></div>
+          <hr class="divider no-print" />
 
           <div id="output" class="tool-group no-print">
             <button type="button" id="print" data-i18n="print">Print / Save PDF</button>
@@ -462,7 +480,7 @@
               </select>
             </label>
             <label class="inline"
-              ><input type="checkbox" id="print-instructions" checked />
+              ><input type="checkbox" id="print-instructions" />
               <span data-i18n="printInstructions">Include instructions in print</span></label
             >
           </div>

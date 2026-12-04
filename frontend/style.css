@@ -442,7 +442,7 @@ input[type="number"] {
   color: var(--error);
 }
 
-#size-info {
+.size-info {
   color: var(--muted);
 }
 
@@ -460,14 +460,14 @@ input[type="number"] {
   gap: 12px;
 }
 
-#yarn-buttons {
+.yarn-button-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 8px 0;
+  margin: 8px 0 12px;
 }
 #advanced-toggle {
-  margin-left: auto;
+  margin-top: 12px;
 }
 
 #advanced {
@@ -614,11 +614,12 @@ canvas {
   display: none;
 }
 
-#toolbar {
+#toolbar,
+#knit-options {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 12px;
+  margin: 12px 0;
 }
 
 /* Knitting options, painting, output */
@@ -650,12 +651,6 @@ canvas {
 
 canvas {
   display: block;
-}
-
-/* Left out of print: dimmed on screen to show it */
-.chart-only #instructions-title,
-.chart-only #instructions {
-  opacity: 0.4;
 }
 
 #instructions {

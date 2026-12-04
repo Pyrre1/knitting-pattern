@@ -10,11 +10,19 @@ const CHANGES = [
   {
     date: "2026-12-04",
     en: {
+      add: [
+        "New order in the result: yarn buttons first, then the yarn colours, then the chart, with painting right under it. Knitting options and printing come after. The size is also shown under the chart.",
+        "Print leaves out the instructions unless you tick “Include instructions in print”.",
+      ],
       fix: [
         "Auto improve no longer switches back and forth between two yarn counts, and it no longer suggests yarns that no stitch would use.",
       ],
     },
     sv: {
+      add: [
+        "Ny ordning i resultatet: garnknapparna först, sedan garnfärgerna, sedan diagrammet med målning direkt under. Stickalternativ och utskrift kommer efter. Storleken visas också under diagrammet.",
+        "Utskriften tar inte med instruktionerna om du inte kryssar i ”Ta med instruktioner i utskrift”.",
+      ],
       fix: [
         "Förbättra automatiskt växlar inte längre fram och tillbaka mellan två antal garner, och föreslår inte längre garner som ingen maska skulle använda.",
       ],

@@ -59,9 +59,11 @@ export function initPrint({ getInfo, chart, ask }) {
       return
     window.print()
   })
-  byId("print-instructions").addEventListener("change", () => {
+  const syncInstructions = () =>
     byId("result").classList.toggle("chart-only", !byId("print-instructions").checked)
-  })
+  byId("print-instructions").addEventListener("change", syncInstructions)
+  // Off by default (the chart is what most print); also covers a value the browser restored
+  syncInstructions()
   byId("save-png").addEventListener("click", () =>
     savePng(byId("png-info").checked ? infoLines(getInfo()) : null),
   )
