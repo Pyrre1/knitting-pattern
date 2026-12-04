@@ -11,6 +11,7 @@ F    up to 20 yarns (yarnCount.js), Hungarian pairYarns, yarnAdvice, timings
 F2   part 1: blend advice, yarn flags list, fine-tune (pickColours), majority vote (voteGrid.js), yarn buttons
 F2   part 2: advanced box, motif marking (areaColours, motifMask, areaMapping), help (i) texts, keepYarns
 F3   result layout order, size line under chart, inch size, paint brush sizes / Fill / ↺ (paintTools.js)
+Auto fixes: bestYarnCount vote, autoDown guard, one-click Auto, pickColours vote, fine-tune before down
 Backlog (done): yarn limit, layout polish, print size for long charts
 For a new phase built like an old one: copy that phase's step structure (core + test → module → i18n en/sv → changes.js). -->
 
@@ -192,6 +193,7 @@ Replaces backlog item "Print size for long, narrow charts".
       - on Print, if estimated pages > 4: confirm "Needs about X pages"; tip: without
         duplex, print odd pages, flip the stack, print even pages
 - [x] Kanban split into TODO.md / IN_PROGRESS.md / DONE.md with index headers.
+- [x] Opposite yarn tip: built 2026-11-25 as part of "Auto improve" (`bestYarnCount`, up to 8 trial colours).
 
 ### Phase F2 — part 2: clean-up tools, motif marking, help texts (done 2026-12-04) ✔
 Part 1 (tuning, fine-tune, vote, yarn advice redesign) done → DONE.md "Phase F2 — part 1".
@@ -274,3 +276,14 @@ Decided 2026-12-04 (replaces the order above where they differ):
 - [x] ✔ (2026-12-04) Follow-up after testing: one hint paragraph above − / + / Auto, then the cards; paint row
       "Select a letter to paint, or ↺ to restore", ↺ as a same-size block, size radios (a click or "Brush size"
       turns Fill off), Fill shows a sample of the selected brush.
+
+### Auto improve fixes (done 2026-12-04) ✔
+- [x] Bug: Auto improve flips back and forth (fixed 2026-12-04: `bestYarnCount` votes per stitch; guard in
+      `yarnButtons.js`: no Auto up to a count Auto just stepped down from). Samples 1 and 2 now 2 → 3.
+- [x] Small logos (logo-with-text ≤ 20 cm): Auto goes 2 → 4 → 3. Fine-tuned 4 yarns merge black text into
+      red and leave one yarn empty, though trial colours find black, red, green, white. (fixed 2026-12-04:
+      `pickColours` votes per stitch; Auto fine-tunes at the same count before stepping down, else starting
+      at 4 dropped the blend, never got black, and the `autoDown` guard blocked 3 → 4.)
+- [x] Bug (found 2026-12-04): Auto improve disabled at the "best" count even with a blend yarn (fixed
+      2026-12-04: Auto turns on fine-tune when the count is right; one click now runs all steps until nothing
+      is left, max 4, one Undo; "No difference" fine-tune note removed: it was wrong when a yarn went empty).
