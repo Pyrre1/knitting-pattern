@@ -7,14 +7,8 @@ Similar past work: see the index at the top of DONE.md; grep -n "### Phase X" DO
 ## Roadmap (test deploy)
 One phase per chat. Start a chat with "Do Phase X"; decisions in each phase are settled.
 
-**Next (found 2026-12-03, before F3):**
-- [ ] Low priority: Change colours still drop at some sizes after the near match in `keepYarns` (tested
-      2026-12-04). Find how far the sources move between sizes (log `colourDistance`), then decide.
-- [ ] Check: left-out yarns (`yarnFlags.js`) are kept by exact source colour; at another size the colours can
-      shift a little (fine-tune), as Change colours did (fixed with near match in `keepYarns`). Same fix?
-
 **Ask when F2 is done, before starting G:** which small fix first? Suggestion: PNG/PDF file names (Phase I)
-or default top down (Backlog, first item).
+or default top down (Backlog, "Small fix: default Start from").
 
 ### Phase G — live view
 - [ ] Entry points: (a) "Live view" button in the Output box (beside Print / Save PDF) for the
@@ -131,3 +125,15 @@ Deferred until after the local visual MVP.
       offer a secondary marker (e.g. hatching or a row-edge marker).
 - [ ] Stitch view (preview): decide after trying it whether to develop further (highlights,
       in print/PNG as an option).
+
+**Yarns kept across size changes (checked 2026-12-04, sim: `node .scratch/simKeep.mjs $(ls samples | grep png)`):**
+- [ ] Change colours drop at some sizes (`keepYarns`): not reproduced. Sim: 7 samples, 15–50 cm, 3–5 yarns,
+      fine-tune on/off → chosen source found again in all 4368 cases (70 via near match). Without fine-tune the
+      sources do not depend on size. Cause is elsewhere (motif areas? rotation? left-out yarn?). Needs exact
+      repro steps (image, settings, size change) first.
+- [ ] Left-out yarns (`yarnFlags.js`) come back after a size/gauge/rotation change. Two causes: (a) no longer
+      flagged at the new size → `apply()` drops the mark by design (97 sim cases; near match cannot help; the
+      yarn is then not in the list, only − yarn removes it); (b) source shifted with fine-tune (50 cases, one
+      sample) → near match would fix. Rare path (Advanced open, untick, then size change; count / fine-tune
+      changes reset anyway), mild annoyance. Design choice before coding: keep a left-out yarn out even when
+      no longer flagged?
