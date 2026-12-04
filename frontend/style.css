@@ -460,7 +460,7 @@ input[type="number"] {
   gap: 12px;
 }
 
-.yarn-button-row {
+#yarn-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -549,6 +549,34 @@ input[type="number"] {
   border: 1px solid var(--border);
   border-radius: 4px;
   cursor: pointer;
+}
+
+/* Small gap: ↺ is not a yarn */
+.yarn-label.restore-brush {
+  margin-left: 4px;
+}
+
+.paint-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Fill is on: sizes stay clickable (a click goes back to brushing) */
+.paint-size.inactive {
+  opacity: 0.5;
+}
+.paint-size.inactive #paint-size-label {
+  cursor: pointer;
+}
+
+/* Keeps its size with no brush selected (empty) */
+#paint-fill-sample {
+  display: inline-block;
+  min-height: 1.4em;
+  vertical-align: middle;
+  margin: 0 0 0 4px;
+  text-align: center;
+  cursor: inherit;
 }
 
 .yarn-label.selected {

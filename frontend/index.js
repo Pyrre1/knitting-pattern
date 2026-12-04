@@ -722,10 +722,12 @@ function render() {
   restore.type = "button"
   restore.className = brush === "restore" ? "yarn-label selected" : "yarn-label"
   restore.dataset.brush = "restore"
-  restore.textContent = translate("restoreBrush")
+  restore.classList.add("restore-brush")
+  restore.textContent = "↺"
   restore.title = translate("restoreBrushTitle")
   restore.addEventListener("click", () => selectBrush("restore"))
   byId("brushes").replaceChildren(...brushes, ...swap, restore)
+  showFillSample()
   byId("swap-hint").hidden = swap.length === 0
 
   byId("palette").replaceChildren(
@@ -873,8 +875,15 @@ function resumeStitchView() {
   return true
 }
 
+// Sample on the Fill button: the selected yarn letter, ⇄ or ↺
+function showFillSample() {
+  if (typeof brush === "number") paintTools.showBrush(yarnLabel(brush), pattern.palette[brush].yarn)
+  else paintTools.showBrush({ swap: "⇄", restore: "↺" }[brush] ?? "", null)
+}
+
 function selectBrush(index) {
   brush = brush === index ? null : index
+  showFillSample()
   // Picking a brush means painting, not marking
   if (brush !== null) motifMark.stop()
   if (brush !== null ? pauseStitchView() : resumeStitchView()) drawGrid()

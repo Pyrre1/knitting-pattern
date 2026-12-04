@@ -109,6 +109,7 @@ export function initYarnButtons({
 
   function render() {
     byId("yarn-buttons").hidden = !state
+    byId("yarn-buttons-hint").hidden = !state
     if (!state) return
 
     const count = yarnCount.read()

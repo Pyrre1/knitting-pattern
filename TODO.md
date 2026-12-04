@@ -12,6 +12,9 @@ One phase per chat. Start a chat with "Do Phase X"; decisions in each phase are 
       `yarnButtons.js`: no Auto up to a count Auto just stepped down from). Samples 1 and 2 now 2 → 3.
 - [ ] Small logos (logo-with-text ≤ 20 cm): Auto goes 2 → 4 → 3. Fine-tuned 4 yarns merge black text into
       red and leave one yarn empty, though trial colours find black, red, green, white. Look at `pickColours`.
+- [ ] Bug (found 2026-12-04): Auto improve is disabled when the yarn count is already "best", even if one
+      yarn is a blend. Auto also turns on fine-tune, which may remove the blend. Idea: on a new image, until
+      Auto has run once, allow Auto (turn on fine-tune, then recount). Look at `yarnButtons.js` `render`.
 - [ ] Low priority: Change colours still drop at some sizes after the near match in `keepYarns` (tested
       2026-12-04). Find how far the sources move between sizes (log `colourDistance`), then decide.
 - [ ] Check: left-out yarns (`yarnFlags.js`) are kept by exact source colour; at another size the colours can
