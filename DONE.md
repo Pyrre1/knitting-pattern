@@ -12,6 +12,7 @@ F2   part 1: blend advice, yarn flags list, fine-tune (pickColours), majority vo
 F2   part 2: advanced box, motif marking (areaColours, motifMask, areaMapping), help (i) texts, keepYarns
 F3   result layout order, size line under chart, inch size, paint brush sizes / Fill / ↺ (paintTools.js)
 Auto fixes: bestYarnCount vote, autoDown guard, one-click Auto, pickColours vote, fine-tune before down
+Defaults: Start from top down, 4 yarns
 Backlog (done): yarn limit, layout polish, print size for long charts
 For a new phase built like an old one: copy that phase's step structure (core + test → module → i18n en/sv → changes.js). -->
 
@@ -287,3 +288,7 @@ Decided 2026-12-04 (replaces the order above where they differ):
 - [x] Bug (found 2026-12-04): Auto improve disabled at the "best" count even with a blend yarn (fixed
       2026-12-04: Auto turns on fine-tune when the count is right; one click now runs all steps until nothing
       is left, max 4, one Undo; "No difference" fine-tune note removed: it was wrong when a yarn went empty).
+
+### Small fixes: new defaults (done 2026-12-04) ✔
+- [x] Default "Start from" = top down (`#knit-start`: `top` first; "Knit" stays back and forth).
+- [x] Default yarn count = 4 (`#yarn-count`: `4` selected), since most patterns are colourwork. Text still forces 2.

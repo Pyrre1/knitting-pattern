@@ -7,8 +7,7 @@ Similar past work: see the index at the top of DONE.md; grep -n "### Phase X" DO
 ## Roadmap (test deploy)
 One phase per chat. Start a chat with "Do Phase X"; decisions in each phase are settled.
 
-**Ask when F2 is done, before starting G:** which small fix first? Suggestion: PNG/PDF file names (Phase I)
-or default top down (Backlog, "Small fix: default Start from").
+**Next small fix, before starting G:** PNG/PDF file names (Phase I, last bullet).
 
 ### Phase G — live view
 - [ ] Entry points: (a) "Live view" button in the Output box (beside Print / Save PDF) for the
@@ -64,9 +63,6 @@ Deferred until after the local visual MVP.
 - [ ] Feature (asked 2026-12-04, low priority: workaround is + yarn): "Add empty yarn" in the painting row, to
       paint with a new yarn without recalculating (no remap, grid unchanged; core `addColour` remaps, so a
       no-remap variant is needed). Kept apart from + yarn, which recalculates for a clearer image.
-- [ ] Small fix (reported 2026-11-27): default "Start from" should be top down, not bottom up (`#knit-start` in
-      `frontend/index.html`: first option is `bottom`; "Knit" stays back and forth). Check that a restored form
-      still keeps the user's choice. Changes entry (en + sv).
 - [ ] Small fix (reported 2026-12-01): one "Number of yarns" dropdown instead of two. Now `#yarn-count`
       (2–4 / More…) opens a second select `#yarn-count-more` (5–8 / Max → 9–20); the extra select is
       distracting. Keep the warnings (`yarnCount.js` `confirm` / `allow`, once per visit) and `read` / `set` /
