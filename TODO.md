@@ -1,35 +1,13 @@
 # TODO
 <!-- Index. Kanban: TODO.md (planned) → IN_PROGRESS.md (active phase) → DONE.md (finished, history).
 Start a phase: move its section here → IN_PROGRESS.md. Finish: move it to DONE.md, mark ✔.
-Phases: G live view · H languages da/nb · I paper saver + file names
+Phases: H languages da/nb · I paper saver + file names · J pattern file (save/open)
 Similar past work: see the index at the top of DONE.md; grep -n "### Phase X" DONE.md, read only that section. -->
 
 ## Roadmap (test deploy)
 One phase per chat. Start a chat with "Do Phase X"; decisions in each phase are settled.
 
-**Next small fix, before starting G:** PNG/PDF file names (Phase I, last bullet).
-
-### Phase G — live view
-- [ ] Entry points: (a) "Live view" button in the Output box (beside Print / Save PDF) for the
-      rendered pattern; (b) "Live view" in the menu (Phase E) loading a pattern saved on the device.
-      localStorage is enough for (b) (grid + palette + options as compact JSON, well under the ~5 MB
-      limit), so build both. (b) needs a list of saved patterns (name, date, delete).
-- [ ] New `frontend/liveView.js`; "Live view" button opens a fullscreen view.
-- [ ] Full chart, current row highlighted; current `formatInstruction` text shown large.
-- [ ] Big Prev / Next buttons, arrow keys, tap.
-- [ ] Wake Lock API keeps the screen on; re-acquire on `visibilitychange`; fallback hint
-      "keep screen on" when unsupported (iOS Safari < 16.4) or without HTTPS.
-- [ ] Progress saved in localStorage keyed by a pattern hash (grid + options).
-- [ ] Zoom: pinch on touch, Ctrl+scroll / buttons on PC; keep current row in view.
-- [ ] Map instruction ↔ displayed row via `rowInstructions` `displayRow`; core helper + test only if needed.
-- [ ] Menu integration (built in Phase E): `index.html` has a hidden `#menu a[data-view="live"]`.
-      Unhide it, add `'live'` to `VIEWS` in `menu.js` and a `<section id="view-live" hidden>` for the
-      saved-pattern list (b). Fullscreen live view itself may stay an overlay opened from there or from Output.
-- [ ] Show the saving notice (`aboutStorage` in `i18n.js`) next to the save action, as decided in Phase E.
-      About page section "Saving in the browser" is commented out in `index.html` (2026-11-22); unhide it here.
-      Rephrase first (en + sv): PDF/PNG downloads are files on the user's device; only "save for live view"
-      uses browser storage (local storage).
-- [ ] Changes entry in `changes.js`.
+**Next small fix, before starting G:** none open (PNG/PDF file names done 2026-12-04; Safari PDF name not tested yet).
 
 ### Phase H — more languages (Danish, Norwegian)
 - [ ] Add `da` and `nb` to `STRINGS`, `INSTRUCTION_TERMS` and `ERRORS` in `frontend/i18n.js`
@@ -45,11 +23,27 @@ One phase per chat. Start a chat with "Do Phase X"; decisions in each phase are 
 - [ ] Core: estimate pages for portrait and landscape (`planTiles` for both) and pick the one with fewer pages.
 - [ ] Preselect that orientation; if the user changes it, inform: "Changing from portrait to landscape
       prints about N pages instead of about M." Same check when paper size changes (Letter / A4).
-- [ ] File names (noted 2026-11-22): PNG is always `knitting-pattern.png` and PDF takes the page title
+- [x] File names (noted 2026-11-22): PNG is always `knitting-pattern.png` and PDF takes the page title
       (`Stickmönster` / `Knitting pattern`), so every save clashes and tests are hard to tell apart.
       Name = source + date and time, e.g. `knitting-pattern_logo_2026-11-22_14-05.png`: source = uploaded
       image file name (without extension) or the typed text (shortened). Safe characters only (no / \ : * ? " < > |).
       PDF: set `document.title` to the same name during print, restore after. Pure helper in core + test.
+
+### Phase J — pattern file: save to / open from device (next candidate after G, noted 2026-12-04)
+Goal: one file holds everything needed to restore a pattern on any device (phone ↔ PC) or send it to someone.
+- [ ] Format: JSON (`.knit.json`; readable text, `JSON.parse`, no dependency). Versioned (`v`), reuses
+      `core/liveSave.js` encoding. Contents: result (grid incl. painted stitches, palette source + yarn, size),
+      settings (swatch, final size, yarn count, own yarns, knit options, rotate, fine-tune, motif mask / split /
+      mapping, left-out and changed yarns), live view position, and the source: image file as data URL
+      (or text + text settings).
+- [ ] Load shows the stored grid as is (no recalculation, so painted stitches and the chart stay exact even if
+      the colour algorithm changes later); the image is there so later edits recalculate as normal.
+- [ ] Core: `encodeFile` / `decodeFile` + tests (strict validation: shared files are untrusted; text only via
+      `textContent`; size limit; unknown newer `v` → clear error).
+- [ ] Frontend: "Save pattern file" / "Open pattern file" (own module); restoring the form must bypass the
+      "reset on new image" paths in yarnCount, yarnFlags, yarnChanges, motifMark, motifSplit, fineTune — main risk.
+- [ ] Check: iOS Safari download goes to Files; opening from Files/Downloads on Android and iOS.
+- [ ] Changes entry.
 
 ## Backlog
 
