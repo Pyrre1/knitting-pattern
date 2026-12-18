@@ -52,6 +52,10 @@ Changes entries from this phase use the date the work is done (2026-12-04 was pu
     browser/app is closed, data is cleared or the device is reset; write down the coordinates when you take a break.
   - Keep screen on: toggle, off by default, with a short note (screen burn-in / battery on the user).
 
+**Chat 1 status (2026-12-18):** built, not yet checked in a browser. Extra: `core/livePosition.js` (position
+moves, tap/Go to mapping, restore), `formatInstruction(..., { full: true })`. Saved-pattern list functions in
+`liveStore.js` moved to Chat 2 (no UI uses them yet).
+
 **Chat 2**
 - Zoom: pinch, Ctrl+scroll, buttons; keep current row in view.
 - Save on this device (button inside the overlay, `aboutStorage` notice beside it), `#view-live` saved list

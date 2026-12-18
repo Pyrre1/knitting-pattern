@@ -177,6 +177,28 @@ const STRINGS = {
       "This chart is too wide to show stitches clearly, so stitch view is turned off. It works on charts up to about 140 stitches wide.",
     print: "Print / Save PDF",
     savePng: "Save PNG",
+    liveView: "Live view",
+    livePositionRow: "Row {row} of {rows}",
+    livePositionRound: "Round {row} of {rows}",
+    liveBack: "Back",
+    liveNext: "Next row",
+    liveSetPosition: "Set position",
+    liveSetHint: "Tap a row on the chart, or type a row number.",
+    liveGoTo: "Go to row",
+    liveGo: "Go",
+    liveGoToInvalid: "That row is not on the chart.",
+    liveRestart: "Start from row 1",
+    liveAwake: "Keep screen on",
+    liveAwakeNote:
+      "Off by default. A screen that stays on uses more battery and, on some screens, can leave a burn-in mark.",
+    liveAwakeUnsupported:
+      "This browser cannot keep the screen on from here. Change the screen timeout in your device settings instead.",
+    liveAwakeFailed: "The screen could not be kept on (for example in battery saver mode).",
+    liveProgressNote:
+      "Your place is kept in this browser and may be lost when the browser or app is closed, its data is cleared or the device is reset. Write down the row number when you take a break.",
+    liveStorageFailed:
+      "Your place could not be saved in this browser (storage blocked or full). Write down the row number.",
+    liveKeys: "Keys: Space or Enter = next row, Backspace = back, arrows or W / S = move up / down.",
     paper: "Paper",
     portrait: "portrait",
     landscape: "landscape",
@@ -422,6 +444,29 @@ const STRINGS = {
       "Diagrammet är för brett för att visa maskor tydligt, så maskvyn är avstängd. Den fungerar på diagram upp till cirka 140 maskor breda.",
     print: "Skriv ut / Spara PDF",
     savePng: "Spara PNG",
+    liveView: "Liveläge",
+    livePositionRow: "Varv {row} av {rows}",
+    livePositionRound: "Varv {row} av {rows}",
+    liveBack: "Tillbaka",
+    liveNext: "Nästa varv",
+    liveSetPosition: "Ändra position",
+    liveSetHint: "Tryck på ett varv i diagrammet, eller skriv ett varvnummer.",
+    liveGoTo: "Gå till varv",
+    liveGo: "Gå",
+    liveGoToInvalid: "Det varvet finns inte i diagrammet.",
+    liveRestart: "Börja om från varv 1",
+    liveAwake: "Håll skärmen tänd",
+    liveAwakeNote:
+      "Av från början. En skärm som är tänd drar mer batteri och kan på vissa skärmar ge inbränning.",
+    liveAwakeUnsupported:
+      "Den här webbläsaren kan inte hålla skärmen tänd härifrån. Ändra skärmens tidsgräns i enhetens inställningar i stället.",
+    liveAwakeFailed: "Skärmen kunde inte hållas tänd (till exempel i batterisparläge).",
+    liveProgressNote:
+      "Var du är sparas i den här webbläsaren och kan försvinna när webbläsaren eller appen stängs, dess data rensas eller enheten återställs. Skriv upp varvnumret när du tar en paus.",
+    liveStorageFailed:
+      "Var du är kunde inte sparas i den här webbläsaren (lagring blockerad eller full). Skriv upp varvnumret.",
+    liveKeys:
+      "Tangenter: mellanslag eller Enter = nästa varv, Backsteg = tillbaka, pilar eller W / S = flytta upp / ner.",
     paper: "Papper",
     portrait: "stående",
     landscape: "liggande",

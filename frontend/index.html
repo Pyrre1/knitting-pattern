@@ -469,6 +469,7 @@
 
           <div id="output" class="tool-group no-print">
             <button type="button" id="print" data-i18n="print">Print / Save PDF</button>
+            <button type="button" id="live-open" data-i18n="liveView">Live view</button>
             <label class="inline"
               ><input type="checkbox" id="print-in-scale" />
               <span data-i18n="printInScale">Print in scale</span></label
@@ -567,6 +568,47 @@
           <button value="ok" class="primary" data-i18n="close" autofocus>Close</button>
         </div>
       </form>
+    </dialog>
+
+    <!-- Live view (liveView.js): knit row by row; fullscreen, so it is a modal dialog over the page -->
+    <dialog id="live-view" class="no-print" aria-labelledby="live-title">
+      <div id="live-body" tabindex="-1">
+        <div class="live-header">
+          <h2 id="live-title" data-i18n="liveView">Live view</h2>
+          <p id="live-position" aria-live="polite"></p>
+          <button type="button" id="live-close" data-i18n="close">Close</button>
+        </div>
+        <p id="live-instruction"></p>
+        <div id="live-chart-wrap"><canvas id="live-chart"></canvas></div>
+        <div class="live-nav">
+          <button type="button" id="live-back" data-i18n="liveBack">Back</button>
+          <button type="button" id="live-next" class="primary" data-i18n="liveNext">Next row</button>
+        </div>
+        <div class="live-tools">
+          <label class="inline"
+            ><input type="checkbox" id="live-set" />
+            <span data-i18n="liveSetPosition">Set position</span></label
+          >
+          <div id="live-set-tools" hidden>
+            <p class="info" data-i18n="liveSetHint">Tap a row on the chart, or type a row number.</p>
+            <form id="live-goto-form">
+              <label
+                ><span data-i18n="liveGoTo">Go to row</span>
+                <input type="number" id="live-goto" min="1" step="1" required
+              /></label>
+              <button type="submit" data-i18n="liveGo">Go</button>
+            </form>
+            <button type="button" id="live-restart" data-i18n="liveRestart">Start from row 1</button>
+          </div>
+          <label class="inline"
+            ><input type="checkbox" id="live-awake" />
+            <span data-i18n="liveAwake">Keep screen on</span></label
+          >
+          <p class="info" id="live-awake-note"></p>
+          <p class="info" data-i18n="liveProgressNote"></p>
+          <p class="info" data-i18n="liveKeys"></p>
+        </div>
+      </div>
     </dialog>
 
     <dialog id="confirm" class="no-print" aria-labelledby="confirm-title">

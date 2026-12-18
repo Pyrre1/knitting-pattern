@@ -8,6 +8,19 @@ const PUBLISHED = ["2026-11-25", "2026-11-22", "2026-11-12", "2026-11-09"]
 // Hand-written changelog, newest first. Each entry needs en and sv; kinds: add, fix, remove.
 const CHANGES = [
   {
+    date: "2026-12-18",
+    en: {
+      add: [
+        "Live view (button next to Print): knit row by row with the current row highlighted on the chart and its instruction in large text. Space or Enter goes to the next row, Backspace goes back. Your place is remembered in this browser, and you can turn on Keep screen on.",
+      ],
+    },
+    sv: {
+      add: [
+        "Liveläge (knapp bredvid Skriv ut): sticka varv för varv med det aktuella varvet markerat i diagrammet och instruktionen i stor text. Mellanslag eller Enter går till nästa varv, Backsteg går tillbaka. Var du är sparas i den här webbläsaren, och du kan slå på Håll skärmen tänd.",
+      ],
+    },
+  },
+  {
     date: "2026-12-04",
     en: {
       add: [

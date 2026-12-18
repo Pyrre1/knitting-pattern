@@ -791,6 +791,113 @@ canvas {
   border-top: 1px solid var(--border);
 }
 
+/* Live view: fullscreen; instruction on top, chart scrolls in the middle, big row buttons below */
+#live-view {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+#live-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 8px 12px;
+  outline: none;
+}
+
+.live-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.live-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+#live-position {
+  flex: 1;
+  margin: 0;
+  font-weight: bold;
+}
+
+#live-instruction {
+  margin: 0;
+  font-family: ui-monospace, monospace;
+  font-size: clamp(18px, 4vw, 32px);
+  overflow-wrap: anywhere;
+}
+
+#live-chart-wrap {
+  flex: 1;
+  min-height: 120px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+#live-chart.live-pick {
+  cursor: pointer;
+}
+
+.live-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.live-nav button {
+  flex: 1;
+  min-height: 56px;
+  font-size: 20px;
+}
+
+/* Next is the main move: the bigger target */
+#live-next {
+  flex: 2;
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+#live-next:disabled {
+  opacity: 0.4;
+}
+
+.live-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  max-height: 30dvh;
+  overflow-y: auto;
+}
+
+.live-tools .info {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+#live-set-tools:not([hidden]),
+#live-goto-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#live-set-tools {
+  flex-basis: 100%;
+}
+
 @media print {
   body,
   main {

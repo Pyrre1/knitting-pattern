@@ -38,10 +38,16 @@ const ENGLISH = {
   arrows: { rtl: "read chart right → left", ltr: "read chart left → right" },
 }
 
-// Rows/rounds 1 and 2 are spelled out; later ones keep only the number (and short side when flat)
-export function formatInstruction({ kind, number, side, direction, runs }, labels, terms = ENGLISH) {
+// Rows/rounds 1 and 2 are spelled out; later ones keep only the number (and short side when flat).
+// `full` spells out every row (live view shows one row at a time, so the reading direction matters)
+export function formatInstruction(
+  { kind, number, side, direction, runs },
+  labels,
+  terms = ENGLISH,
+  { full: alwaysFull = false } = {},
+) {
   const arrow = terms.arrows[direction]
-  const full = number <= 2
+  const full = alwaysFull || number <= 2
   const heading =
     kind === "round"
       ? full

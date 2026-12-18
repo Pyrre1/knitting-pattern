@@ -20,6 +20,7 @@ import { initBanner } from "./banner.js"
 import { initMenu } from "./menu.js"
 import { initChanges } from "./changes.js"
 import { finishedSize, initPrint } from "./print.js"
+import { initLiveView } from "./liveView.js"
 import { initYarnCount } from "./yarnCount.js"
 import { initYarnButtons } from "./yarnButtons.js"
 import { initYarnFlags } from "./yarnFlags.js"
@@ -233,6 +234,11 @@ initBanner()
 initMenu()
 initChanges()
 const updatePaper = initPrint({ getInfo: printInfo, chart: chartSettings, ask, fileName })
+initLiveView({
+  getChart: () => ({ ...chartSettings(), gauge: gaugeInterpreter(readSwatch()) }),
+  yarnLabel,
+  notify,
+})
 
 const yarnButtons = initYarnButtons({
   yarnCount,
