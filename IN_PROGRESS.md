@@ -56,6 +56,49 @@ Changes entries from this phase use the date the work is done (2026-12-04 was pu
 moves, tap/Go to mapping, restore), `formatInstruction(..., { full: true })`. Saved-pattern list functions in
 `liveStore.js` moved to Chat 2 (no UI uses them yet).
 
+**Chat 1b — feedback round (agreed 2026-12-18), do before Chat 2**
+Checked in browser 2026-12-18: all chat 1 checks pass. Changes:
+- Output box order: Print, Print in scale (+ scale / paper), Include instructions. Live view button moves out
+  of `#output` into its own place below it (print settings do not affect live view).
+- Header: title (hidden on narrow screens), position, **Set position** toggle, **Screen on** switch, Close.
+  Set position on → strip under the header with Go to row + Start from row 1.
+- "Keys: …" text right above Back / Next. Progress note stays at the bottom, small.
+- Screen on = On/Off switch (styled checkbox, `role="switch"`), not a plain checkbox. Turning it on asks
+  first via `ask` (battery + burn-in warning), **once per visit** like the yarn count warnings. The warning
+  text replaces the "Off by default…" note.
+- Instruction line built from runs (not a string): `Row 19 (RS) ← : 3 [A] 2 [B]`; keep RS/WS for flat,
+  `Round 19 ←` for round; arrow = reading direction. Letters as chips in the yarn colour, text dark/light
+  by `isLight`. Remove the unused `formatInstruction` `full` option (+ its test).
+- Chart: rows fade by distance from the current row (knitting order): current 100 % visible, previous 60 %,
+  next 80 %, then 60, 40 … never fainter than today's veil (`DIM_VEIL` 0.7 white = 30 % visible).
+  Visibility per row = pure helper in `core/livePosition.js` + test; `drawChart` gets a per-row veil option.
+- Frame around the current row: dark inner + white outer line (shows on any colours).
+- Settings: Frame and Fade are both on by default, each can be switched off (e.g. bad eyesight wants all rows
+  clear + frame; others want a clean chart). Simple switches; kept in localStorage like the language.
+  Frame colour / width etc. → backlog ("advanced live view settings"), not now.
+- Chart sized to fill the frame width (no empty space below); big arrow under the chart, starting on the
+  side where the row starts, pointing in knitting direction.
+- Stitch marker ("where I am now"): skipped, stays in "Later" (stitch marking).
+- Open from data, not from page state: `liveView.open({ grid, palette, options, cellRatio })` so Chat 2 saved
+  patterns and the Phase J pattern file can open it. Add `cellRatio` (stitchesPerCm / rowsPerCm, needed for
+  cell height) to the `liveSave.js` v1 format now (nothing is stored in v1 yet). Untrusted file → `decodePattern`
+  validates (Phase J adds size limit etc.).
+- Update the 2026-12-18 changes entry (en + sv).
+- Manual check: switch + popup on phone, fade/frame on light and dark patterns, arrow bottom up / top down,
+  chip colours, Frame/Fade off, Output order.
+
+**Chat 1b status (2026-12-18):** built; browser check 1 passed except Go to row (fixed). Round 2 feedback
+done, not yet checked: Show stitches passed to live view (`open({ …, stitchView })`), green/grey switches,
+runs as boxes (count large, letter small, border = yarn colour), centred framed direction arrow, Live view
+beside the Output box when there is room, Go to row input clickable. Not committed. Phone check only once live.
+Round 3 (2026-12-19), not yet checked: Back / Next / keys close Set position; arrow is a Next row button;
+order chart → arrow → keys → Back / Next → text (instruction + yarn overview, own scroll area); yarn overview
+like print (letter, colour, stitches).
+Round 3 checked in browser 2026-12-19: all pass. Round 4 (2026-12-19), checked in browser, all pass (+ spacing fix in the text area): Set position and
+View settings (Frame, Fade) are drop-downs under their header buttons (one open at a time, Esc closes them
+first); yarn overview above the instruction; at least one of Frame / Fade stays on (`keepOneMarker`).
+Chat 2: saved patterns carry no Show stitches setting — decide (live setting or store it) when planning.
+
 **Chat 2**
 - Zoom: pinch, Ctrl+scroll, buttons; keep current row in view.
 - Save on this device (button inside the overlay, `aboutStorage` notice beside it), `#view-live` saved list
@@ -63,8 +106,19 @@ moves, tap/Go to mapping, restore), `formatInstruction(..., { full: true })`. Sa
 
 **Later (next update)**
 - Stitch marking: Space = next stitch, Backspace = back one stitch, Enter = next row; left/right/A/D move it.
+  Explicit "Row by row / Stitch by stitch" switch (buttons become Back / Next stitch). Not switched on by
+  turning Frame + Fade off (decided 2026-12-19: hidden side effect). In stitch mode the stitch marker counts as
+  a marker, so Frame and Fade may then both be off.
 - Phone tap zones: tap the half of the screen in knitting direction = next, other half = back; upper/lower
   part or swipe up/down = row. "Helper" toggle shows thin see-through boxes over the zones; Next gets the
   biggest zone.
 - Zoomed on small screens: tap pans 1/3–1/2 screen along the row; flat = bounce at row end, round = jump back
   to round start.
+- Touch devices: floating Back / Next buttons (always on screen while knitting, even when the chart is tall)
+  (user idea 2026-12-19).
+- Follow mode for phones / tablets (user idea 2026-12-18, may become its own phase; ask before planning
+  details): fitting a wide chart to a phone makes stitches too small, so a setting zooms in and most of the
+  screen becomes a tap zone. Tap = nudge ~60 % along the row (rest of the old view still shown, faded = what
+  was just knitted; tapping that faded part = back). A line shows where the next view will cut the current one.
+  At the row end a frame / icon shows that the next tap changes row instead of moving along. Exit with an X or
+  press-and-hold. Overlaps the two items above; merge them when planned.

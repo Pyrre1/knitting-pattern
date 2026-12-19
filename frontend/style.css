@@ -19,6 +19,11 @@
   /* Prototype banner: pale amber, set apart from the green theme */
   --notice-bg: #fff4d6;
   --notice-border: #e8c46a;
+  /* Live view on/off switches: grey = off, green = on */
+  --switch-off-track: #e2e2e2;
+  --switch-off-knob: #8a8a8a;
+  --switch-on-track: #cfe5c1;
+  --switch-on-knob: #3f7d2a;
 }
 
 * {
@@ -666,7 +671,16 @@ canvas {
   overflow-x: auto;
 }
 
+/* Print and Live view groups: same line when there is room, wrapped below otherwise */
+.output-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 12px;
+}
+
 #output,
+#live-output,
 #png-output {
   width: fit-content;
   max-width: 100%;
@@ -815,8 +829,9 @@ canvas {
 
 .live-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
 }
 
 .live-header h2 {
@@ -830,6 +845,31 @@ canvas {
   font-weight: bold;
 }
 
+/* Takes the space left under the buttons; its own content never changes the layout above
+   (basis 0 + fixed min-height), long text scrolls here */
+#live-text {
+  flex: 1 1 0;
+  min-height: 4.5em;
+  overflow-y: auto;
+  /* The scroll area clips the run boxes' outline: room so the first box is closed on the left */
+  padding: 2px 4px;
+}
+
+#live-yarns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+#live-yarns li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 #live-instruction {
   margin: 0;
   font-family: ui-monospace, monospace;
@@ -837,10 +877,13 @@ canvas {
   overflow-wrap: anywhere;
 }
 
+/* Shrinks to the chart (no empty space below), scrolls when the chart is taller */
 #live-chart-wrap {
-  flex: 1;
+  flex: 0 1 auto;
   min-height: 120px;
   overflow: auto;
+  /* Room for the scroll bar kept, so a tall chart does not narrow the frame after fitting */
+  scrollbar-gutter: stable;
   border: 1px solid var(--border);
   border-radius: 6px;
 }
@@ -872,21 +915,34 @@ canvas {
   opacity: 0.4;
 }
 
-.live-tools {
+/* Drop-down under its header button, over the chart */
+.live-menu {
+  position: relative;
+}
+
+.live-dropdown:not([hidden]) {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
-  max-height: 30dvh;
-  overflow-y: auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.live-tools .info {
-  flex-basis: 100%;
+.live-dropdown .info {
   margin: 0;
+  max-width: 28em;
 }
 
-#live-set-tools:not([hidden]),
 #live-goto-form {
   display: flex;
   flex-wrap: wrap;
@@ -894,8 +950,125 @@ canvas {
   gap: 8px;
 }
 
-#live-set-tools {
+#live-set[aria-expanded="true"],
+#live-view-settings[aria-expanded="true"] {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* One run in the instruction: stitch count large, yarn letter small and faint; border colour = yarn
+   (set in liveView.js), thin grey outline so white yarn still shows a box */
+.live-run {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 0 0.3em;
+  border: 4px solid;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--border);
+  white-space: nowrap;
+}
+
+.live-run small {
+  margin-left: 0.2em;
+  font-size: 0.55em;
+  color: var(--muted);
+}
+
+/* Current knitting direction, centred and framed under the chart */
+#live-arrow {
+  align-self: center;
+  margin: 0;
+  padding: 0 16px;
+  border: 2px solid var(--fg);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 36px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+#live-arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#live-body > .info {
+  margin: 0;
+}
+
+/* Header and footer switches: label + track with a sliding knob (same look as .switch) */
+.live-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.live-switch input {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--switch-off-track);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.live-switch input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--switch-off-knob);
+  transition: transform 0.15s;
+}
+
+/* On = green (light track, deep knob); off = grey */
+.live-switch input:checked {
+  background: var(--switch-on-track);
+}
+
+.live-switch input:checked::after {
+  transform: translateX(16px);
+  background: var(--switch-on-knob);
+}
+
+.live-switch input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.live-switch input:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.live-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  font-size: 14px;
+}
+
+.live-footer .info {
   flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .live-header h2 {
+    display: none;
+  }
 }
 
 @media print {

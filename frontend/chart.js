@@ -14,6 +14,12 @@ const GUIDES = [
 ]
 // Marking a motif: stitches outside it show through this much white
 const DIM_VEIL = "rgba(255, 255, 255, 0.7)"
+// Live view frame around the current row: dark inside, white outside, so it shows on any yarn
+// offset = how far the line's centre sits outside the row edge (negative = inside)
+const FRAME_LINES = [
+  { colour: "#ffffff", width: 3, offset: 1.5 },
+  { colour: "#111111", width: 2, offset: -1 },
+]
 
 // Screen cell size: fits the chart in the page width.
 // Knitted stitches are wider than tall: cell height = width × stitch/row ratio
@@ -25,9 +31,23 @@ export function fitCellSize(stitches, gauge) {
 // Draws the chart, or only region { x, y, stitches, rows } of it (a print tile), with numbers
 // and guide lines counted on the whole chart. Sizes are in CSS px; scale > 1 draws a sharper
 // backing canvas. Returns the layout used, in unscaled units, for drawCell.
+// Live view: rowVisibility [displayRow] = 0…1 visible (white veil over the rest), frameRow = row to frame.
 export function drawChart(
   canvas,
-  { grid, palette, options, cellWidth, cellHeight, rowHelp, stitchView, scale = 1, region, dim },
+  {
+    grid,
+    palette,
+    options,
+    cellWidth,
+    cellHeight,
+    rowHelp,
+    stitchView,
+    scale = 1,
+    region,
+    dim,
+    rowVisibility,
+    frameRow,
+  },
 ) {
   const size = { stitches: grid[0].length, rows: grid.length }
   const area = region ?? { x: 0, y: 0, ...size }
@@ -86,6 +106,7 @@ export function drawChart(
     ctx.fill(shades[i])
   })
   if (dim) drawDim(ctx, { cellWidth, cellHeight }, dim, area)
+  if (rowVisibility) drawRowVeils(ctx, { cellWidth, cellHeight }, rowVisibility, area)
   ctx.restore()
 
   const geometry = { cellWidth, cellHeight, gridWidth, gridHeight, size, area, options }
@@ -93,6 +114,7 @@ export function drawChart(
   if (cellWidth >= 6 && !stitchView) drawGridLines(ctx, geometry)
   drawGuideLines(ctx, geometry)
   drawLabels(ctx, geometry, instructions)
+  if (frameRow !== undefined) drawRowFrame(ctx, geometry, frameRow)
   ctx.restore()
   return layout
 }
@@ -108,6 +130,24 @@ function drawDim(ctx, { cellWidth, cellHeight }, dim, area) {
   }
   ctx.fillStyle = DIM_VEIL
   ctx.fill(veil)
+}
+
+function drawRowVeils(ctx, { cellWidth, cellHeight }, rowVisibility, area) {
+  for (let y = area.y; y < area.y + area.rows; y++) {
+    const veil = 1 - rowVisibility[y]
+    if (veil <= 0) continue
+    ctx.fillStyle = `rgba(255, 255, 255, ${veil})`
+    ctx.fillRect(area.x * cellWidth, y * cellHeight, area.stitches * cellWidth, cellHeight)
+  }
+}
+
+function drawRowFrame(ctx, { cellHeight, gridWidth, area }, row) {
+  const top = (row - area.y) * cellHeight
+  for (const { colour, width, offset } of FRAME_LINES) {
+    ctx.strokeStyle = colour
+    ctx.lineWidth = width
+    ctx.strokeRect(-offset, top - offset, gridWidth + 2 * offset, cellHeight + 2 * offset)
+  }
 }
 
 // One stitch, after painting; layout from the last drawChart on this canvas

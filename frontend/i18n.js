@@ -188,9 +188,14 @@ const STRINGS = {
     liveGo: "Go",
     liveGoToInvalid: "That row is not on the chart.",
     liveRestart: "Start from row 1",
-    liveAwake: "Keep screen on",
-    liveAwakeNote:
-      "Off by default. A screen that stays on uses more battery and, on some screens, can leave a burn-in mark.",
+    liveScreenOn: "Screen on",
+    liveAwakeTitle: "Keep the screen on?",
+    liveAwakeWarn:
+      "A screen that stays on uses more battery and, on some screens, can leave a burn-in mark. Turn it off when you take a break.",
+    liveViewSettings: "View settings",
+    liveOneMarker: "One of them always stays on.",
+    liveFrame: "Frame",
+    liveFade: "Fade other rows",
     liveAwakeUnsupported:
       "This browser cannot keep the screen on from here. Change the screen timeout in your device settings instead.",
     liveAwakeFailed: "The screen could not be kept on (for example in battery saver mode).",
@@ -455,9 +460,14 @@ const STRINGS = {
     liveGo: "Gå",
     liveGoToInvalid: "Det varvet finns inte i diagrammet.",
     liveRestart: "Börja om från varv 1",
-    liveAwake: "Håll skärmen tänd",
-    liveAwakeNote:
-      "Av från början. En skärm som är tänd drar mer batteri och kan på vissa skärmar ge inbränning.",
+    liveScreenOn: "Skärm på",
+    liveAwakeTitle: "Hålla skärmen tänd?",
+    liveAwakeWarn:
+      "En skärm som är tänd drar mer batteri och kan på vissa skärmar ge inbränning. Stäng av när du tar en paus.",
+    liveViewSettings: "Visning",
+    liveOneMarker: "En av dem är alltid på.",
+    liveFrame: "Ram",
+    liveFade: "Tona ut andra varv",
     liveAwakeUnsupported:
       "Den här webbläsaren kan inte hålla skärmen tänd härifrån. Ändra skärmens tidsgräns i enhetens inställningar i stället.",
     liveAwakeFailed: "Skärmen kunde inte hållas tänd (till exempel i batterisparläge).",

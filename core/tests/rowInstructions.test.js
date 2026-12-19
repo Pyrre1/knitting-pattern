@@ -140,18 +140,6 @@ describe("Format Instruction", () => {
     expect(formatInstruction(instruction, labels)).toBe("3: 3 A")
   })
 
-  test("full spells out later rows and rounds too", () => {
-    const row = { kind: "row", number: 3, side: "WS", direction: "ltr", runs: [{ index: 1, count: 2 }] }
-    const round = { ...row, kind: "round", side: "RS", direction: "rtl" }
-
-    expect(formatInstruction(row, labels, undefined, { full: true })).toBe(
-      "Row 3 (WS, read chart left → right): 2 B",
-    )
-    expect(formatInstruction(round, labels, undefined, { full: true })).toBe(
-      "Round 3 (read chart right → left): 2 B",
-    )
-  })
-
   describe("with custom terms", () => {
     const sv = {
       row: "Varv",

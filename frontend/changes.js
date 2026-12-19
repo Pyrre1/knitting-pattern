@@ -11,12 +11,12 @@ const CHANGES = [
     date: "2026-12-18",
     en: {
       add: [
-        "Live view (button next to Print): knit row by row with the current row highlighted on the chart and its instruction in large text. Space or Enter goes to the next row, Backspace goes back. Your place is remembered in this browser, and you can turn on Keep screen on.",
+        "Live view (button beside Print): knit row by row. The current row has a frame and the other rows fade the further away they are; you choose under View settings (one always stays on). The instruction is shown in large text, each stitch count in a box in its yarn colour, and an arrow under the chart shows which way to knit (tap it for the next row). A list shows each yarn with its colour and number of stitches. Space or Enter goes to the next row, Backspace goes back. Your place is remembered in this browser, and you can turn on Screen on to keep the screen from going dark.",
       ],
     },
     sv: {
       add: [
-        "Liveläge (knapp bredvid Skriv ut): sticka varv för varv med det aktuella varvet markerat i diagrammet och instruktionen i stor text. Mellanslag eller Enter går till nästa varv, Backsteg går tillbaka. Var du är sparas i den här webbläsaren, och du kan slå på Håll skärmen tänd.",
+        "Liveläge (knapp bredvid Skriv ut): sticka varv för varv. Det aktuella varvet har en ram och de andra varven tonas ut ju längre bort de är; du väljer under Visning (en är alltid på). Instruktionen visas i stor text med varje maskantal i en ruta i garnets färg, och en pil under diagrammet visar åt vilket håll du stickar (tryck på den för nästa varv). En lista visar varje garn med färg och antal maskor. Mellanslag eller Enter går till nästa varv, Backsteg går tillbaka. Var du är sparas i den här webbläsaren, och du kan slå på Skärm på så att skärmen inte släcks.",
       ],
     },
   },

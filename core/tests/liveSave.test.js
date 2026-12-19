@@ -10,37 +10,47 @@ const palette = [
   { source: [7, 8, 9], yarn: [10, 20, 30] },
 ]
 const options = { start: "top", method: "flat" }
+const cellRatio = 0.75
 
 describe("encodePattern / decodePattern", () => {
   test("encodes rows as base-36 strings and yarns as hex", () => {
-    expect(encodePattern({ grid, palette, options })).toEqual({
+    expect(encodePattern({ grid, palette, options, cellRatio })).toEqual({
       v: 1,
       grid: ["011", "201"],
       yarns: ["#ffffff", "#008000", "#0a141e"],
       options: { start: "top", method: "flat" },
+      cellRatio: 0.75,
     })
   })
 
   test("round trip keeps grid, yarns and options; source becomes the yarn", () => {
-    const decoded = decodePattern(JSON.parse(JSON.stringify(encodePattern({ grid, palette, options }))))
+    const decoded = decodePattern(
+      JSON.parse(JSON.stringify(encodePattern({ grid, palette, options, cellRatio }))),
+    )
     expect(decoded.grid).toEqual(grid)
     expect(decoded.palette).toEqual(palette.map(({ yarn }) => ({ source: yarn, yarn })))
     expect(decoded.options).toEqual(options)
+    expect(decoded.cellRatio).toBe(cellRatio)
   })
 
   test("indexes above 9 use letters", () => {
     const many = Array.from({ length: 12 }, () => ({ source: [0, 0, 0], yarn: [0, 0, 0] }))
-    const encoded = encodePattern({ grid: [[11, 10, 0]], palette: many, options })
+    const encoded = encodePattern({ grid: [[11, 10, 0]], palette: many, options, cellRatio })
     expect(encoded.grid).toEqual(["ba0"])
     expect(decodePattern(encoded).grid).toEqual([[11, 10, 0]])
   })
 
   test("leaves out extra option fields", () => {
-    expect(encodePattern({ grid, palette, options: { ...options, extra: 1 } }).options).toEqual(options)
+    expect(encodePattern({ grid, palette, options: { ...options, extra: 1 }, cellRatio }).options).toEqual(
+      options,
+    )
   })
 
   test.each([
     ["no data", null],
+    ["no cell ratio", { v: 1, grid: ["0"], yarns: ["#000000"], options }],
+    ["cell ratio 0", { v: 1, grid: ["0"], yarns: ["#000000"], options, cellRatio: 0 }],
+    ["cell ratio not a number", { v: 1, grid: ["0"], yarns: ["#000000"], options, cellRatio: "1" }],
     ["unknown version", { v: 2, grid: ["0"], yarns: ["#000000"], options }],
     ["no yarns", { v: 1, grid: ["0"], yarns: [], options }],
     ["bad yarn colour", { v: 1, grid: ["0"], yarns: ["red"], options }],

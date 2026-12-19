@@ -234,10 +234,16 @@ initBanner()
 initMenu()
 initChanges()
 const updatePaper = initPrint({ getInfo: printInfo, chart: chartSettings, ask, fileName })
-initLiveView({
-  getChart: () => ({ ...chartSettings(), gauge: gaugeInterpreter(readSwatch()) }),
-  yarnLabel,
-  notify,
+const liveView = initLiveView({ yarnLabel, notify, ask })
+byId("live-open").addEventListener("click", () => {
+  const gauge = gaugeInterpreter(readSwatch())
+  liveView.open({
+    grid: pattern.grid,
+    palette: pattern.palette,
+    options: readKnitOptions(),
+    cellRatio: gauge.stitchesPerCm / gauge.rowsPerCm,
+    stitchView: byId("stitch-view").checked,
+  })
 })
 
 const yarnButtons = initYarnButtons({

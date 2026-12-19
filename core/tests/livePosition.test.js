@@ -5,6 +5,9 @@ import {
   positionAtDisplayRow,
   restorePosition,
   rowDeltaForArrow,
+  rowVisibility,
+  displayRowVisibility,
+  keepOneMarker,
 } from "../livePosition.js"
 import { rowInstructions } from "../rowInstructions.js"
 
@@ -58,5 +61,33 @@ describe("live position", () => {
     expect(rowDeltaForArrow("down", { start: "bottom" })).toBe(-1)
     expect(rowDeltaForArrow("up", { start: "top" })).toBe(-1)
     expect(rowDeltaForArrow("down", { start: "top" })).toBe(1)
+  })
+})
+
+describe("row visibility", () => {
+  test("current row fully visible, next rows clearer than previous ones", () => {
+    expect(rowVisibility(0)).toBe(1)
+    expect([1, 2, 3, 4, 10].map(rowVisibility)).toEqual([0.8, 0.6, 0.4, 0.3, 0.3])
+    expect([-1, -2, -3, -10].map(rowVisibility)).toEqual([0.6, 0.4, 0.3, 0.3])
+  })
+
+  test("per displayed row follows knitting order", () => {
+    const grid = [[0], [0], [0], [0]]
+    // Bottom up: knitting row 0 is the bottom displayed row
+    const bottomUp = rowInstructions(grid, { start: "bottom", method: "flat" })
+    expect(displayRowVisibility(bottomUp, 1)).toEqual([0.6, 0.8, 1, 0.6])
+    const topDown = rowInstructions(grid, { start: "top", method: "flat" })
+    expect(displayRowVisibility(topDown, 1)).toEqual([0.6, 1, 0.8, 0.6])
+  })
+})
+
+describe("keepOneMarker", () => {
+  test("keeps settings while one marker is on", () => {
+    expect(keepOneMarker({ frame: false, fade: true }, "frame")).toEqual({ frame: false, fade: true })
+  })
+
+  test("switching off the last one turns the other back on", () => {
+    expect(keepOneMarker({ frame: false, fade: false }, "frame")).toEqual({ frame: false, fade: true })
+    expect(keepOneMarker({ frame: false, fade: false }, "fade")).toEqual({ frame: true, fade: false })
   })
 })

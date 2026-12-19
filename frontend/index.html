@@ -467,42 +467,49 @@
 
           <hr class="divider no-print" />
 
-          <div id="output" class="tool-group no-print">
-            <button type="button" id="print" data-i18n="print">Print / Save PDF</button>
-            <button type="button" id="live-open" data-i18n="liveView">Live view</button>
-            <label class="inline"
-              ><input type="checkbox" id="print-in-scale" />
-              <span data-i18n="printInScale">Print in scale</span></label
-            >
-            <!-- Shown with Print in scale: tiles are planned for this paper; a normal print uses the print dialog -->
-            <label
-              id="print-scale-option"
-              class="scale-option"
-              hidden
-              data-i18n-title="printScaleTitle"
-              title="100 % = each square is the size of a real stitch. Larger charts are split over several pages to tape together."
-            >
-              <span data-i18n="printScale">Scale %</span>
-              <input type="number" id="print-scale" min="25" max="400" step="5" value="100" />
-            </label>
-            <label class="scale-option" hidden
-              ><span data-i18n="paper">Paper</span>
-              <select id="paper">
-                <option value="portrait" data-i18n="portrait">portrait</option>
-                <option value="landscape" data-i18n="landscape">landscape</option>
-              </select>
-            </label>
-            <label id="paper-size-option" hidden
-              ><span data-i18n="paperSize">Paper size</span>
-              <select id="paper-size">
-                <option value="letter">Letter</option>
-                <option value="a4">A4</option>
-              </select>
-            </label>
-            <label class="inline"
-              ><input type="checkbox" id="print-instructions" />
-              <span data-i18n="printInstructions">Include instructions in print</span></label
-            >
+          <!-- Print and Live view side by side when there is room -->
+          <div class="output-row no-print">
+            <div id="output" class="tool-group no-print">
+              <button type="button" id="print" data-i18n="print">Print / Save PDF</button>
+              <label class="inline"
+                ><input type="checkbox" id="print-in-scale" />
+                <span data-i18n="printInScale">Print in scale</span></label
+              >
+              <!-- Shown with Print in scale: tiles are planned for this paper; a normal print uses the print dialog -->
+              <label
+                id="print-scale-option"
+                class="scale-option"
+                hidden
+                data-i18n-title="printScaleTitle"
+                title="100 % = each square is the size of a real stitch. Larger charts are split over several pages to tape together."
+              >
+                <span data-i18n="printScale">Scale %</span>
+                <input type="number" id="print-scale" min="25" max="400" step="5" value="100" />
+              </label>
+              <label class="scale-option" hidden
+                ><span data-i18n="paper">Paper</span>
+                <select id="paper">
+                  <option value="portrait" data-i18n="portrait">portrait</option>
+                  <option value="landscape" data-i18n="landscape">landscape</option>
+                </select>
+              </label>
+              <label id="paper-size-option" hidden
+                ><span data-i18n="paperSize">Paper size</span>
+                <select id="paper-size">
+                  <option value="letter">Letter</option>
+                  <option value="a4">A4</option>
+                </select>
+              </label>
+              <label class="inline"
+                ><input type="checkbox" id="print-instructions" />
+                <span data-i18n="printInstructions">Include instructions in print</span></label
+              >
+            </div>
+
+            <!-- Own group: print settings do not affect live view -->
+            <div id="live-output" class="tool-group no-print">
+              <button type="button" id="live-open" data-i18n="liveView">Live view</button>
+            </div>
           </div>
 
           <div id="png-output" class="tool-group no-print">
@@ -576,37 +583,66 @@
         <div class="live-header">
           <h2 id="live-title" data-i18n="liveView">Live view</h2>
           <p id="live-position" aria-live="polite"></p>
+          <!-- Drop-downs open under their button (liveView.js): Set position, View settings -->
+          <div class="live-menu">
+            <button type="button" id="live-set" aria-expanded="false" aria-controls="live-set-tools">
+              <span data-i18n="liveSetPosition">Set position</span> ▾
+            </button>
+            <div id="live-set-tools" class="live-dropdown" hidden>
+              <p class="info" data-i18n="liveSetHint">Tap a row on the chart, or type a row number.</p>
+              <form id="live-goto-form">
+                <label
+                  ><span data-i18n="liveGoTo">Go to row</span>
+                  <input type="number" id="live-goto" min="1" step="1" required
+                /></label>
+                <button type="submit" data-i18n="liveGo">Go</button>
+              </form>
+              <button type="button" id="live-restart" data-i18n="liveRestart">Start from row 1</button>
+            </div>
+          </div>
+          <div class="live-menu">
+            <button
+              type="button"
+              id="live-view-settings"
+              aria-expanded="false"
+              aria-controls="live-view-tools"
+            >
+              <span data-i18n="liveViewSettings">View settings</span> ▾
+            </button>
+            <div id="live-view-tools" class="live-dropdown" hidden>
+              <label class="live-switch"
+                ><span data-i18n="liveFrame">Frame</span>
+                <input type="checkbox" id="live-frame" role="switch"
+              /></label>
+              <label class="live-switch"
+                ><span data-i18n="liveFade">Fade other rows</span>
+                <input type="checkbox" id="live-fade" role="switch"
+              /></label>
+              <p class="info" data-i18n="liveOneMarker">One of them always stays on.</p>
+            </div>
+          </div>
+          <label class="live-switch"
+            ><span data-i18n="liveScreenOn">Screen on</span>
+            <input type="checkbox" id="live-awake" role="switch"
+          /></label>
           <button type="button" id="live-close" data-i18n="close">Close</button>
         </div>
-        <p id="live-instruction"></p>
         <div id="live-chart-wrap"><canvas id="live-chart"></canvas></div>
+        <!-- Knitting direction; also a Next row button -->
+        <button type="button" id="live-arrow" data-i18n-title="liveNext" title="Next row"></button>
+        <p class="info" data-i18n="liveKeys"></p>
         <div class="live-nav">
           <button type="button" id="live-back" data-i18n="liveBack">Back</button>
           <button type="button" id="live-next" class="primary" data-i18n="liveNext">Next row</button>
         </div>
-        <div class="live-tools">
-          <label class="inline"
-            ><input type="checkbox" id="live-set" />
-            <span data-i18n="liveSetPosition">Set position</span></label
-          >
-          <div id="live-set-tools" hidden>
-            <p class="info" data-i18n="liveSetHint">Tap a row on the chart, or type a row number.</p>
-            <form id="live-goto-form">
-              <label
-                ><span data-i18n="liveGoTo">Go to row</span>
-                <input type="number" id="live-goto" min="1" step="1" required
-              /></label>
-              <button type="submit" data-i18n="liveGo">Go</button>
-            </form>
-            <button type="button" id="live-restart" data-i18n="liveRestart">Start from row 1</button>
-          </div>
-          <label class="inline"
-            ><input type="checkbox" id="live-awake" />
-            <span data-i18n="liveAwake">Keep screen on</span></label
-          >
-          <p class="info" id="live-awake-note"></p>
+        <!-- Text under the buttons and scrolled on its own, so wrapping never moves the chart or buttons -->
+        <div id="live-text">
+          <ul id="live-yarns"></ul>
+          <p id="live-instruction"></p>
+        </div>
+        <div class="live-footer">
+          <p class="info" id="live-awake-unsupported" data-i18n="liveAwakeUnsupported" hidden></p>
           <p class="info" data-i18n="liveProgressNote"></p>
-          <p class="info" data-i18n="liveKeys"></p>
         </div>
       </div>
     </dialog>

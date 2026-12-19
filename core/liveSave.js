@@ -1,6 +1,6 @@
 // Compact, versioned pattern data for live view (saved in the browser), reusable by a pattern file later.
 // Shape: { v: 1, grid: ["0012", …] (one base-36 digit per stitch), yarns: ["#rrggbb", …],
-// options: { start, method } }. Stored data may be broken or edited, so decoding validates everything.
+// options: { start, method }, cellRatio } (cellRatio = stitches per cm ÷ rows per cm, cell height ÷ width). Stored data may be broken or edited, so decoding validates everything.
 
 export const FORMAT_VERSION = 1
 const DIGITS_BASE = 36
@@ -11,17 +11,18 @@ const METHODS = ["flat", "round"]
 const FNV_OFFSET = 0x811c9dc5
 const FNV_PRIME = 0x01000193
 
-export function encodePattern({ grid, palette, options }) {
+export function encodePattern({ grid, palette, options, cellRatio }) {
   if (palette.length > DIGITS_BASE) throw new Error(`at most ${DIGITS_BASE} yarns can be saved`)
   return {
     v: FORMAT_VERSION,
     grid: grid.map((row) => row.map((index) => index.toString(DIGITS_BASE)).join("")),
     yarns: palette.map((entry) => toHex(entry.yarn)),
     options: { start: options.start, method: options.method },
+    cellRatio,
   }
 }
 
-// → { grid, palette: [{ source, yarn }], options }; source = yarn, since only yarns are saved
+// → { grid, palette: [{ source, yarn }], options, cellRatio }; source = yarn, since only yarns are saved
 export function decodePattern(data) {
   if (data?.v !== FORMAT_VERSION) throw new Error(`unknown pattern version: ${data?.v}`)
   const yarns = decodeYarns(data.yarns)
@@ -29,6 +30,7 @@ export function decodePattern(data) {
     grid: decodeGrid(data.grid, yarns.length),
     palette: yarns.map((yarn) => ({ source: yarn, yarn })),
     options: decodeOptions(data.options),
+    cellRatio: decodeCellRatio(data.cellRatio),
   }
 }
 
@@ -82,6 +84,11 @@ function decodeOptions(options) {
     throw new Error("saved pattern has bad knitting options")
   }
   return { start: options.start, method: options.method }
+}
+
+function decodeCellRatio(ratio) {
+  if (!Number.isFinite(ratio) || ratio <= 0) throw new Error(`bad cell ratio: ${ratio}`)
+  return ratio
 }
 
 function toHex(rgb) {

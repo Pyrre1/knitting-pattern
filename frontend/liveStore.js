@@ -28,3 +28,15 @@ function readProgress() {
   const text = localStorage.getItem(PROGRESS_KEY)
   return text === null ? {} : JSON.parse(text)
 }
+
+const SETTINGS_KEY = "liveSettings"
+
+// → saved { frame, fade } (missing fields = default), or null when nothing is saved
+export function loadSettings() {
+  const text = localStorage.getItem(SETTINGS_KEY)
+  return text === null ? null : JSON.parse(text)
+}
+
+export function saveSettings(settings) {
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
+}
