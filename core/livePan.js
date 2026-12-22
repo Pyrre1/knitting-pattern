@@ -58,14 +58,41 @@ export function nextSide({ direction, nextIs }) {
   return direction === "ltr" ? "right" : "left"
 }
 
-// Arrow key / A / D → step
-export function sideStep({ side, direction, nextIs }) {
-  return side === nextSide({ direction, nextIs }) ? 1 : -1
+// Whole row in view: Next / Back change row without moving the view
+export function rowInView({ scroll, viewSize, rowStart, cellWidth, stitches }) {
+  return scroll <= rowStart && scroll + viewSize >= rowStart + stitches * cellWidth
 }
 
-// Tap at x in a frame `width` wide → step; the Next zone is the bigger part, on nextSide
-export function tapStep({ x, width, nextSide: side }) {
-  const nextWidth = NEXT_ZONE_SHARE * width
-  const inNext = side === "right" ? x >= width - nextWidth : x < nextWidth
+// Side that is Next for keys and tap zones. Whole row in view: always right, so tapping on moves forward
+// from the same spot (the view does not change, nothing to follow).
+export function nextSideNow({ direction, nextIs, inView }) {
+  return nextSide({ direction, nextIs: inView ? "right" : nextIs })
+}
+
+// Arrow key / A / D → step
+export function sideStep({ side, direction, nextIs, inView = false }) {
+  return side === nextSideNow({ direction, nextIs, inView }) ? 1 : -1
+}
+
+// Tap zones: { axis, nextSide }. next / back = what each step does ('left' | 'right' = the view moves along the
+// row, 'top' | 'bottom' = row change, null = nothing). Zoomed in at the start of a row, after a row change, the
+// zones lie across: Back towards the row just knitted, the big Next zone away from it, so the zones trail
+// behind where you knit. Otherwise side by side.
+const OPPOSITE = { top: "bottom", bottom: "top" }
+
+export function zoneLayout({ next, back, direction, nextIs, inView }) {
+  const backChangesRow = back === "top" || back === "bottom"
+  const nextPans = next === "left" || next === "right"
+  if (backChangesRow && nextPans && !inView) return { axis: "y", nextSide: OPPOSITE[back] }
+  return { axis: "x", nextSide: nextSideNow({ direction, nextIs, inView }) }
+}
+
+// Tap at x, y in a frame width × height → step; the Next zone is the bigger part, on layout.nextSide
+export function tapStep({ x, y, width, height, layout }) {
+  const along = layout.axis === "x" ? x : y
+  const size = layout.axis === "x" ? width : height
+  const nextSize = NEXT_ZONE_SHARE * size
+  const nextAtEnd = layout.nextSide === "right" || layout.nextSide === "bottom"
+  const inNext = nextAtEnd ? along >= size - nextSize : along < nextSize
   return inNext ? 1 : -1
 }

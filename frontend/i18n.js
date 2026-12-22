@@ -130,7 +130,7 @@ const STRINGS = {
       "There is no account and nothing is stored on a server. All calculations happen on your device, and images are never uploaded.",
     aboutNoSave:
       "The pattern page is not saved: if you reload it, the pattern is lost. Print it, save a PDF or PNG, or save it for live view to keep it.",
-    saveFileSoon: "Coming: download a save file to your own device.",
+    saveFileSoon: "Future feature, in development: save the pattern as a file on your own device.",
     aboutStorageTitle: "Saving in the browser",
     aboutStorage:
       "Saving a pattern for live view, or using live view, stores data in this browser (local storage). It may be lost if you clear your browser data.",
@@ -442,7 +442,7 @@ const STRINGS = {
       "Det finns inget konto och inget sparas på någon server. Alla beräkningar görs på din enhet och bilder laddas aldrig upp.",
     aboutNoSave:
       "Mönstersidan sparas inte: laddar du om den försvinner mönstret. Skriv ut det, spara som PDF eller PNG, eller spara det för liveläget för att behålla det.",
-    saveFileSoon: "Kommer: ladda ner en sparfil till din egen enhet.",
+    saveFileSoon: "Framtida funktion, under utveckling: spara mönstret som en fil på din egen enhet.",
     aboutStorageTitle: "Spara i webbläsaren",
     aboutStorage:
       "När du sparar ett mönster för liveläget, eller använder liveläget, lagras data i den här webbläsaren (local storage). Den kan försvinna om du rensar webbläsarens data.",

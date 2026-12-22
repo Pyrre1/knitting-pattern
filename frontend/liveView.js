@@ -141,7 +141,6 @@ export function initLiveView({ yarnLabel, notify, ask }) {
     )
     renderInstruction(instruction)
     drawLiveChart(instruction.displayRow)
-    renderArrow(instruction.direction)
     nav.update()
   }
 
@@ -192,14 +191,6 @@ export function initLiveView({ yarnLabel, notify, ask }) {
       return item
     })
     byId("live-yarns").replaceChildren(...items)
-  }
-
-  // Current knitting direction, centred under the chart
-  function renderArrow(direction) {
-    const arrow = byId("live-arrow")
-    arrow.textContent = ARROWS[direction]
-    // The arrow alone would be read as "left arrow"; it is the Next row button
-    arrow.setAttribute("aria-label", translate("liveNext"))
   }
 
   function drawLiveChart(displayRow) {

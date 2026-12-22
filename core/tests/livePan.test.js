@@ -1,4 +1,13 @@
-import { panTarget, rowEdgeScroll, nextSide, sideStep, tapStep, travelSide } from "../livePan.js"
+import {
+  panTarget,
+  rowEdgeScroll,
+  nextSide,
+  sideStep,
+  tapStep,
+  travelSide,
+  rowInView,
+  zoneLayout,
+} from "../livePan.js"
 
 // 100 stitches of 10 px, 10 in view, no label margin: the example from planning
 const row = { viewSize: 100, maxScroll: 900, rowStart: 0, cellWidth: 10, stitches: 100 }
@@ -72,11 +81,68 @@ describe("next side", () => {
   })
 })
 
+describe("rowInView", () => {
+  test("true only when both row ends are in view", () => {
+    expect(rowInView({ ...row, scroll: 0, viewSize: 1000 })).toBe(true)
+    expect(rowInView({ ...row, scroll: 0 })).toBe(false)
+  })
+})
+
+describe("whole row in view", () => {
+  test("right is next, whatever the knitting direction", () => {
+    expect(sideStep({ side: "right", direction: "rtl", nextIs: "knitting", inView: true })).toBe(1)
+    const layout = zoneLayout({
+      next: "top",
+      back: "bottom",
+      direction: "rtl",
+      nextIs: "knitting",
+      inView: true,
+    })
+    expect(layout).toEqual({ axis: "x", nextSide: "right" })
+  })
+})
+
+describe("zoneLayout", () => {
+  const zoomed = { direction: "ltr", nextIs: "knitting", inView: false }
+
+  test("mid row: side by side, Next on the next side", () => {
+    expect(zoneLayout({ ...zoomed, next: "right", back: "left" })).toEqual({ axis: "x", nextSide: "right" })
+  })
+
+  test("at the row end: still side by side, until the row changes", () => {
+    expect(zoneLayout({ ...zoomed, next: "top", back: "left" })).toEqual({ axis: "x", nextSide: "right" })
+  })
+
+  test("row start after a row change: across, Back towards the row just knitted", () => {
+    expect(zoneLayout({ ...zoomed, next: "right", back: "top" })).toEqual({ axis: "y", nextSide: "bottom" })
+    expect(zoneLayout({ ...zoomed, next: "right", back: "bottom" })).toEqual({ axis: "y", nextSide: "top" })
+  })
+
+  test("first row: nothing to go back to, side by side", () => {
+    expect(zoneLayout({ ...zoomed, next: "right", back: null })).toEqual({ axis: "x", nextSide: "right" })
+  })
+})
+
 describe("tapStep", () => {
-  test("the bigger part on the next side is Next, the rest Back", () => {
-    expect(tapStep({ x: 50, width: 300, nextSide: "right" })).toBe(-1)
-    expect(tapStep({ x: 150, width: 300, nextSide: "right" })).toBe(1)
-    expect(tapStep({ x: 150, width: 300, nextSide: "left" })).toBe(1)
-    expect(tapStep({ x: 250, width: 300, nextSide: "left" })).toBe(-1)
+  const frame = { width: 300, height: 90 }
+  const side = (nextSide) => ({ axis: "x", nextSide })
+
+  test("side by side: the bigger part on the next side is Next, the rest Back", () => {
+    expect(tapStep({ ...frame, x: 50, y: 0, layout: side("right") })).toBe(-1)
+    expect(tapStep({ ...frame, x: 150, y: 0, layout: side("right") })).toBe(1)
+    expect(tapStep({ ...frame, x: 150, y: 0, layout: side("left") })).toBe(1)
+    expect(tapStep({ ...frame, x: 250, y: 0, layout: side("left") })).toBe(-1)
+  })
+
+  test("across: the upper two thirds are Next when the next row is above", () => {
+    const layout = { axis: "y", nextSide: "top" }
+    expect(tapStep({ ...frame, x: 0, y: 50, layout })).toBe(1)
+    expect(tapStep({ ...frame, x: 0, y: 80, layout })).toBe(-1)
+  })
+
+  test("across: the lower two thirds are Next when the next row is below", () => {
+    const layout = { axis: "y", nextSide: "bottom" }
+    expect(tapStep({ ...frame, x: 0, y: 40, layout })).toBe(1)
+    expect(tapStep({ ...frame, x: 0, y: 20, layout })).toBe(-1)
   })
 })

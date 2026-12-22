@@ -136,6 +136,20 @@ Chat 2 browser check: zoom checked; the rest of the check list was lost at a /cl
 
 **Chat 3 status (2026-12-22):** built, tests / lint / format pass, not committed. PC browser check passed
 (items 1–6, 9, 10); phone items 7–8 not yet checked (user tests after publish).
+Phone feedback 2026-12-22: zones work but are hard to see → green edge on Next, red edge on Back, darker
+grey Back zone, stronger arrows. Full-window knitting mode → TODO.md Phase G2 (next).
+PC feedback 2026-12-22 (built, same release date): arrow badges sized to ~2.5 stitches (32–72 px, `--live-badge`);
+zoomed in at the row end the zones lie across (Next 2/3 towards the next row, `zoneLayout`); whole row in view →
+right is always Next (zones and ← →), so taps stay on one spot; save-file note reworded to "Future feature, in
+development" (sv "Framtida funktion, under utveckling") so it does not read as what the button does.
+Not checked in a browser yet: these four.
+Round 3 (2026-12-22, same release): zones lie across only right after a row change (zoomed in, Back towards the
+row just knitted, Next away; back to side by side after the first move along the row), not at the row end; the
+arrow under the chart shows the next step (↑ / ↓ at a row change); cut line = dark edge + 1–2 stitch fade on the
+side that leaves the view (no badges); marker arrow badge removed (thick edge stays); zone + under arrows bold
+(text stroke; zone arrows see-through as one element, solid colour). Cut line marker yellow (`--cut-line`, user's
+choice; alternative if unclear: stripes). Assumed "Back towards the row just knitted" (user described a top-down chart: back up, next down).
+Not checked in a browser yet.
 Check list:
 1. PC, zoomed in, flat, RS row: Space walks along the row in steps; the cut line marks where the view starts
    next; at the row end Space changes row and the view does not jump. Round pattern: jumps back to round start.

@@ -7,6 +7,11 @@
   --fg: #222;
   --muted: #666;
   --border: #ccc;
+  /* Live view tap zones: Next / Back edges */
+  --zone-next: #2e7d32;
+  --zone-back: #c62828;
+  /* Live view cut line: marker yellow, deep enough to show on white */
+  --cut-line: #fbc02d;
   --error: #b00020;
   --grid-line: rgba(0, 0, 0, 0.15);
   /* Number inputs; the cm/inch switch above them uses the same width */
@@ -909,6 +914,7 @@ canvas {
 /* Chart frame + the marks drawn over it (liveNav.js). Shrinks to the chart (no empty space below);
    the frame inside scrolls when the chart is taller */
 #live-chart-box {
+  --live-arrow: 32px;
   position: relative;
   display: flex;
   flex: 0 1 auto;
@@ -937,14 +943,23 @@ canvas {
   pointer-events: none;
 }
 
-/* Tap to knit: Next = the bigger zone, Back = the smaller, slightly darker one (the big zone keeps the chart
-   easy to read); each shows the arrow of its move */
+/* Tap to knit: Next = the bigger zone (green edge), Back = the smaller, grey one (red edge); the big zone stays
+   clear so the chart is easy to read. Each shows the arrow of its move. Edges inset, so they never shift a zone. */
 #live-zones:not([hidden]) {
   display: flex;
 }
 
+/* Next first in the page: row = Next left / top, reverse = Next right / bottom */
+#live-zones.axis-y {
+  flex-direction: column;
+}
+
 #live-zones.next-right {
   flex-direction: row-reverse;
+}
+
+#live-zones.next-bottom {
+  flex-direction: column-reverse;
 }
 
 .live-zone {
@@ -953,53 +968,46 @@ canvas {
   align-items: center;
   justify-content: center;
   color: var(--fg);
-  font-size: 48px;
-  opacity: 0.25;
+  font-size: max(56px, calc(1.5 * var(--live-arrow)));
+}
+
+/* See-through on the arrow element, not its colour: a see-through outline over a see-through fill would look
+   like a light arrow with a dark frame */
+.live-zone-arrow {
+  opacity: 0.45;
+}
+
+/* Arrow glyphs are thin in most fonts: an outline in the text colour makes them bold */
+.live-zone,
+#live-arrow {
+  font-weight: bold;
+  -webkit-text-stroke: 3px currentcolor;
 }
 
 #live-zone-next {
-  flex: none;
+  flex-grow: 0;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 3px var(--zone-next);
 }
 
 #live-zone-back {
-  background: color-mix(in srgb, var(--fg) 12%, transparent);
+  background: color-mix(in srgb, var(--fg) 25%, transparent);
+  box-shadow: inset 0 0 0 3px var(--zone-back);
 }
 
-/* Cut line: what lies before it leaves the view at the next step. Dark with a white edge, seen on any yarn */
-#live-cut {
-  width: 2px;
-  margin-left: -1px;
-  background: #111;
-  box-shadow: 0 0 0 1px #fff;
+/* Cut line: marker-yellow edge on the line, fading out over 1–2 stitches on the side that
+   leaves the view at the next step (width set by liveNav.js); nothing on the side that stays */
+#live-cut.leaving-left {
+  border-right: 3px solid var(--cut-line);
+  background: linear-gradient(to left, color-mix(in srgb, var(--cut-line) 70%, transparent), transparent);
 }
 
-#live-cut span,
-#live-marker-arrow {
-  position: absolute;
-  min-width: 24px;
-  height: 24px;
-  border: 1px solid #fff;
-  border-radius: 6px;
-  background: #111;
-  color: #fff;
-  font-size: 18px;
-  line-height: 22px;
-  text-align: center;
+#live-cut.leaving-right {
+  border-left: 3px solid var(--cut-line);
+  background: linear-gradient(to right, color-mix(in srgb, var(--cut-line) 70%, transparent), transparent);
 }
 
-#live-cut span {
-  left: -12px;
-}
-
-#live-cut span:first-child {
-  top: 4px;
-}
-
-#live-cut span:last-child {
-  bottom: 4px;
-}
-
-/* Row marker (Frame): rounded box around the row in view; the thick edge + arrow = where the next step goes */
+/* Row marker (Frame): rounded box around the row in view; the thick edge = where the next step goes */
 #live-marker {
   box-sizing: border-box;
   border: 2px solid #111;
@@ -1021,38 +1029,6 @@ canvas {
 
 #live-marker.edge-bottom {
   border-bottom-width: 6px;
-}
-
-#live-marker.edge-none #live-marker-arrow {
-  display: none;
-}
-
-.edge-left #live-marker-arrow,
-.edge-right #live-marker-arrow {
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.edge-left #live-marker-arrow {
-  left: 0;
-}
-
-.edge-right #live-marker-arrow {
-  right: 0;
-}
-
-.edge-top #live-marker-arrow,
-.edge-bottom #live-marker-arrow {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.edge-top #live-marker-arrow {
-  bottom: 100%;
-}
-
-.edge-bottom #live-marker-arrow {
-  top: 100%;
 }
 
 .live-next-is {

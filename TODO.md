@@ -1,13 +1,24 @@
 # TODO
 <!-- Index. Kanban: TODO.md (planned) → IN_PROGRESS.md (active phase) → DONE.md (finished, history).
 Start a phase: move its section here → IN_PROGRESS.md. Finish: move it to DONE.md, mark ✔.
-Phases: H languages da/nb · I paper saver + file names · J pattern file (save/open)
+Phases: G2 live view knitting mode (next) · H languages da/nb · I paper saver + file names · J pattern file (save/open)
 Similar past work: see the index at the top of DONE.md; grep -n "### Phase X" DONE.md, read only that section. -->
 
 ## Roadmap (test deploy)
 One phase per chat. Start a chat with "Do Phase X"; decisions in each phase are settled.
 
 **Next small fix, before starting G:** none open (PNG/PDF file names done 2026-12-04; Safari PDF name not tested yet).
+
+### Phase G2 — live view knitting mode (next, noted 2026-12-22)
+User idea after the Chat 3 test: Screen on works, but knitting needs more room.
+- Knitting mode in the full window: switching on Screen on (or its own button) asks what to show, visual
+  chart (preselected) or readable text instructions, and fills the window with it (header and settings tucked away).
+- Decide when planning: tied to Screen on or its own button (Frame / Fade decision: no hidden side effects);
+  Fullscreen API (hides browser bars; not on iPhone Safari, works on iPad / Android / PC) or just the full
+  page; how to get out (X, Esc, press-and-hold); text mode = current instruction large + Next / Back zones?
+- In full window: replace the arrow under the chart with a floating see-through next-step indicator at the
+  bottom middle of the screen (user idea 2026-12-22).
+- Overlaps Later items in IN_PROGRESS.md (floating buttons, follow mode); merge when planned.
 
 ### Phase H — more languages (Danish, Norwegian)
 - [ ] Add `da` and `nb` to `STRINGS`, `INSTRUCTION_TERMS` and `ERRORS` in `frontend/i18n.js`

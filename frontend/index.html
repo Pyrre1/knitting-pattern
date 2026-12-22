@@ -508,7 +508,9 @@
             <!-- Own group: print settings do not affect live view -->
             <div id="live-output" class="tool-group no-print">
               <button type="button" id="live-open" data-i18n="liveView">Live view</button>
-              <p class="info" data-i18n="saveFileSoon">Coming: download a save file to your own device.</p>
+              <p class="info" data-i18n="saveFileSoon">
+                Future feature, in development: save the pattern as a file on your own device.
+              </p>
             </div>
           </div>
 
@@ -686,7 +688,9 @@
               </form>
               <p id="live-saved" role="status" data-i18n="liveSaved" hidden></p>
               <p class="info" data-i18n="aboutStorage"></p>
-              <p class="info" data-i18n="saveFileSoon">Coming: download a save file to your own device.</p>
+              <p class="info" data-i18n="saveFileSoon">
+                Future feature, in development: save the pattern as a file on your own device.
+              </p>
             </div>
           </div>
           <label class="live-switch"
@@ -696,17 +700,17 @@
           <button type="button" id="live-close" data-i18n="close">Close</button>
         </div>
         <!-- Box = the chart frame plus what liveNav.js draws over it (it does not scroll with the chart):
-             tap zones, cut line (where the next step cuts the view), row marker with the next step's arrow -->
+             tap zones, cut line (where the next step cuts the view), row marker (thick edge = next step) -->
         <div id="live-chart-box">
           <div id="live-chart-wrap"><canvas id="live-chart"></canvas></div>
           <div id="live-zones" aria-hidden="true" hidden>
             <div id="live-zone-next" class="live-zone"></div>
             <div id="live-zone-back" class="live-zone"></div>
           </div>
-          <div id="live-cut" aria-hidden="true" hidden><span></span><span></span></div>
-          <div id="live-marker" aria-hidden="true" hidden><span id="live-marker-arrow"></span></div>
+          <div id="live-cut" aria-hidden="true" hidden></div>
+          <div id="live-marker" aria-hidden="true" hidden></div>
         </div>
-        <!-- Knitting direction; also a Next row button -->
+        <!-- Arrow of the next step (liveNav.js); also a Next button -->
         <button type="button" id="live-arrow" data-i18n-title="liveNext" title="Next row"></button>
         <p class="info" data-i18n="liveKeys"></p>
         <div class="live-nav">

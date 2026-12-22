@@ -11,16 +11,16 @@ const CHANGES = [
     date: "2026-12-22",
     en: {
       add: [
-        "Live view, zoomed in: Next (button, Space, Enter, ← → or A / D) first moves the view along the row, keeping part of what you saw; at the end of the row it goes to the next row. A line shows where the view will move to. The frame around the row has a thicker edge and an arrow on the side the next step goes. Turn it off under View settings (Follow the row when zoomed in).",
-        "Live view: Tap to knit (View settings) turns the chart into a big Next area and a small Back area. It switches on with Screen on, and can be turned off again. Choose whether Next is the side you knit towards or always right.",
-        "A note in live view and beside the Live view button: downloading a save file to your own device is on the way.",
+        "Live view, zoomed in: Next (button, Space, Enter, ← → or A / D) first moves the view along the row, keeping part of what you saw; at the end of the row it goes to the next row. A yellow line with a short shade shows where the view will move to. The frame around the row has a thicker edge on the side the next step goes, and the arrow under the chart shows the next step (↑ or ↓ when it changes row). Turn it off under View settings (Follow the row when zoomed in).",
+        "Live view: Tap to knit (View settings) turns the chart into a big Next area with a green edge and a smaller grey Back area with a red edge, each with a large arrow. Along the row they lie side by side; zoomed in, right after a row change, they lie across with Back towards the row just knitted. It switches on with Screen on, and can be turned off again. Choose whether Next is the side you knit towards or always right; when the whole row is in view, right is always Next, so you can keep tapping the same spot.",
+        "A note in live view and beside the Live view button: saving the pattern as a file on your own device is a future feature, in development.",
       ],
     },
     sv: {
       add: [
-        "Liveläge, inzoomat: Nästa (knappen, mellanslag, Enter, ← → eller A / D) flyttar först vyn längs varvet och behåller en del av det du såg; vid varvets slut går den till nästa varv. En linje visar vart vyn flyttar. Ramen runt varvet har en tjockare kant och en pil på den sida nästa steg går. Stäng av under Visning (Följ varvet när du zoomat in).",
-        "Liveläge: Tryck för att sticka (Visning) gör diagrammet till en stor yta för Nästa och en liten för Tillbaka. Den slås på med Skärm på och kan stängas av igen. Välj om Nästa är sidan du stickar mot eller alltid höger.",
-        "En notis i liveläget och bredvid knappen Liveläge: att ladda ner en sparfil till din egen enhet är på väg.",
+        "Liveläge, inzoomat: Nästa (knappen, mellanslag, Enter, ← → eller A / D) flyttar först vyn längs varvet och behåller en del av det du såg; vid varvets slut går den till nästa varv. En gul linje med en kort skugga visar vart vyn flyttar. Ramen runt varvet har en tjockare kant på den sida nästa steg går, och pilen under diagrammet visar nästa steg (↑ eller ↓ när varvet byts). Stäng av under Visning (Följ varvet när du zoomat in).",
+        "Liveläge: Tryck för att sticka (Visning) gör diagrammet till en stor yta för Nästa med grön kant och en mindre grå yta för Tillbaka med röd kant, båda med en stor pil. Längs varvet ligger de bredvid varandra; inzoomat, direkt efter ett varvbyte, ligger de på tvären med Tillbaka mot varvet du just stickat. Den slås på med Skärm på och kan stängas av igen. Välj om Nästa är sidan du stickar mot eller alltid höger; när hela varvet syns är höger alltid Nästa, så du kan fortsätta trycka på samma ställe.",
+        "En notis i liveläget och bredvid knappen Liveläge: att spara mönstret som en fil på din egen enhet är en framtida funktion, under utveckling.",
       ],
     },
   },
