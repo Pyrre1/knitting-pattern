@@ -5,7 +5,7 @@ import { setYarn, paintCell, dropEmptyColour, dropIndex, hasStitches } from "../
 import { rowInstructions, formatInstruction } from "../core/rowInstructions.js"
 import { toGlyph, composeText, fitRows, textPattern } from "../core/textGrid.js"
 import { rotateGrid, rotateGauge } from "../core/rotateGrid.js"
-import { patternFileName } from "../core/fileName.js"
+import { patternFileName, withoutExtension } from "../core/fileName.js"
 import {
   translate,
   translatePage,
@@ -21,6 +21,7 @@ import { initMenu } from "./menu.js"
 import { initChanges } from "./changes.js"
 import { finishedSize, initPrint } from "./print.js"
 import { initLiveView } from "./liveView.js"
+import { initSavedPatterns } from "./savedPatterns.js"
 import { initYarnCount } from "./yarnCount.js"
 import { initYarnButtons } from "./yarnButtons.js"
 import { initYarnFlags } from "./yarnFlags.js"
@@ -235,6 +236,7 @@ initMenu()
 initChanges()
 const updatePaper = initPrint({ getInfo: printInfo, chart: chartSettings, ask, fileName })
 const liveView = initLiveView({ yarnLabel, notify, ask })
+initSavedPatterns({ openPattern: liveView.open, notify, ask })
 byId("live-open").addEventListener("click", () => {
   const gauge = gaugeInterpreter(readSwatch())
   liveView.open({
@@ -243,6 +245,7 @@ byId("live-open").addEventListener("click", () => {
     options: readKnitOptions(),
     cellRatio: gauge.stitchesPerCm / gauge.rowsPerCm,
     stitchView: byId("stitch-view").checked,
+    name: source === "text" ? byId("text").value : withoutExtension(imageName),
   })
 })
 

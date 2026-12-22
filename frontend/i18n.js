@@ -129,12 +129,14 @@ const STRINGS = {
     aboutNoAccount:
       "There is no account and nothing is stored on a server. All calculations happen on your device, and images are never uploaded.",
     aboutNoSave:
-      "The app does not save your work: if you reload the page, the pattern is lost. Print it or save a PDF or PNG to keep it.",
+      "The pattern page is not saved: if you reload it, the pattern is lost. Print it, save a PDF or PNG, or save it for live view to keep it.",
     aboutStorageTitle: "Saving in the browser",
     aboutStorage:
-      "By saving a pattern or using live view you allow this site to store data in your browser (local storage). The pattern is not saved by us and may be lost if you clear your browser data.",
-    aboutStorageMore:
-      "Saved data stays on your device and is never sent to us. Clearing site data or cookies removes it; a plain cache clear may not.",
+      "Saving a pattern for live view, or using live view, stores data in this browser (local storage). It may be lost if you clear your browser data.",
+    aboutStorageMore: "The data stays on your device and is never sent to us.",
+    aboutStorageClear:
+      "It uses a little disk space, not memory, so it does not slow down other tabs. You can delete all of it on the Live view page.",
+    aboutFiles: "PDF and PNG files are also created on your device; they never pass through a server.",
     aboutPrototypeTitle: "Under development",
     aboutExamplesTitle: "Examples",
     changesTitle: "Changes",
@@ -196,6 +198,35 @@ const STRINGS = {
     liveOneMarker: "One of them always stays on.",
     liveFrame: "Frame",
     liveFade: "Fade other rows",
+    liveStitches: "Stitch view",
+    liveStitchesSmall: "The stitches are too small to show. Zoom in to see them.",
+    liveZoom: "Zoom",
+    liveZoomIn: "Zoom in",
+    liveZoomOut: "Zoom out",
+    liveZoomFit: "Fit the width",
+    liveSave: "Save",
+    liveSaveName: "Name",
+    liveSaveDevice: "Save on this device",
+    liveSaved: "Saved. You find it under Live view in the menu.",
+    liveSaveNoName: "Give the pattern a name first.",
+    liveSaveFailed:
+      "The pattern could not be saved in this browser (storage blocked or full). You can free space by deleting saved patterns under Live view in the menu.",
+    savedTitle: "Saved patterns",
+    savedIntro:
+      "Patterns you saved from live view on this device. They open in live view for knitting and cannot be edited.",
+    savedEmpty: "Nothing saved yet. Make a pattern, press Live view below it and choose Save.",
+    savedFailed: "The saved patterns could not be read (storage blocked or damaged).",
+    savedOpen: "Open",
+    savedDelete: "Delete",
+    savedBroken: "This saved pattern is damaged and cannot be opened.",
+    savedDeleteTitle: "Delete the pattern?",
+    savedDeleteAsk: "“{name}” is deleted from this device, along with your place in it.",
+    savedDeleteFailed: "It could not be deleted (storage blocked or damaged).",
+    savedSize: "This site has stored about {size} kB in this browser.",
+    savedClear: "Delete all stored data",
+    savedClearTitle: "Delete all stored data?",
+    savedClearAsk:
+      "Everything this site has stored in this browser is deleted: saved patterns, your place in every pattern, live view settings and the language choice. This cannot be undone.",
     liveAwakeUnsupported:
       "This browser cannot keep the screen on from here. Change the screen timeout in your device settings instead.",
     liveAwakeFailed: "The screen could not be kept on (for example in battery saver mode).",
@@ -401,12 +432,14 @@ const STRINGS = {
     aboutNoAccount:
       "Det finns inget konto och inget sparas på någon server. Alla beräkningar görs på din enhet och bilder laddas aldrig upp.",
     aboutNoSave:
-      "Appen sparar inte ditt arbete: laddar du om sidan försvinner mönstret. Skriv ut det eller spara som PDF eller PNG för att behålla det.",
+      "Mönstersidan sparas inte: laddar du om den försvinner mönstret. Skriv ut det, spara som PDF eller PNG, eller spara det för liveläget för att behålla det.",
     aboutStorageTitle: "Spara i webbläsaren",
     aboutStorage:
-      "Genom att spara ett mönster eller använda liveläget tillåter du att den här sidan lagrar data i din webbläsare (local storage). Mönstret sparas inte av oss och kan försvinna om du rensar webbläsarens data.",
-    aboutStorageMore:
-      "Sparad data stannar på din enhet och skickas aldrig till oss. Rensar du webbplatsdata eller cookies försvinner den; en vanlig cache-rensning tar kanske inte bort den.",
+      "När du sparar ett mönster för liveläget, eller använder liveläget, lagras data i den här webbläsaren (local storage). Den kan försvinna om du rensar webbläsarens data.",
+    aboutStorageMore: "Datan stannar på din enhet och skickas aldrig till oss.",
+    aboutStorageClear:
+      "Den tar lite diskutrymme, inte arbetsminne, så den gör inte andra flikar långsammare. Du kan ta bort allt på sidan Liveläge.",
+    aboutFiles: "PDF- och PNG-filer skapas också på din enhet; de går aldrig via någon server.",
     aboutPrototypeTitle: "Under utveckling",
     aboutExamplesTitle: "Exempel",
     changesTitle: "Ändringar",
@@ -468,6 +501,35 @@ const STRINGS = {
     liveOneMarker: "En av dem är alltid på.",
     liveFrame: "Ram",
     liveFade: "Tona ut andra varv",
+    liveStitches: "Maskvy",
+    liveStitchesSmall: "Maskorna är för små för att visas. Zooma in för att se dem.",
+    liveZoom: "Zoom",
+    liveZoomIn: "Zooma in",
+    liveZoomOut: "Zooma ut",
+    liveZoomFit: "Anpassa till bredden",
+    liveSave: "Spara",
+    liveSaveName: "Namn",
+    liveSaveDevice: "Spara på den här enheten",
+    liveSaved: "Sparat. Du hittar det under Liveläge i menyn.",
+    liveSaveNoName: "Ge mönstret ett namn först.",
+    liveSaveFailed:
+      "Mönstret kunde inte sparas i den här webbläsaren (lagring blockerad eller full). Du kan frigöra plats genom att ta bort sparade mönster under Liveläge i menyn.",
+    savedTitle: "Sparade mönster",
+    savedIntro:
+      "Mönster du har sparat från liveläget på den här enheten. De öppnas i liveläget för stickning och kan inte redigeras.",
+    savedEmpty: "Inget sparat än. Gör ett mönster, tryck på Liveläge under det och välj Spara.",
+    savedFailed: "De sparade mönstren kunde inte läsas (lagring blockerad eller skadad).",
+    savedOpen: "Öppna",
+    savedDelete: "Ta bort",
+    savedBroken: "Det här sparade mönstret är skadat och kan inte öppnas.",
+    savedDeleteTitle: "Ta bort mönstret?",
+    savedDeleteAsk: "”{name}” tas bort från den här enheten, tillsammans med var du är i det.",
+    savedDeleteFailed: "Det gick inte att ta bort (lagring blockerad eller skadad).",
+    savedSize: "Den här sidan har lagrat ungefär {size} kB i den här webbläsaren.",
+    savedClear: "Ta bort all lagrad data",
+    savedClearTitle: "Ta bort all lagrad data?",
+    savedClearAsk:
+      "Allt som den här sidan har lagrat i webbläsaren tas bort: sparade mönster, var du är i varje mönster, livelägets inställningar och språkvalet. Det går inte att ångra.",
     liveAwakeUnsupported:
       "Den här webbläsaren kan inte hålla skärmen tänd härifrån. Ändra skärmens tidsgräns i enhetens inställningar i stället.",
     liveAwakeFailed: "Skärmen kunde inte hållas tänd (till exempel i batterisparläge).",

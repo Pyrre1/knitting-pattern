@@ -104,7 +104,25 @@ Chat 2: saved patterns carry no Show stitches setting — decide (live setting o
 - Save on this device (button inside the overlay, `aboutStorage` notice beside it), `#view-live` saved list
   (name, date, Open, Delete → also deletes progress), menu link, About section unhidden + rephrased (en + sv).
 
+**Chat 2 status (2026-12-21):** built, not yet checked in a browser, not committed. Decided:
+- Show stitches is stored with the pattern (`stitchView` in the `liveSave.js` v1 format, missing = off; Phase J
+  reuses it) and has its own switch under View settings; needs cells ≥ 6 px, so it can appear when zoomed in.
+- Saved entry id = pattern hash + yarn colours: same again = updated, another colour version = own entry.
+  Colour versions share progress; Delete removes it only with the last version.
+- Zoom 100 % = fits the width (minimum), reset at every opening; maximum by canvas area (iPhone limit).
+- "Delete all stored data" on the Live view page (`localStorage.clear()`), with the stored size shown.
+- Feedback 2026-12-22: zoom buttons moved to the header (after the position); `#live-text` min-height
+  `min(12rem, 30dvh)` so tall charts keep the instruction readable; once saved / opened from the list, Stitch view
+  changes save at once. Auto save of pattern page edits → TODO backlog.
+- Sideways scroll at row change when zoomed: not included; most important next step for small screens (see Later).
+
 **Later (next update)**
+- Browser check 2026-12-22: zoom works. User ideas 2026-12-22 (plan next chat, merge with the items below):
+  - PC: A / ← and D / → scroll sideways when zoomed; at the row edge they change row (next / previous)
+    instead. Conflicts with left/right = stitch in stitch marking below: decide when planning.
+  - Phone (first priority): touch zones left / right scroll sideways; only at an edge do they change row.
+  - "Active mode", tied to Screen on: tapping the biggest part of the screen = next, a smaller part = back.
+  - Preference (switch / slider): "Right = next" vs "the side in knitting direction = next".
 - Stitch marking: Space = next stitch, Backspace = back one stitch, Enter = next row; left/right/A/D move it.
   Explicit "Row by row / Stitch by stitch" switch (buttons become Back / Next stitch). Not switched on by
   turning Frame + Fade off (decided 2026-12-19: hidden side effect). In stitch mode the stitch marker counts as

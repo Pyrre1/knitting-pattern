@@ -728,7 +728,35 @@ canvas {
   border-bottom: 2px solid var(--info-accent);
 }
 
-/* About and Changes: plain reading text */
+/* Saved patterns page */
+#saved-list {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+#saved-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.saved-text {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
+.saved-date {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* About, Saved patterns and Changes: plain reading text */
 .page {
   max-width: 640px;
 }
@@ -846,10 +874,11 @@ canvas {
 }
 
 /* Takes the space left under the buttons; its own content never changes the layout above
-   (basis 0 + fixed min-height), long text scrolls here */
+   (basis 0 + fixed min-height), long text scrolls here. The min-height keeps a few instruction lines
+   readable on tall charts; the chart gives up height instead (it is knitted one row at a time). */
 #live-text {
   flex: 1 1 0;
-  min-height: 4.5em;
+  min-height: min(12rem, 30dvh);
   overflow-y: auto;
   /* The scroll area clips the run boxes' outline: room so the first box is closed on the left */
   padding: 2px 4px;
@@ -886,6 +915,8 @@ canvas {
   scrollbar-gutter: stable;
   border: 1px solid var(--border);
   border-radius: 6px;
+  /* One finger scrolls, two fingers zoom the chart (liveZoom.js), not the page */
+  touch-action: pan-x pan-y;
 }
 
 #live-chart.live-pick {
@@ -943,7 +974,14 @@ canvas {
   max-width: 28em;
 }
 
-#live-goto-form {
+/* Wide box near the right edge of the header: grows to the left */
+#live-save-tools:not([hidden]) {
+  right: 0;
+  left: auto;
+}
+
+#live-goto-form,
+#live-save-form {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -951,7 +989,8 @@ canvas {
 }
 
 #live-set[aria-expanded="true"],
-#live-view-settings[aria-expanded="true"] {
+#live-view-settings[aria-expanded="true"],
+#live-save[aria-expanded="true"] {
   border-color: var(--fg);
   background: var(--fg);
   color: var(--bg);
@@ -973,6 +1012,27 @@ canvas {
   margin-left: 0.2em;
   font-size: 0.55em;
   color: var(--muted);
+}
+
+#live-saved {
+  margin: 0;
+  font-weight: bold;
+}
+
+.live-zoom {
+  display: flex;
+  gap: 4px;
+}
+
+.live-zoom button {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 6px;
+}
+
+/* Fixed width, so the buttons do not move under the pointer when the number grows */
+#live-zoom-fit {
+  min-width: 4.5em;
 }
 
 /* Current knitting direction, centred and framed under the chart */
@@ -1063,6 +1123,24 @@ canvas {
   flex-basis: 100%;
   margin: 0;
   font-size: 12px;
+}
+
+/* Header may wrap: drop-downs use the whole header width, so none runs off the screen */
+@media (max-width: 860px) {
+  .live-header {
+    position: relative;
+  }
+
+  .live-menu {
+    position: static;
+  }
+
+  .live-dropdown:not([hidden]),
+  #live-save-tools:not([hidden]) {
+    right: 0;
+    left: 0;
+    width: auto;
+  }
 }
 
 @media (max-width: 600px) {

@@ -47,6 +47,12 @@ Goal: one file holds everything needed to restore a pattern on any device (phone
 
 ## Backlog
 
+- [ ] Auto save edits of a saved pattern (asked 2026-12-22): once a pattern is saved for live view, later edits on
+      the pattern page (painting, yarn changes) update the saved entry too, e.g. 20 s after the last change.
+      Needs a link pattern page ↔ saved entry (an edited grid gets a new hash, so its progress would start
+      over: carry the position over or ask). Live view already saves the position on every move and, for a
+      saved pattern, Stitch view at once (2026-12-22). Fits with Phase J (pattern file).
+
 Deferred until after the local visual MVP.
 
 **Cosmetics:**

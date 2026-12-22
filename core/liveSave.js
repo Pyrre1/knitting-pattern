@@ -1,6 +1,8 @@
 // Compact, versioned pattern data for live view (saved in the browser), reusable by a pattern file later.
 // Shape: { v: 1, grid: ["0012", …] (one base-36 digit per stitch), yarns: ["#rrggbb", …],
-// options: { start, method }, cellRatio } (cellRatio = stitches per cm ÷ rows per cm, cell height ÷ width). Stored data may be broken or edited, so decoding validates everything.
+// options: { start, method }, cellRatio, stitchView }
+// cellRatio = stitches per cm ÷ rows per cm (cell height ÷ width); stitchView = Show stitches, missing = off.
+// Stored data may be broken or edited, so decoding validates everything.
 
 export const FORMAT_VERSION = 1
 const DIGITS_BASE = 36
@@ -11,7 +13,7 @@ const METHODS = ["flat", "round"]
 const FNV_OFFSET = 0x811c9dc5
 const FNV_PRIME = 0x01000193
 
-export function encodePattern({ grid, palette, options, cellRatio }) {
+export function encodePattern({ grid, palette, options, cellRatio, stitchView = false }) {
   if (palette.length > DIGITS_BASE) throw new Error(`at most ${DIGITS_BASE} yarns can be saved`)
   return {
     v: FORMAT_VERSION,
@@ -19,10 +21,11 @@ export function encodePattern({ grid, palette, options, cellRatio }) {
     yarns: palette.map((entry) => toHex(entry.yarn)),
     options: { start: options.start, method: options.method },
     cellRatio,
+    stitchView,
   }
 }
 
-// → { grid, palette: [{ source, yarn }], options, cellRatio }; source = yarn, since only yarns are saved
+// → { grid, palette: [{ source, yarn }], options, cellRatio, stitchView }; source = yarn, since only yarns are saved
 export function decodePattern(data) {
   if (data?.v !== FORMAT_VERSION) throw new Error(`unknown pattern version: ${data?.v}`)
   const yarns = decodeYarns(data.yarns)
@@ -31,6 +34,7 @@ export function decodePattern(data) {
     palette: yarns.map((yarn) => ({ source: yarn, yarn })),
     options: decodeOptions(data.options),
     cellRatio: decodeCellRatio(data.cellRatio),
+    stitchView: decodeStitchView(data.stitchView),
   }
 }
 
@@ -89,6 +93,11 @@ function decodeOptions(options) {
 function decodeCellRatio(ratio) {
   if (!Number.isFinite(ratio) || ratio <= 0) throw new Error(`bad cell ratio: ${ratio}`)
   return ratio
+}
+
+function decodeStitchView(stitchView = false) {
+  if (typeof stitchView !== "boolean") throw new Error(`bad stitch view: ${stitchView}`)
+  return stitchView
 }
 
 function toHex(rgb) {

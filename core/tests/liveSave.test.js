@@ -20,7 +20,15 @@ describe("encodePattern / decodePattern", () => {
       yarns: ["#ffffff", "#008000", "#0a141e"],
       options: { start: "top", method: "flat" },
       cellRatio: 0.75,
+      stitchView: false,
     })
+  })
+
+  test("Show stitches is kept; missing = off", () => {
+    const encoded = encodePattern({ grid, palette, options, cellRatio, stitchView: true })
+    expect(decodePattern(encoded).stitchView).toBe(true)
+    delete encoded.stitchView
+    expect(decodePattern(encoded).stitchView).toBe(false)
   })
 
   test("round trip keeps grid, yarns and options; source becomes the yarn", () => {
@@ -51,6 +59,7 @@ describe("encodePattern / decodePattern", () => {
     ["no cell ratio", { v: 1, grid: ["0"], yarns: ["#000000"], options }],
     ["cell ratio 0", { v: 1, grid: ["0"], yarns: ["#000000"], options, cellRatio: 0 }],
     ["cell ratio not a number", { v: 1, grid: ["0"], yarns: ["#000000"], options, cellRatio: "1" }],
+    ["bad stitch view", { v: 1, grid: ["0"], yarns: ["#000000"], options, cellRatio: 1, stitchView: "yes" }],
     ["unknown version", { v: 2, grid: ["0"], yarns: ["#000000"], options }],
     ["no yarns", { v: 1, grid: ["0"], yarns: [], options }],
     ["bad yarn colour", { v: 1, grid: ["0"], yarns: ["red"], options }],

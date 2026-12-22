@@ -12,9 +12,12 @@ import {
   displayRowVisibility,
   keepOneMarker,
 } from "../core/livePosition.js"
+import { maxZoom, anchoredScroll, scrollToShow } from "../core/liveZoom.js"
 import { drawChart, rgbToHex, LABEL_MARGIN, MIN_STITCH_CELL } from "./chart.js"
 import { translate, instructionTerms } from "./i18n.js"
 import { loadProgress, saveProgress, loadSettings, saveSettings } from "./liveStore.js"
+import { initLiveSaveMenu } from "./liveSaveMenu.js"
+import { initLiveZoom } from "./liveZoom.js"
 import { isSupported as wakeLockSupported, keepAwake, release } from "./wakeLock.js"
 
 const byId = (id) => document.getElementById(id)
@@ -35,12 +38,21 @@ const ARROWS = { rtl: "←", ltr: "→" }
 const DEFAULT_SETTINGS = { frame: true, fade: true }
 // Smallest cell width when the chart is fitted to a very narrow frame
 const MIN_CELL_WIDTH = 2
+// Header drop-downs: button id → the box it opens. Set position open = set position mode
+// (tapping the chart moves the marker).
+const MENUS = {
+  "live-set": "live-set-tools",
+  "live-view-settings": "live-view-tools",
+  "live-save": "live-save-tools",
+}
 
-// open({ grid, palette, options, cellRatio, stitchView? }) shows a pattern from data (pattern on screen, saved
-// or from a file). cellRatio = cell height ÷ width (stitches per cm ÷ rows per cm); stitchView = Show stitches.
+// open({ grid, palette, options, cellRatio, stitchView?, name?, saved? }) shows a pattern from data (pattern on screen,
+// saved or from a file). cellRatio = cell height ÷ width (stitches per cm ÷ rows per cm); stitchView = Show
+// stitches to start with; name = suggested when saving; saved = opened from the saved list.
 export function initLiveView({ yarnLabel, notify, ask }) {
   const dialog = byId("live-view")
   const canvas = byId("live-chart")
+  const wrap = byId("live-chart-wrap")
   let chart = null
   let instructions = []
   let hash = null
@@ -49,26 +61,27 @@ export function initLiveView({ yarnLabel, notify, ask }) {
   let saveFailed = false
   let awakeWarned = false
   let settings = readSettings()
+  const zoom = initLiveZoom({ wrap, maxZoom: maxChartZoom, onZoom: drawZoomed })
+  const saveMenu = initLiveSaveMenu({ getPattern: () => chart, notify })
 
   byId("live-close").addEventListener("click", () => dialog.close())
   dialog.addEventListener("close", stopAwake)
   byId("live-next").addEventListener("click", () => step(1))
   byId("live-arrow").addEventListener("click", () => step(1))
   byId("live-back").addEventListener("click", () => step(-1))
-  byId("live-set").addEventListener("click", toggleSetMode)
-  byId("live-view-settings").addEventListener("click", toggleViewSettings)
+  for (const menu of Object.keys(MENUS)) byId(menu).addEventListener("click", () => toggleMenu(menu))
   // Esc closes an open drop-down first, then the live view
   dialog.addEventListener("cancel", (event) => {
-    if (!setModeOn() && !viewSettingsOpen()) return
+    if (!Object.keys(MENUS).some(menuOpen)) return
     event.preventDefault()
-    setSetMode(false)
-    setViewSettings(false)
+    closeMenus()
   })
   byId("live-restart").addEventListener("click", () => moveTo(startPosition()))
   byId("live-goto-form").addEventListener("submit", goTo)
   byId("live-awake").addEventListener("change", toggleAwake)
   byId("live-frame").addEventListener("change", changeSettings)
   byId("live-fade").addEventListener("change", changeSettings)
+  byId("live-stitches").addEventListener("change", changeStitchView)
   canvas.addEventListener("click", tapRow)
   dialog.addEventListener("keydown", handleKey)
   window.addEventListener("resize", () => {
@@ -91,13 +104,16 @@ export function initLiveView({ yarnLabel, notify, ask }) {
     byId("live-goto").max = instructions.length
     byId("live-frame").checked = settings.frame
     byId("live-fade").checked = settings.fade
-    setSetMode(false)
-    setViewSettings(false)
+    byId("live-stitches").checked = Boolean(chart.stitchView)
+    closeMenus()
+    saveMenu.reset(chart.name ?? "", Boolean(chart.saved))
+    zoom.reset()
     renderAwake()
     renderYarns()
     dialog.showModal()
     byId("live-body").focus()
     render()
+    wrap.scrollLeft = 0
   }
 
   function render() {
@@ -158,33 +174,70 @@ export function initLiveView({ yarnLabel, notify, ask }) {
     arrow.setAttribute("aria-label", translate("liveNext"))
   }
 
-  // Cells fill the frame width; the frame shrinks to the chart, so nothing is left empty below it
   function drawLiveChart(displayRow) {
+    drawAtZoom(displayRow)
+    centreRow(displayRow)
+  }
+
+  // At zoom 1 cells fill the frame width; the frame shrinks to the chart, so nothing is left empty below it
+  function fitCellWidth() {
+    return Math.max(MIN_CELL_WIDTH, (wrap.clientWidth - 2 * LABEL_MARGIN) / chart.grid[0].length)
+  }
+
+  function maxChartZoom() {
+    return maxZoom({
+      stitches: chart.grid[0].length,
+      rows: chart.grid.length,
+      cellRatio: chart.cellRatio,
+      fitCellWidth: fitCellWidth(),
+      margin: LABEL_MARGIN,
+    })
+  }
+
+  function drawAtZoom(displayRow) {
     const { grid, palette, options, cellRatio, stitchView } = chart
-    const wrap = byId("live-chart-wrap")
-    const cellWidth = Math.max(MIN_CELL_WIDTH, (wrap.clientWidth - 2 * LABEL_MARGIN) / grid[0].length)
+    const cellWidth = fitCellWidth() * zoom.current()
+    const stitchesFit = cellWidth >= MIN_STITCH_CELL
+    byId("live-stitches-small").hidden = !stitchView || stitchesFit
     layout = drawChart(canvas, {
       grid,
       palette,
       options,
       cellWidth,
       cellHeight: cellWidth * cellRatio,
-      stitchView: stitchView && cellWidth >= MIN_STITCH_CELL,
+      stitchView: stitchView && stitchesFit,
       rowVisibility: settings.fade ? displayRowVisibility(instructions, position.row) : undefined,
       frameRow: settings.frame ? displayRow : undefined,
     })
-    keepRowInView(displayRow)
   }
 
-  function keepRowInView(displayRow) {
-    const wrap = byId("live-chart-wrap")
-    const rowTop = LABEL_MARGIN + displayRow * layout.cellHeight
-    wrap.scrollTop = rowTop - (wrap.clientHeight - layout.cellHeight) / 2
+  // Zooming keeps the point under the pointer / fingers in place, as long as the current row stays in view
+  function drawZoomed({ from, to }) {
+    const { displayRow } = instructions[position.row]
+    const before = { left: wrap.scrollLeft, top: wrap.scrollTop, cellWidth: layout.cellWidth }
+    drawAtZoom(displayRow)
+    const ratio = layout.cellWidth / before.cellWidth
+    const margin = LABEL_MARGIN
+    wrap.scrollLeft = anchoredScroll({ scroll: before.left, from: from.x, to: to.x, ratio, margin })
+    wrap.scrollTop = scrollToShow({
+      scroll: anchoredScroll({ scroll: before.top, from: from.y, to: to.y, ratio, margin }),
+      viewSize: wrap.clientHeight,
+      start: rowTop(displayRow),
+      size: layout.cellHeight,
+    })
+  }
+
+  function rowTop(displayRow) {
+    return LABEL_MARGIN + displayRow * layout.cellHeight
+  }
+
+  function centreRow(displayRow) {
+    wrap.scrollTop = rowTop(displayRow) - (wrap.clientHeight - layout.cellHeight) / 2
   }
 
   // Moving on means the position is set, so Set position closes
   function step(delta) {
-    setSetMode(false)
+    setMenu("live-set", false)
     moveTo(moveRow(position, delta, instructions.length))
   }
 
@@ -209,7 +262,7 @@ export function initLiveView({ yarnLabel, notify, ask }) {
 
   // Set position mode only, so a stray tap while knitting does not move the marker
   function tapRow(event) {
-    if (!setModeOn()) return
+    if (!menuOpen("live-set")) return
     const box = canvas.getBoundingClientRect()
     const y = (event.clientY - box.top) * (canvas.height / box.height) - LABEL_MARGIN
     const displayRow = Math.floor(y / layout.cellHeight)
@@ -226,35 +279,32 @@ export function initLiveView({ yarnLabel, notify, ask }) {
     byId("live-body").focus()
   }
 
-  // Set position drop-down open = set position mode (tapping the chart moves the marker)
-  function setModeOn() {
-    return byId("live-set").getAttribute("aria-expanded") === "true"
+  function menuOpen(menu) {
+    return byId(menu).getAttribute("aria-expanded") === "true"
   }
 
   // One drop-down open at a time
-  function toggleSetMode() {
-    setViewSettings(false)
-    setSetMode(!setModeOn())
+  function toggleMenu(menu) {
+    const open = !menuOpen(menu)
+    closeMenus()
+    setMenu(menu, open)
   }
 
-  function setSetMode(on) {
-    byId("live-set").setAttribute("aria-expanded", String(on))
-    byId("live-set-tools").hidden = !on
-    canvas.classList.toggle("live-pick", on)
+  function closeMenus() {
+    for (const menu of Object.keys(MENUS)) setMenu(menu, false)
   }
 
-  function viewSettingsOpen() {
-    return byId("live-view-settings").getAttribute("aria-expanded") === "true"
+  function setMenu(menu, open) {
+    byId(menu).setAttribute("aria-expanded", String(open))
+    byId(MENUS[menu]).hidden = !open
+    if (menu === "live-set") canvas.classList.toggle("live-pick", open)
   }
 
-  function toggleViewSettings() {
-    setSetMode(false)
-    setViewSettings(!viewSettingsOpen())
-  }
-
-  function setViewSettings(on) {
-    byId("live-view-settings").setAttribute("aria-expanded", String(on))
-    byId("live-view-tools").hidden = !on
+  // Belongs to the pattern (saved with it), not to the view settings
+  function changeStitchView() {
+    chart = { ...chart, stitchView: byId("live-stitches").checked }
+    saveMenu.changed()
+    render()
   }
 
   function changeSettings(event) {

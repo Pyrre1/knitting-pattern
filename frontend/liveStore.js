@@ -1,6 +1,7 @@
 // Live view storage in the browser (localStorage). Only I/O here; callers catch errors
 // (storage blocked, quota full) and tell the user.
 import { pruneProgress } from "../core/liveSave.js"
+import { upsertSaved, removeSaved } from "../core/savedList.js"
 
 const PROGRESS_KEY = "liveProgress"
 // Progress for this many patterns, most recently used first
@@ -39,4 +40,51 @@ export function loadSettings() {
 
 export function saveSettings(settings) {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
+}
+
+const PATTERNS_KEY = "livePatterns"
+// localStorage keeps text as UTF-16
+const BYTES_PER_CHARACTER = 2
+
+// → saved patterns, newest first (core/savedList.js)
+export function loadPatterns() {
+  const text = localStorage.getItem(PATTERNS_KEY)
+  if (text === null) return []
+  const list = JSON.parse(text)
+  const valid = Array.isArray(list) && list.every((entry) => typeof entry?.id === "string")
+  if (!valid) throw new SyntaxError("saved patterns are not a list of entries")
+  return list
+}
+
+export function savePattern(entry) {
+  writePatterns(upsertSaved(loadPatterns(), entry))
+}
+
+// Also deletes its progress, unless another colour version of the pattern is still saved
+export function deletePattern(id) {
+  const { list, unusedHash } = removeSaved(loadPatterns(), id)
+  writePatterns(list)
+  if (unusedHash) deleteProgress(unusedHash)
+}
+
+function writePatterns(list) {
+  localStorage.setItem(PATTERNS_KEY, JSON.stringify(list))
+}
+
+function deleteProgress(hash) {
+  const progress = readProgress()
+  delete progress[hash]
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress))
+}
+
+// Everything this site has stored in the browser, language choice included
+export function storedBytes() {
+  return Object.entries(localStorage).reduce(
+    (sum, [key, value]) => sum + (key.length + value.length) * BYTES_PER_CHARACTER,
+    0,
+  )
+}
+
+export function clearStorage() {
+  localStorage.clear()
 }

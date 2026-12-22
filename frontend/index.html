@@ -28,10 +28,9 @@
 
       <nav id="menu" class="no-print" data-i18n-aria-label="menuLabel" aria-label="Menu">
         <a href="#pattern" data-view="pattern" data-i18n="menuPattern">Pattern</a>
+        <a href="#live" data-view="live" data-i18n="menuLiveView">Live view</a>
         <a href="#about" data-view="about" data-i18n="menuAbout">About</a>
         <a href="#changes" data-view="changes" data-i18n="menuChanges">Changes</a>
-        <!-- Live view: shown once Phase G is built (add 'live' to VIEWS in menu.js) -->
-        <a href="#live" data-view="live" data-i18n="menuLiveView" hidden>Live view</a>
       </nav>
 
       <p id="banner" class="no-print">
@@ -530,16 +529,29 @@
         </section>
       </div>
 
+      <!-- Patterns saved from live view (savedPatterns.js) -->
+      <section id="view-live" class="page no-print" hidden>
+        <h2 data-i18n="savedTitle">Saved patterns</h2>
+        <p data-i18n="savedIntro"></p>
+        <p id="saved-empty" data-i18n="savedEmpty" hidden></p>
+        <p id="saved-failed" data-i18n="savedFailed" hidden></p>
+        <ul id="saved-list"></ul>
+        <h3 data-i18n="aboutStorageTitle">Saving in the browser</h3>
+        <p data-i18n="aboutStorage"></p>
+        <p id="saved-size"></p>
+        <button type="button" id="saved-clear" data-i18n="savedClear">Delete all stored data</button>
+      </section>
+
       <section id="view-about" class="page no-print" hidden>
         <h2 data-i18n="aboutPageTitle">About</h2>
         <h3 data-i18n="aboutDataTitle">Your data</h3>
         <p data-i18n="aboutNoAccount"></p>
         <p data-i18n="aboutNoSave"></p>
-        <!-- Hidden until Phase G (live view) saves in the browser; rephrase first (see TODO.md)
-      <h3 data-i18n="aboutStorageTitle">Saving in the browser</h3>
-      <p data-i18n="aboutStorage"></p>
-      <p data-i18n="aboutStorageMore"></p>
-      -->
+        <h3 data-i18n="aboutStorageTitle">Saving in the browser</h3>
+        <p data-i18n="aboutStorage"></p>
+        <p data-i18n="aboutStorageMore"></p>
+        <p data-i18n="aboutStorageClear"></p>
+        <p data-i18n="aboutFiles"></p>
         <h3 data-i18n="aboutPrototypeTitle">Under development</h3>
         <p data-i18n="aboutTest"></p>
         <p id="about-page-mail">
@@ -583,7 +595,18 @@
         <div class="live-header">
           <h2 id="live-title" data-i18n="liveView">Live view</h2>
           <p id="live-position" aria-live="polite"></p>
-          <!-- Drop-downs open under their button (liveView.js): Set position, View settings -->
+          <!-- In the header, not under the chart: the chart height changes while zooming -->
+          <div class="live-zoom" role="group" data-i18n-aria-label="liveZoom" aria-label="Zoom">
+            <button type="button" id="live-zoom-out" data-i18n-title="liveZoomOut" title="Zoom out">−</button>
+            <button
+              type="button"
+              id="live-zoom-fit"
+              data-i18n-title="liveZoomFit"
+              title="Fit the width"
+            ></button>
+            <button type="button" id="live-zoom-in" data-i18n-title="liveZoomIn" title="Zoom in">+</button>
+          </div>
+          <!-- Drop-downs open under their button (liveView.js): Set position, View settings, Save -->
           <div class="live-menu">
             <button type="button" id="live-set" aria-expanded="false" aria-controls="live-set-tools">
               <span data-i18n="liveSetPosition">Set position</span> ▾
@@ -619,6 +642,27 @@
                 <input type="checkbox" id="live-fade" role="switch"
               /></label>
               <p class="info" data-i18n="liveOneMarker">One of them always stays on.</p>
+              <label class="live-switch"
+                ><span data-i18n="liveStitches">Stitch view</span>
+                <input type="checkbox" id="live-stitches" role="switch"
+              /></label>
+              <p class="info" id="live-stitches-small" data-i18n="liveStitchesSmall" hidden></p>
+            </div>
+          </div>
+          <div class="live-menu">
+            <button type="button" id="live-save" aria-expanded="false" aria-controls="live-save-tools">
+              <span data-i18n="liveSave">Save</span> ▾
+            </button>
+            <div id="live-save-tools" class="live-dropdown" hidden>
+              <form id="live-save-form">
+                <label
+                  ><span data-i18n="liveSaveName">Name</span>
+                  <input type="text" id="live-save-name" maxlength="60" required
+                /></label>
+                <button type="submit" data-i18n="liveSaveDevice">Save on this device</button>
+              </form>
+              <p id="live-saved" role="status" data-i18n="liveSaved" hidden></p>
+              <p class="info" data-i18n="aboutStorage"></p>
             </div>
           </div>
           <label class="live-switch"

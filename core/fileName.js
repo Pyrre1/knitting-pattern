@@ -12,7 +12,7 @@ export function patternFileName({ imageName, text, date }) {
   return [PREFIX, part, stamp(date)].filter(Boolean).join("_")
 }
 
-function withoutExtension(name) {
+export function withoutExtension(name) {
   const dot = name.lastIndexOf(".")
   return dot > 0 ? name.slice(0, dot) : name
 }

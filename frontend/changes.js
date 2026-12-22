@@ -3,10 +3,29 @@ import { LAST_UPDATE } from "./version.js"
 
 // Dates the site was published (deployed), newest first. Add one at each deploy.
 // The live build date (version.js) counts too, so a missing newest date still shows.
-const PUBLISHED = ["2026-11-25", "2026-11-22", "2026-11-12", "2026-11-09"]
+const PUBLISHED = ["2026-12-04", "2026-11-25", "2026-11-22", "2026-11-12", "2026-11-09"]
 
 // Hand-written changelog, newest first. Each entry needs en and sv; kinds: add, fix, remove.
 const CHANGES = [
+  {
+    date: "2026-12-21",
+    en: {
+      add: [
+        "Live view: zoom with two fingers, Ctrl + scroll or the − and + buttons. The current row stays in view.",
+        "Save a pattern on this device: choose Save in live view, and find it under Live view in the menu, also after closing the page. There you can open and delete patterns, see how much is stored and delete all stored data.",
+        "Stitch view can be switched on and off in live view, under View settings. It is saved with the pattern; for a pattern already saved, the change is saved at once.",
+        "Live view: the instruction text keeps room for a few lines, also on tall charts. The zoom buttons sit at the top.",
+      ],
+    },
+    sv: {
+      add: [
+        "Liveläge: zooma med två fingrar, Ctrl + skroll eller knapparna − och +. Det aktuella varvet syns hela tiden.",
+        "Spara ett mönster på den här enheten: välj Spara i liveläget och hitta det under Liveläge i menyn, även efter att sidan stängts. Där kan du öppna och ta bort mönster, se hur mycket som är lagrat och ta bort all lagrad data.",
+        "Maskvy kan slås på och av i liveläget, under Visning. Det sparas med mönstret; för ett mönster som redan är sparat sparas ändringen direkt.",
+        "Liveläge: instruktionstexten har plats för några rader, även med höga diagram. Zoomknapparna sitter högst upp.",
+      ],
+    },
+  },
   {
     date: "2026-12-18",
     en: {
