@@ -10,7 +10,9 @@ import {
   restorePosition,
   rowDeltaForArrow,
   displayRowVisibility,
-  keepOneMarker,
+  readLiveSettings,
+  withOneMarker,
+  DEFAULT_SETTINGS,
 } from "../core/livePosition.js"
 import { maxZoom, anchoredScroll, scrollToShow } from "../core/liveZoom.js"
 import { drawChart, rgbToHex, LABEL_MARGIN, MIN_STITCH_CELL } from "./chart.js"
@@ -18,12 +20,13 @@ import { translate, instructionTerms } from "./i18n.js"
 import { loadProgress, saveProgress, loadSettings, saveSettings } from "./liveStore.js"
 import { initLiveSaveMenu } from "./liveSaveMenu.js"
 import { initLiveZoom } from "./liveZoom.js"
+import { initLiveNav } from "./liveNav.js"
 import { isSupported as wakeLockSupported, keepAwake, release } from "./wakeLock.js"
 
 const byId = (id) => document.getElementById(id)
 // Typing fields keep their keys (Space, Backspace, arrows)
 const TYPING = "input[type=number], input[type=text], select, textarea"
-// Big keys for knitting hands; arrows / WASD fix the marker on the chart
+// Big keys for knitting hands; ↑ ↓ / W S change row on the chart, ← → / A D go along the row (liveNav.js)
 const KEY_ACTIONS = {
   " ": "next",
   enter: "next",
@@ -32,10 +35,20 @@ const KEY_ACTIONS = {
   w: "up",
   arrowdown: "down",
   s: "down",
+  arrowleft: "left",
+  a: "left",
+  arrowright: "right",
+  d: "right",
+}
+// View settings switch → settings key; Next is = radios
+const SETTING_SWITCHES = {
+  "live-frame": "frame",
+  "live-fade": "fade",
+  "live-follow": "follow",
+  "live-tap": "tap",
 }
 // Reading direction on the chart, shown in the instruction and as the big arrow under it
 const ARROWS = { rtl: "←", ltr: "→" }
-const DEFAULT_SETTINGS = { frame: true, fade: true }
 // Smallest cell width when the chart is fitted to a very narrow frame
 const MIN_CELL_WIDTH = 2
 // Header drop-downs: button id → the box it opens. Set position open = set position mode
@@ -63,12 +76,16 @@ export function initLiveView({ yarnLabel, notify, ask }) {
   let settings = readSettings()
   const zoom = initLiveZoom({ wrap, maxZoom: maxChartZoom, onZoom: drawZoomed })
   const saveMenu = initLiveSaveMenu({ getPattern: () => chart, notify })
+  const nav = initLiveNav({
+    wrap,
+    state: navState,
+    onRow: (delta) => step(delta, delta > 0 ? "start" : "end"),
+    // Moving on means the position is set, so Set position closes
+    onPan: () => setMenu("live-set", false),
+  })
 
   byId("live-close").addEventListener("click", () => dialog.close())
   dialog.addEventListener("close", stopAwake)
-  byId("live-next").addEventListener("click", () => step(1))
-  byId("live-arrow").addEventListener("click", () => step(1))
-  byId("live-back").addEventListener("click", () => step(-1))
   for (const menu of Object.keys(MENUS)) byId(menu).addEventListener("click", () => toggleMenu(menu))
   // Esc closes an open drop-down first, then the live view
   dialog.addEventListener("cancel", (event) => {
@@ -79,8 +96,9 @@ export function initLiveView({ yarnLabel, notify, ask }) {
   byId("live-restart").addEventListener("click", () => moveTo(startPosition()))
   byId("live-goto-form").addEventListener("submit", goTo)
   byId("live-awake").addEventListener("change", toggleAwake)
-  byId("live-frame").addEventListener("change", changeSettings)
-  byId("live-fade").addEventListener("change", changeSettings)
+  for (const id of Object.keys(SETTING_SWITCHES)) byId(id).addEventListener("change", changeSettings)
+  for (const radio of document.querySelectorAll("input[name=live-next-is]"))
+    radio.addEventListener("change", changeSettings)
   byId("live-stitches").addEventListener("change", changeStitchView)
   canvas.addEventListener("click", tapRow)
   dialog.addEventListener("keydown", handleKey)
@@ -102,8 +120,7 @@ export function initLiveView({ yarnLabel, notify, ask }) {
     position = restorePosition(readProgress(), instructions.length)
     saveFailed = false
     byId("live-goto").max = instructions.length
-    byId("live-frame").checked = settings.frame
-    byId("live-fade").checked = settings.fade
+    showSettings()
     byId("live-stitches").checked = Boolean(chart.stitchView)
     closeMenus()
     saveMenu.reset(chart.name ?? "", Boolean(chart.saved))
@@ -113,7 +130,7 @@ export function initLiveView({ yarnLabel, notify, ask }) {
     dialog.showModal()
     byId("live-body").focus()
     render()
-    wrap.scrollLeft = 0
+    nav.showRowEdge("start")
   }
 
   function render() {
@@ -123,11 +140,22 @@ export function initLiveView({ yarnLabel, notify, ask }) {
       { row: instruction.number, rows: instructions.length },
     )
     renderInstruction(instruction)
-    byId("live-back").disabled = position.row === 0
-    byId("live-next").disabled = position.row === instructions.length - 1
-    byId("live-arrow").disabled = byId("live-next").disabled
     drawLiveChart(instruction.displayRow)
     renderArrow(instruction.direction)
+    nav.update()
+  }
+
+  function navState() {
+    return {
+      layout,
+      instruction: instructions[position.row],
+      stitches: chart.grid[0].length,
+      isFirst: position.row === 0,
+      isLast: position.row === instructions.length - 1,
+      settings,
+      picking: menuOpen("live-set"),
+      options: chart.options,
+    }
   }
 
   // "Row 19 (RS) ←:" then one box per run: stitch count large, yarn letter small, border in the yarn colour
@@ -175,7 +203,7 @@ export function initLiveView({ yarnLabel, notify, ask }) {
   }
 
   function drawLiveChart(displayRow) {
-    drawAtZoom(displayRow)
+    drawAtZoom()
     centreRow(displayRow)
   }
 
@@ -194,7 +222,7 @@ export function initLiveView({ yarnLabel, notify, ask }) {
     })
   }
 
-  function drawAtZoom(displayRow) {
+  function drawAtZoom() {
     const { grid, palette, options, cellRatio, stitchView } = chart
     const cellWidth = fitCellWidth() * zoom.current()
     const stitchesFit = cellWidth >= MIN_STITCH_CELL
@@ -206,8 +234,8 @@ export function initLiveView({ yarnLabel, notify, ask }) {
       cellWidth,
       cellHeight: cellWidth * cellRatio,
       stitchView: stitchView && stitchesFit,
+      // The row frame is drawn over the chart by liveNav.js: it shows where the next step goes
       rowVisibility: settings.fade ? displayRowVisibility(instructions, position.row) : undefined,
-      frameRow: settings.frame ? displayRow : undefined,
     })
   }
 
@@ -215,7 +243,7 @@ export function initLiveView({ yarnLabel, notify, ask }) {
   function drawZoomed({ from, to }) {
     const { displayRow } = instructions[position.row]
     const before = { left: wrap.scrollLeft, top: wrap.scrollTop, cellWidth: layout.cellWidth }
-    drawAtZoom(displayRow)
+    drawAtZoom()
     const ratio = layout.cellWidth / before.cellWidth
     const margin = LABEL_MARGIN
     wrap.scrollLeft = anchoredScroll({ scroll: before.left, from: from.x, to: to.x, ratio, margin })
@@ -225,6 +253,7 @@ export function initLiveView({ yarnLabel, notify, ask }) {
       start: rowTop(displayRow),
       size: layout.cellHeight,
     })
+    nav.update()
   }
 
   function rowTop(displayRow) {
@@ -235,16 +264,17 @@ export function initLiveView({ yarnLabel, notify, ask }) {
     wrap.scrollTop = rowTop(displayRow) - (wrap.clientHeight - layout.cellHeight) / 2
   }
 
-  // Moving on means the position is set, so Set position closes
-  function step(delta) {
+  // Moving on means the position is set, so Set position closes. edge = side of the new row shown when zoomed in
+  function step(delta, edge) {
     setMenu("live-set", false)
-    moveTo(moveRow(position, delta, instructions.length))
+    moveTo(moveRow(position, delta, instructions.length), edge)
   }
 
-  function moveTo(next) {
+  function moveTo(next, edge = "start") {
     position = next
     writeProgress()
     render()
+    nav.showRowEdge(edge)
   }
 
   function handleKey(event) {
@@ -255,9 +285,13 @@ export function initLiveView({ yarnLabel, notify, ask }) {
     const pressesControl = event.key === " " || event.key === "Enter"
     if (pressesControl && event.target.matches("button, input")) return
     event.preventDefault()
-    if (action === "next") step(1)
-    else if (action === "back") step(-1)
-    else step(rowDeltaForArrow(action, chart.options))
+    if (action === "next") nav.move(1)
+    else if (action === "back") nav.move(-1)
+    else if (action === "left" || action === "right") nav.side(action)
+    else {
+      const delta = rowDeltaForArrow(action, chart.options)
+      step(delta, delta > 0 ? "start" : "end")
+    }
   }
 
   // Set position mode only, so a stray tap while knitting does not move the marker
@@ -297,7 +331,10 @@ export function initLiveView({ yarnLabel, notify, ask }) {
   function setMenu(menu, open) {
     byId(menu).setAttribute("aria-expanded", String(open))
     byId(MENUS[menu]).hidden = !open
-    if (menu === "live-set") canvas.classList.toggle("live-pick", open)
+    if (menu !== "live-set") return
+    canvas.classList.toggle("live-pick", open)
+    // Tap zones step aside while picking a row
+    if (layout) nav.update()
   }
 
   // Belongs to the pattern (saved with it), not to the view settings
@@ -308,10 +345,14 @@ export function initLiveView({ yarnLabel, notify, ask }) {
   }
 
   function changeSettings(event) {
-    const changed = event.target.id === "live-frame" ? "frame" : "fade"
-    settings = keepOneMarker({ frame: byId("live-frame").checked, fade: byId("live-fade").checked }, changed)
-    byId("live-frame").checked = settings.frame
-    byId("live-fade").checked = settings.fade
+    const read = { nextIs: document.querySelector("input[name=live-next-is]:checked").value }
+    for (const [id, key] of Object.entries(SETTING_SWITCHES)) read[key] = byId(id).checked
+    useSettings(withOneMarker(read, SETTING_SWITCHES[event.target.id]))
+  }
+
+  function useSettings(next) {
+    settings = next
+    showSettings()
     try {
       saveSettings(settings)
     } catch {
@@ -320,9 +361,15 @@ export function initLiveView({ yarnLabel, notify, ask }) {
     render()
   }
 
+  function showSettings() {
+    for (const [id, key] of Object.entries(SETTING_SWITCHES)) byId(id).checked = settings[key]
+    for (const radio of document.querySelectorAll("input[name=live-next-is]"))
+      radio.checked = radio.value === settings.nextIs
+  }
+
   function readSettings() {
     try {
-      return keepOneMarker({ ...DEFAULT_SETTINGS, ...loadSettings() }, "fade")
+      return readLiveSettings(loadSettings())
     } catch {
       // storage blocked or broken: defaults; a change overwrites broken data
       return { ...DEFAULT_SETTINGS }
@@ -374,7 +421,10 @@ export function initLiveView({ yarnLabel, notify, ask }) {
       await keepAwake(awakeLost)
     } catch {
       awakeLost()
+      return
     }
+    // Screen on = about to knit: tap zones too (the switch shows it, and can be turned off again)
+    if (!settings.tap) useSettings({ ...settings, tap: true })
   }
 
   function awakeLost() {

@@ -3,10 +3,27 @@ import { LAST_UPDATE } from "./version.js"
 
 // Dates the site was published (deployed), newest first. Add one at each deploy.
 // The live build date (version.js) counts too, so a missing newest date still shows.
-const PUBLISHED = ["2026-12-04", "2026-11-25", "2026-11-22", "2026-11-12", "2026-11-09"]
+const PUBLISHED = ["2026-12-22", "2026-12-04", "2026-11-25", "2026-11-22", "2026-11-12", "2026-11-09"]
 
 // Hand-written changelog, newest first. Each entry needs en and sv; kinds: add, fix, remove.
 const CHANGES = [
+  {
+    date: "2026-12-22",
+    en: {
+      add: [
+        "Live view, zoomed in: Next (button, Space, Enter, ← → or A / D) first moves the view along the row, keeping part of what you saw; at the end of the row it goes to the next row. A line shows where the view will move to. The frame around the row has a thicker edge and an arrow on the side the next step goes. Turn it off under View settings (Follow the row when zoomed in).",
+        "Live view: Tap to knit (View settings) turns the chart into a big Next area and a small Back area. It switches on with Screen on, and can be turned off again. Choose whether Next is the side you knit towards or always right.",
+        "A note in live view and beside the Live view button: downloading a save file to your own device is on the way.",
+      ],
+    },
+    sv: {
+      add: [
+        "Liveläge, inzoomat: Nästa (knappen, mellanslag, Enter, ← → eller A / D) flyttar först vyn längs varvet och behåller en del av det du såg; vid varvets slut går den till nästa varv. En linje visar vart vyn flyttar. Ramen runt varvet har en tjockare kant och en pil på den sida nästa steg går. Stäng av under Visning (Följ varvet när du zoomat in).",
+        "Liveläge: Tryck för att sticka (Visning) gör diagrammet till en stor yta för Nästa och en liten för Tillbaka. Den slås på med Skärm på och kan stängas av igen. Välj om Nästa är sidan du stickar mot eller alltid höger.",
+        "En notis i liveläget och bredvid knappen Liveläge: att ladda ner en sparfil till din egen enhet är på väg.",
+      ],
+    },
+  },
   {
     date: "2026-12-21",
     en: {

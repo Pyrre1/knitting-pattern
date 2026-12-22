@@ -130,6 +130,7 @@ const STRINGS = {
       "There is no account and nothing is stored on a server. All calculations happen on your device, and images are never uploaded.",
     aboutNoSave:
       "The pattern page is not saved: if you reload it, the pattern is lost. Print it, save a PDF or PNG, or save it for live view to keep it.",
+    saveFileSoon: "Coming: download a save file to your own device.",
     aboutStorageTitle: "Saving in the browser",
     aboutStorage:
       "Saving a pattern for live view, or using live view, stores data in this browser (local storage). It may be lost if you clear your browser data.",
@@ -184,6 +185,13 @@ const STRINGS = {
     livePositionRound: "Round {row} of {rows}",
     liveBack: "Back",
     liveNext: "Next row",
+    liveNextPan: "Next",
+    liveFollow: "Follow the row when zoomed in",
+    liveTap: "Tap to knit",
+    liveTapHint: "Tap the big part of the chart for next, the small part for back.",
+    liveNextIs: "Next is",
+    liveNextIsKnitting: "the side I knit towards",
+    liveNextIsRight: "always right",
     liveSetPosition: "Set position",
     liveSetHint: "Tap a row on the chart, or type a row number.",
     liveGoTo: "Go to row",
@@ -234,7 +242,8 @@ const STRINGS = {
       "Your place is kept in this browser and may be lost when the browser or app is closed, its data is cleared or the device is reset. Write down the row number when you take a break.",
     liveStorageFailed:
       "Your place could not be saved in this browser (storage blocked or full). Write down the row number.",
-    liveKeys: "Keys: Space or Enter = next row, Backspace = back, arrows or W / S = move up / down.",
+    liveKeys:
+      "Keys: Space or Enter = next, Backspace = back, ← → or A / D = along the row (zoomed in), ↑ ↓ or W / S = row up / down.",
     paper: "Paper",
     portrait: "portrait",
     landscape: "landscape",
@@ -433,6 +442,7 @@ const STRINGS = {
       "Det finns inget konto och inget sparas på någon server. Alla beräkningar görs på din enhet och bilder laddas aldrig upp.",
     aboutNoSave:
       "Mönstersidan sparas inte: laddar du om den försvinner mönstret. Skriv ut det, spara som PDF eller PNG, eller spara det för liveläget för att behålla det.",
+    saveFileSoon: "Kommer: ladda ner en sparfil till din egen enhet.",
     aboutStorageTitle: "Spara i webbläsaren",
     aboutStorage:
       "När du sparar ett mönster för liveläget, eller använder liveläget, lagras data i den här webbläsaren (local storage). Den kan försvinna om du rensar webbläsarens data.",
@@ -487,6 +497,13 @@ const STRINGS = {
     livePositionRound: "Varv {row} av {rows}",
     liveBack: "Tillbaka",
     liveNext: "Nästa varv",
+    liveNextPan: "Nästa",
+    liveFollow: "Följ varvet när du zoomat in",
+    liveTap: "Tryck för att sticka",
+    liveTapHint: "Tryck på den stora delen av diagrammet för nästa, den lilla för tillbaka.",
+    liveNextIs: "Nästa är",
+    liveNextIsKnitting: "sidan jag stickar mot",
+    liveNextIsRight: "alltid höger",
     liveSetPosition: "Ändra position",
     liveSetHint: "Tryck på ett varv i diagrammet, eller skriv ett varvnummer.",
     liveGoTo: "Gå till varv",
@@ -538,7 +555,7 @@ const STRINGS = {
     liveStorageFailed:
       "Var du är kunde inte sparas i den här webbläsaren (lagring blockerad eller full). Skriv upp varvnumret.",
     liveKeys:
-      "Tangenter: mellanslag eller Enter = nästa varv, Backsteg = tillbaka, pilar eller W / S = flytta upp / ner.",
+      "Tangenter: mellanslag eller Enter = nästa, Backsteg = tillbaka, ← → eller A / D = längs varvet (inzoomat), ↑ ↓ eller W / S = varv upp / ner.",
     paper: "Papper",
     portrait: "stående",
     landscape: "liggande",

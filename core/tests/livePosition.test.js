@@ -8,6 +8,9 @@ import {
   rowVisibility,
   displayRowVisibility,
   keepOneMarker,
+  readLiveSettings,
+  withOneMarker,
+  DEFAULT_SETTINGS,
 } from "../livePosition.js"
 import { rowInstructions } from "../rowInstructions.js"
 
@@ -89,5 +92,32 @@ describe("keepOneMarker", () => {
   test("switching off the last one turns the other back on", () => {
     expect(keepOneMarker({ frame: false, fade: false }, "frame")).toEqual({ frame: false, fade: true })
     expect(keepOneMarker({ frame: false, fade: false }, "fade")).toEqual({ frame: true, fade: false })
+  })
+})
+
+describe("readLiveSettings", () => {
+  test("nothing saved: defaults", () => {
+    expect(readLiveSettings(null)).toEqual(DEFAULT_SETTINGS)
+  })
+
+  test("older saved settings keep their values and get the new defaults", () => {
+    expect(readLiveSettings({ frame: false, fade: true })).toEqual({ ...DEFAULT_SETTINGS, frame: false })
+  })
+
+  test("unknown values fall back to the default", () => {
+    const settings = readLiveSettings({ tap: "yes", nextIs: "up" })
+    expect(settings.tap).toBe(false)
+    expect(settings.nextIs).toBe("knitting")
+  })
+
+  test("both markers off: the frame comes back on", () => {
+    expect(readLiveSettings({ frame: false, fade: false }).frame).toBe(true)
+  })
+})
+
+describe("withOneMarker", () => {
+  test("only frame and fade count as markers", () => {
+    const settings = { ...DEFAULT_SETTINGS, frame: false, fade: false, follow: true }
+    expect(withOneMarker(settings, "fade")).toEqual({ ...settings, frame: true })
   })
 })

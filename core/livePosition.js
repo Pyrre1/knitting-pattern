@@ -68,6 +68,25 @@ export function keepOneMarker(settings, changed) {
   return { ...settings, [other]: true }
 }
 
+// View settings: frame / fade = row markers; follow = Next moves along the row when zoomed in;
+// tap = tap zones on the chart; nextIs = which side is Next ('knitting' | 'right', core/livePan.js)
+export const DEFAULT_SETTINGS = { frame: true, fade: true, follow: true, tap: false, nextIs: "knitting" }
+const SWITCHES = ["frame", "fade", "follow", "tap"]
+const NEXT_IS = ["knitting", "right"]
+
+// Saved settings may come from storage (older versions, broken data): unknown values → default
+export function readLiveSettings(saved) {
+  const settings = { ...DEFAULT_SETTINGS }
+  for (const key of SWITCHES) if (typeof saved?.[key] === "boolean") settings[key] = saved[key]
+  if (NEXT_IS.includes(saved?.nextIs)) settings.nextIs = saved.nextIs
+  return withOneMarker(settings, "fade")
+}
+
+// keepOneMarker on the frame / fade pair of the full settings
+export function withOneMarker(settings, changed) {
+  return { ...settings, ...keepOneMarker({ frame: settings.frame, fade: settings.fade }, changed) }
+}
+
 function clampRow(row, rowCount) {
   return Math.min(Math.max(row, 0), rowCount - 1)
 }

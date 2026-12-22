@@ -906,10 +906,20 @@ canvas {
   overflow-wrap: anywhere;
 }
 
-/* Shrinks to the chart (no empty space below), scrolls when the chart is taller */
+/* Chart frame + the marks drawn over it (liveNav.js). Shrinks to the chart (no empty space below);
+   the frame inside scrolls when the chart is taller */
+#live-chart-box {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 120px;
+  overflow: hidden;
+}
+
 #live-chart-wrap {
   flex: 0 1 auto;
-  min-height: 120px;
+  min-height: 0;
   overflow: auto;
   /* Room for the scroll bar kept, so a tall chart does not narrow the frame after fitting */
   scrollbar-gutter: stable;
@@ -917,6 +927,143 @@ canvas {
   border-radius: 6px;
   /* One finger scrolls, two fingers zoom the chart (liveZoom.js), not the page */
   touch-action: pan-x pan-y;
+}
+
+/* Marks over the chart: placed in px by liveNav.js, never catch taps (the chart frame below gets them) */
+#live-zones,
+#live-cut,
+#live-marker {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Tap to knit: Next = the bigger zone, Back = the smaller, slightly darker one (the big zone keeps the chart
+   easy to read); each shows the arrow of its move */
+#live-zones:not([hidden]) {
+  display: flex;
+}
+
+#live-zones.next-right {
+  flex-direction: row-reverse;
+}
+
+.live-zone {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg);
+  font-size: 48px;
+  opacity: 0.25;
+}
+
+#live-zone-next {
+  flex: none;
+}
+
+#live-zone-back {
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+}
+
+/* Cut line: what lies before it leaves the view at the next step. Dark with a white edge, seen on any yarn */
+#live-cut {
+  width: 2px;
+  margin-left: -1px;
+  background: #111;
+  box-shadow: 0 0 0 1px #fff;
+}
+
+#live-cut span,
+#live-marker-arrow {
+  position: absolute;
+  min-width: 24px;
+  height: 24px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  font-size: 18px;
+  line-height: 22px;
+  text-align: center;
+}
+
+#live-cut span {
+  left: -12px;
+}
+
+#live-cut span:first-child {
+  top: 4px;
+}
+
+#live-cut span:last-child {
+  bottom: 4px;
+}
+
+/* Row marker (Frame): rounded box around the row in view; the thick edge + arrow = where the next step goes */
+#live-marker {
+  box-sizing: border-box;
+  border: 2px solid #111;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #fff;
+}
+
+#live-marker.edge-left {
+  border-left-width: 6px;
+}
+
+#live-marker.edge-right {
+  border-right-width: 6px;
+}
+
+#live-marker.edge-top {
+  border-top-width: 6px;
+}
+
+#live-marker.edge-bottom {
+  border-bottom-width: 6px;
+}
+
+#live-marker.edge-none #live-marker-arrow {
+  display: none;
+}
+
+.edge-left #live-marker-arrow,
+.edge-right #live-marker-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.edge-left #live-marker-arrow {
+  left: 0;
+}
+
+.edge-right #live-marker-arrow {
+  right: 0;
+}
+
+.edge-top #live-marker-arrow,
+.edge-bottom #live-marker-arrow {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.edge-top #live-marker-arrow {
+  bottom: 100%;
+}
+
+.edge-bottom #live-marker-arrow {
+  top: 100%;
+}
+
+.live-next-is {
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.live-next-is label {
+  display: block;
 }
 
 #live-chart.live-pick {

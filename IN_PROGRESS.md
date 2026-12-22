@@ -116,6 +116,40 @@ Chat 2: saved patterns carry no Show stitches setting — decide (live setting o
   changes save at once. Auto save of pattern page edits → TODO backlog.
 - Sideways scroll at row change when zoomed: not included; most important next step for small screens (see Later).
 
+Chat 2 browser check: zoom checked; the rest of the check list was lost at a /clear (user thinks all passed).
+
+**Chat 3 — follow the row, tap to knit (agreed 2026-12-22)**
+- Zoomed in, every Next (Next button, arrow button, Space / Enter, ← → / A D, Next tap zone) moves the view 60 % along the
+  row in knitting direction (40 % kept, stops on a stitch edge); with the row end in view it changes row. Back the
+  same way back. Not zoomed = whole rows. Switch "Follow the row when zoomed in" (default on) turns panning off.
+- Row change: next row shown from its start, back from its end (flat = view stays, round = jumps to round start).
+- Cut line (all devices): vertical line + arrow badges top / bottom where the next step cuts the view.
+- Frame = overlay box around the part of the row in view (canvas frame no longer drawn in live view); the edge
+  where the next step goes is thick with an arrow badge (side = along the row, top / bottom = row change).
+- Tap to knit (own switch, default off; Screen on switches it on, visible, can be turned off): Next zone 2/3
+  (arrow of the move), Back 1/3 (darker, so the big zone keeps the chart readable; changed 2026-12-22). Not while Set position is open.
+- "Next is": the side I knit towards (default) / always right; used by tap zones and ← → / A D.
+- Next button reads "Next" while it pans, "Next row" when it changes row.
+- Stitch marking clash: later a setting "Move by: screen / stitch"; in stitch mode ← → move one stitch.
+- Code: `core/livePan.js` (pure, tested), `readLiveSettings` / `withOneMarker` in `core/livePosition.js`,
+  `frontend/liveNav.js` (buttons, side keys, taps, overlays), `#live-chart-box` in `index.html`.
+
+**Chat 3 status (2026-12-22):** built, tests / lint / format pass, not committed. PC browser check passed
+(items 1–6, 9, 10); phone items 7–8 not yet checked (user tests after publish).
+Check list:
+1. PC, zoomed in, flat, RS row: Space walks along the row in steps; the cut line marks where the view starts
+   next; at the row end Space changes row and the view does not jump. Round pattern: jumps back to round start.
+2. Backspace / Back walks back; at the row start it goes to the previous row, shown from its end.
+3. ← → / A D: with "the side I knit towards" → always moves the view right; with "always right" → = Next.
+4. Not zoomed: Space / ← → change whole rows; the frame's top or bottom edge is thick with ↑ / ↓.
+5. Frame: thick edge + arrow on the side the next step goes; at the row end it moves to top / bottom.
+6. Next button reads "Next" while moving along, "Next row" at the row end; disabled at the last row end.
+7. Phone: Tap to knit on → big zone with arrow on the knitting side, small darker Back zone; taps move; drag / pinch do not tap.
+   Flat rows: zones swap sides each row ("the side I knit towards").
+8. Screen on switches Tap to knit on; Set position open: taps pick a row, zones hidden.
+9. Follow off: Next always changes row, no cut line.
+10. Settings survive closing and reopening live view; Swedish texts read well.
+
 **Later (next update)**
 - Browser check 2026-12-22: zoom works. User ideas 2026-12-22 (plan next chat, merge with the items below):
   - PC: A / ← and D / → scroll sideways when zoomed; at the row edge they change row (next / previous)
